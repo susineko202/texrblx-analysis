@@ -1,0 +1,1042 @@
+# VD_TexRBLX_rewrite_constants.txt
+# Source body: VD_TexRBLX_rewrite_body.txt (211,841 bytes, MD5 c0e309923c52907a879e464790094837)
+# Method: sandboxed Luau harness; W() deserializer captured with per-proto constant pools
+#   registered (see VD_TexRBLX_rewrite_protos.txt header); VM payload never ran.
+# Counts = constant-pool entries across all 247 protos (previous constants file counted
+#   materialization occurrences during load, roughly 2x pool entries for strings;
+#   distinct-value sets are directly comparable, raw counts are not).
+# Boolean/nil constants exist in pools (see protos dump) but are not listed here.
+#
+# == STRINGS: 963 distinct, 1958 pool entries ==
+65	Value
+26	Connect
+25	FindFirstChild
+24	new
+22	Name
+20	Position
+19	Disconnect
+19	pairs
+19	task
+16	Character
+15	HumanoidRootPart
+15	ipairs
+14	Enum
+14	connections
+14	table
+13	GetAttribute
+13	Humanoid
+12	SetValue
+12	Y
+11	Instance
+11	Notify
+11	Parent
+11	Player
+10	X
+9	CFrame
+9	FireServer
+9	Team
+9	Vector3
+9	insert
+8	FindFirstChildOfClass
+8	GetPlayers
+8	Magnitude
+8	spawn
+8	speedboost
+8	string
+7	BasePart
+7	GetPropertyChangedSignal
+7	Head
+7	IsA
+7	Killer
+7	Size
+7	Time
+7	Title
+7	UDim2
+7	find
+7	pcall
+7	wait
+7	workspace
+6	Description
+6	GetDescendants
+6	Heartbeat
+6	SetAttribute
+6	SetVisible
+6	Touch
+6	UserInputType
+6	Velocity
+6	Visible
+6	spearmode
+5	CanCollide
+5	CustomSaturation
+5	Enabled
+5	FindFirstChildWhichIsA
+5	Invisible
+5	Line
+5	Object
+5	Scale
+5	WaitForChild
+5	debug
+5	delay
+5	flyMode
+5	print
+5	walkflinging
+4	Ambient
+4	Anchored
+4	CharacterAdded
+4	ClockTime
+4	Color
+4	CurrentCamera
+4	FieldOfView
+4	Instant Escape
+4	Noclipping
+4	Obsidian_CustomSky
+4	OutdoorAmbient
+4	RawName
+4	SaturationTint
+4	Survivors
+4	Transparency
+4	checkcaller
+4	disableWalkFling
+4	flingAllToggleActive
+4	game
+4	getgenv
+4	isSpeedBoostActive
+4	lastSpeedBoostValue
+4	length
+4	speedBoostMultiplier
+4	traceback
+4	x_offset
+4	y_offset
+3	
+3	Ambience
+3	Attribute
+3	BodyMaterial
+3	Boxes
+3	Boxes3D
+3	CFloop
+3	CFspeed
+3	Changed
+3	Destroy
+3	Distance
+3	End
+3	FastVault
+3	From
+3	GetAttributeChangedSignal
+3	Highlights
+3	Hook
+3	InfiniteLunge
+3	InsideAmbience
+3	KeyCode
+3	Material
+3	MouseButton1
+3	MouseMovement
+3	Names
+3	NoPalletStun
+3	OffScreenArrows
+3	Offset
+3	OutsideAmbience
+3	RepairProgress
+3	Saturation
+3	SaturationDensity
+3	Sky
+3	SpeedMethod
+3	Thickness
+3	TimeSlider
+3	TintColor
+3	To
+3	Tracers
+3	Unit
+3	Unload
+3	UserInputState
+3	Vector2
+3	VflyLoop
+3	VflySpeed
+3	ViewportSize
+3	Wait
+3	Weapon
+3	clear
+3	crosshair_x
+3	crosshair_y
+3	disableNoclip
+3	flingStrength
+3	flingWhitelist
+3	getnamecallmethod
+3	lungeboost
+3	math
+3	noclipLoop
+3	parry
+3	remove
+3	typeof
+2	Animation
+2	AnimationId
+2	AntiBlind
+2	AntiFailGen
+2	Attack
+2	AutoEscape
+2	AutoParry
+2	AutoParryDistance
+2	AutoPerfect
+2	Blind
+2	BreakGen
+2	CarriedSurvivorId
+2	CelestialBodiesShown
+2	CheckInterval
+2	ChildAdded
+2	ChildRemoved
+2	Color3
+2	Connection
+2	Crosshair
+2	DevEnableMouseLock
+2	DoubleTap
+2	Escaped from map!
+2	FOVChanger
+2	Fall
+2	FullGenBreak
+2	GateColor
+2	GateESP
+2	GenColor
+2	GeneratorESP
+2	GetChildren
+2	GunAimPart
+2	GunSilent
+2	HealEvent
+2	HealOthers
+2	HealthBars
+2	HealthText
+2	HighlightBudget
+2	HighlightDistance
+2	HighlightFillTransparency
+2	HighlightOutlineTransparency
+2	HitBox
+2	HookColor
+2	HookESP
+2	HookPoint
+2	HookSpam
+2	InvisEffect
+2	KeybindFrame
+2	Killers
+2	Map
+2	MaskSelect
+2	Model
+2	MouseButton1Down
+2	MoveDirection
+2	NoFall
+2	NoHiddenCD
+2	NoSlowdown
+2	Normal
+2	OffScreenArrowRadius
+2	OffScreenArrowSize
+2	OnClientEvent
+2	Pallet
+2	PalletColor
+2	PalletESP
+2	PlatformStand
+2	Players
+2	PrimaryPart
+2	Redshift
+2	Remotes
+2	Remove
+2	RenderStepped
+2	ReplicatedStorage
+2	ScrewsHookSlider
+2	ShowCustomCursor
+2	Skillcheck-gen
+2	SoundDistance
+2	SoundID
+2	SoundVolume
+2	SpearSpeed
+2	Stop
+2	TP
+2	TeamColor
+2	TeamMates
+2	Toggle
+2	Torso
+2	TouchEnabled
+2	UpdateInterval
+2	UpdateLook
+2	VaultColor
+2	VaultESP
+2	WalkSpeed
+2	Z
+2	__namecall
+2	attackAnims
+2	bodymaterialdropdown
+2	color
+2	defer
+2	enableNoclip
+2	fling
+2	fly
+2	fly_method
+2	fromRGB
+2	getconnections
+2	gunRemote
+2	huge
+2	instanceEspBoxes
+2	instanceEspBoxes3D
+2	isKeybindToggle
+2	isUnloaded
+2	materialColor
+2	noTurnLimit
+2	opacity
+2	playerEspBoxes
+2	playerEspBoxes3D
+2	playerEspHealthText
+2	recenter
+2	speedMethod
+2	thickness
+2	tick
+2	tostring
+2	unpack
+2	warn
+1	 studs
+1	%
+1	%%
+1	(FE) Toggle this to go invisible.
+1	(FE) Will play a sound of your choice to the whole server.
+1	(FOR MOBILE ONLY) Button to toggle Speed Boost.
+1	(FOR MOBILE ONLY) Button to toggle invisibility.
+1	(MOBILE) Spear Aim Button
+1	+
+1	+ Fast Vault\n+ Auto Parry Distance Slider\n+ No Hidden Ability Cooldowns
+1	+ Gun Silent Aim\n+ Gun Silent Aim Part\n+ Spear Aimbot\n+ Spear Aim Key\n+ Spear Gravity\n+ Spear Projectile Speed\n+ Spear Aim Button (MOBILE)\n+ Lock Spear Button\n+ Spear Button Size
+1	+ Mask Selection\n+ Activate Mask\n+ Deactivate Mask\n+ Invisible Effect\n+ Invisible Keybind\n+ Invisible Button (for mobile only)\n+ Instant Heal Others\n+ Highlight Outline Color\n+ Hook Spam and Slider
+1	100%
+1	125%
+1	150%
+1	175%
+1	200%
+1	2D Boxes
+1	3D Boxes
+1	50%
+1	67
+1	708
+1	7196237097
+1	725
+1	75%
+1	?
+1	A
+1	Accessory
+1	Activate Mask
+1	Activate the mask selected in the dropdown.
+1	Activatepower
+1	AddButton
+1	AddColorPicker
+1	AddDivider
+1	AddDropdown
+1	AddInput
+1	AddKeyPicker
+1	AddKeyTab
+1	AddLabel
+1	AddLeftGroupbox
+1	AddObjectListener
+1	AddRightGroupbox
+1	AddRightTabbox
+1	AddSlider
+1	AddTab
+1	AddToggle
+1	Additions:
+1	Adjust for the spear that goes through walls and normal spear throwing, which one to calculate.
+1	Adjust how powerful the fling is.
+1	Adjust the gravity compensation for spear trajectory calculation.
+1	Aim
+1	Aim Part
+1	Aim Part for the gun silent aim.
+1	Alex
+1	Allows you to hold your lunge indefinitely, release when you want.
+1	Always get a fast vault when vaulting. this requires you to sprint before you vault.
+1	Amount of times it will hook a survivor, not recommended at super high values.
+1	AncestryChanged
+1	AnimationPlayed
+1	Animations-new
+1	Animator
+1	Anti Blind
+1	Anti Fail Generator
+1	ApplyToTab
+1	Arrow Radius
+1	Arrow Size
+1	AssemblyLinearVelocity
+1	Attacks
+1	Auto Escape
+1	Auto Parry
+1	Auto Parry Distance
+1	Auto Perfect Skill-Check
+1	Auto-Aim will activate when you enable spear mode on Veil.
+1	Automatically aims at the nearest survivor when holding the aim key in spear mode.
+1	Automatically does the generator skillcheck for you.
+1	BackgroundColor3
+1	BasicAttack
+1	Body Modifier
+1	BorderSizePixel
+1	Box Settings
+1	Brandon
+1	BreakGenEvent
+1	Bugfixes/Changes:
+1	BuildConfigSection
+1	Button to activate Spear Aimbot on mobile.
+1	CFrame Fly Speed
+1	Callback
+1	Camera
+1	CameraMaxZoomDistance
+1	CameraMinZoomDistance
+1	CameraSubject
+1	CameraType
+1	Carry
+1	Change your body to have a material and color from the options below.
+1	ChangeState
+1	Changelog
+1	Check
+1	Check Interval
+1	Clear
+1	Click this button when the killer picks you up to instantly kill both you, and the killer.
+1	Click this to escape the map immediately, even if the gates are not opened.
+1	Cobra
+1	ColorCorrectionEffect
+1	ColorDynamic
+1	Controls
+1	Copied Invite Link!
+1	Copy Invite Link
+1	CornerRadius
+1	Could not find generator script.
+1	CreateWindow
+1	Credits
+1	Crosshair will automatically activate when you enable the spear on veil.
+1	Custom
+1	Custom Cursor
+1	Custom Saturation
+1	CustomName
+1	D
+1	DPI Scale
+1	DPIDropdown
+1	Deactivate Mask
+1	Deactivate the mask selected in the dropdown.
+1	Deactivatepower
+1	Default
+1	DescendantAdded
+1	Destroy All Pallets
+1	Destroy-Global
+1	Destroys all the usable pallets in the game.
+1	Died
+1	Disabled
+1	Discord
+1	DoesWrap
+1	Double Tap
+1	Downs a survivor instantly on contact, as if hitting them twice.
+1	Drawing
+1	ESP
+1	ESP Library is a fork of kiriot22.
+1	ESP Optimization
+1	ESP Settings
+1	Elegant Morning
+1	Emotes
+1	EnableSL
+1	Enables the ability to use shiftlock. useful if using third person.
+1	Enter speed value here...
+1	Enter the ID of the sound to play. (no rbxassetid)
+1	ExcludeLocalPlayer
+1	Expands hitboxes for non-Killer players.
+1	F
+1	FOV Changer
+1	Fade Blue
+1	Failed to get username for UserID: 
+1	FallenPartsDestroyHeight
+1	Fast
+1	Fast Vault
+1	Fill Transparency
+1	Fininshline
+1	Finished
+1	Fire
+1	Fixed Pallets crashing your game when getting dropped on the killer while having No Slowdown on\nPerformance should be slightly better\nFixed speed boost going insane when using hook spam
+1	Fixed generator color not changing when modified
+1	Flashlight
+1	Fling
+1	Fling All
+1	Fling All Whitelist
+1	Fling Strength
+1	Flings others on contact.
+1	Fly
+1	Fly Keybind
+1	Fly Method
+1	Foil
+1	Folder
+1	Font
+1	Footer
+1	Force Time
+1	ForceCheckbox
+1	ForceField
+1	ForceTime
+1	Freeze Keybind
+1	Freeze Self
+1	Freezes your player character.
+1	Full Generator Break
+1	Fully break the generator when you kick it.
+1	Func
+1	Function
+1	G
+1	Game
+1	Gate
+1	Gate Color
+1	Gate ESP
+1	Gen: %.0f%%
+1	Generator
+1	Generator Color
+1	Generator ESP
+1	Generators
+1	GetNameFromUserIdAsync
+1	GetService
+1	GetWeapon
+1	Gives you a crosshair when using veil's spear mode.
+1	Gives you no cooldown on the hidden's abilities.
+1	Gives you no fall penalty.
+1	Gives you no slowdown from attacking, getting parried, and so on.
+1	Glass
+1	Global
+1	Global Settings
+1	Goal
+1	GotBlinded
+1	GothamBold
+1	Grab Nearest
+1	Grab the nearest player.
+1	Gun Silent Aim
+1	H
+1	Have a visual indicator that invisible is on.
+1	Healing
+1	Health
+1	Health Bars
+1	Health Settings
+1	Health Text
+1	Highlight Budget
+1	Highlight Distance
+1	Highlight Outline Color
+1	Highlight Settings
+1	HighlightOutlineColor
+1	Hip Height
+1	HipHeight
+1	Hitbox Expander
+1	Hitbox Size
+1	HitboxExpander
+1	HitboxSize
+1	Hold
+1	Hook Amount
+1	Hook Color
+1	Hook ESP
+1	Hook Spam
+1	Hook: 
+1	HookEvent
+1	How far a killer has to attack for auto parry to trigger.
+1	How often ESP Objects respond to color changes and enabled flags (generator reaches 100, etc)\nRecommended to leave default.
+1	How often ESP Objects update. putting this higher may improve performance, while making the esp less responsive.
+1	HttpGet
+1	HumanoidStateType
+1	If you are experiencing lag with the ESP, try changing the new ESP Optimization settings in global tab!
+1	IgnoreThemeSettings
+1	Individual generators now remove themselves after reaching 100%\nAuto Parry should now be fully fixed and work every round\nScript should be more optimized in general
+1	Inf Jump Keybind
+1	Infinite Jump
+1	Infinite Lunge
+1	InputBegan
+1	InputChanged
+1	InputEnded
+1	Instance ESP
+1	Instances
+1	Instant Heal Others
+1	Instantly heal others.
+1	InvisButton
+1	InvisButtonSize
+1	Invisible Button
+1	Invisible Button Size
+1	Invisible Effect
+1	Invisible Keybind
+1	IsEnabled
+1	IsHooked
+1	IsKeyDown
+1	Items
+1	Jason
+1	Jump Power
+1	JumpPower
+1	JumpRequest
+1	Jumping
+1	KeybindMenuOpen
+1	KeyboardEnabled
+1	Kill
+1	Killer Screws Farm
+1	Left
+1	Left Arm
+1	Left Leg
+1	LeftControl
+1	Lerp
+1	Library.lua
+1	Lighting
+1	Line Thickness
+1	LoadAnimation
+1	LoadAutoloadConfig
+1	LocalPlayer
+1	Lock Invisible Button
+1	Lock Spear Aim Button
+1	Lock Speed Button
+1	LockInvisButton
+1	LockSpearAimButton
+1	LockSpeedButton
+1	Main
+1	Makes generators never fail by making the skillcheck never appear.
+1	Makes you unable to be blinded by flashlights.
+1	Masked
+1	Master toggle for all esp elements.
+1	MasterToggle
+1	Material Color
+1	Max
+1	Mechanics
+1	Menu
+1	Menu bind
+1	Menu keybind
+1	MenuKeybind
+1	Min
+1	MobileSpearAimButton
+1	Mode
+1	Morning Glow
+1	MouseButton1Click
+1	MouseButton1Up
+1	Multi
+1	N
+1	Neon
+1	Neptune
+1	New parry event triggered
+1	Night Sky
+1	No Cooldown Hidden
+1	No Fall
+1	No Pallet Stun
+1	No Slowdown
+1	No Turn Speed Limit
+1	No major bugfixes/changes in this version
+1	No new features in this version
+1	No valid parry function found! please report this to the developer.
+1	NoUI
+1	Noclip
+1	Noclip Keybind
+1	Notification Side
+1	NotificationSide
+1	NotifySide
+1	Numeric
+1	Obsidian_ColorCorrection
+1	Off-Screen Arrow Settings
+1	Off-Screen Arrows
+1	OnAdded
+1	OnChanged
+1	Open Keybind Menu
+1	Options
+1	Outline Transparency
+1	Overrides
+1	Pallet (Used)
+1	Pallet Color
+1	Pallet ESP
+1	PalletPoint
+1	PalletPointSlide
+1	Parried!
+1	Parrying Dagger
+1	Pink Daylight
+1	Placeholder
+1	Play
+1	Play Emote
+1	Play Sound
+1	Player ESP
+1	Player Mods
+1	PlayerAdded
+1	PlayerESP
+1	PlayerGui
+1	Players selected here will NOT be flung.
+1	Powers
+1	Prevents moving the button.
+1	Prevents you from being slowed down when making sharp turns while sprinting.
+1	Purple Nebula
+1	Rabbit
+1	Recursive
+1	Removes the stun when you get a pallet dropped on you.
+1	Richter
+1	Right
+1	Right Arm
+1	Right Leg
+1	RightShift
+1	Rotation
+1	Rounding
+1	RunService
+1	S
+1	Sacrifice
+1	Sacrifice Self
+1	Saturation Density
+1	Saturation Tint
+1	ScreenGui
+1	Searchable
+1	Select Color
+1	Select Emote
+1	Select Mask
+1	Select Material
+1	Select mask to select for the masked.
+1	Select the material for your body.
+1	SetDPIScale
+1	SetFolder
+1	SetIgnoreIndexes
+1	SetLibrary
+1	SetNotifySide
+1	SetValueRGB
+1	Setting Sun
+1	Settings
+1	Shaders/Ambience
+1	Shift Lock
+1	Show Distance
+1	Show Names
+1	Show Teammates
+1	Show Weapon
+1	ShowToggleFrameInKeybinds
+1	SkillCheckPromptGui
+1	SkillCheckResultEvent
+1	Skybox Changer
+1	SkyboxAdded
+1	SkyboxBk
+1	SkyboxChanger
+1	SkyboxDn
+1	SkyboxDropdown
+1	SkyboxFt
+1	SkyboxLf
+1	SkyboxRemoved
+1	SkyboxRt
+1	SkyboxUp
+1	SmoothPlastic
+1	Song
+1	Sound
+1	Sound Distance
+1	Sound ID
+1	Sound Player
+1	Sound Volume
+1	SoundId
+1	SoundPlayer
+1	Space
+1	Spam hook to farm lots of screws.
+1	Spear Aim Keybind
+1	Spear Aimbot
+1	Spear Button Size
+1	Spear Gravity
+1	Spear Projectile Speed
+1	SpearAimButtonSize
+1	SpearAimMobileButton
+1	SpearAutoAim
+1	SpearGravity
+1	SpecialType
+1	Specific
+1	Speed
+1	Speed Boost
+1	Speed Button
+1	Speed Button Size
+1	Speed Input
+1	Speed Keybind
+1	Speed Method
+1	SpeedButton
+1	SpeedButtonSize
+1	Stalker
+1	Stepped
+1	Stun
+1	Stunover
+1	Suffix
+1	Survivor
+1	Survivor-mob
+1	SyncToggleState
+1	T
+1	Team Color
+1	Teleports to every player and attempts to fling them (requires Fling to be ON).
+1	TexRBLX
+1	TexRBLX/VD-REWRITE
+1	Text
+1	Text Information
+1	TextButton
+1	TextColor3
+1	TextScaled
+1	TextWrapped
+1	Third Person
+1	ThirdPersonToggle
+1	This script was made by TexRBLX
+1	ToObjectSpace
+1	ToOrientation
+1	Toggle ESP
+1	Toggle player esp.
+1	ToggleKeybind
+1	Toggle\nInvisible
+1	Toggle\nSpeed
+1	Toggles
+1	Toggles between first-person and third-person.
+1	Tony
+1	Tooltip
+1	TouchEnded
+1	TouchLongPress
+1	TranslateBy
+1	Twist of Fate
+1	Twist of fate silent aim, will try to redirect your bullet towards the killer.
+1	Type
+1	UDim
+1	UI Settings
+1	UI is obsidian, library made by deivid.
+1	UICorner
+1	Unload the script.
+1	Unloading script...
+1	Update Interval
+1	UpdateCharacterLook
+1	Use this to autofarm screws.
+1	User 
+1	UserInputService
+1	VD: Rewrite
+1	VM
+1	VMscript
+1	Validator
+1	Values
+1	Vault
+1	Vault Color
+1	Vault ESP
+1	VectorToObjectSpace
+1	VectorToWorldSpace
+1	Veil Crosshair
+1	Velocity Fly Speed
+1	Version V1.1
+1	Version V1.1.1
+1	Version V1.2
+1	Version V1.3 (CURRENT)
+1	Visual Effects
+1	Visuals
+1	W
+1	Window
+1	You are not survivor!
+1	You can join my server to leave suggestions & bug reports.
+1	Your executor does not support this feature!
+1	[WARNING] This may not work on all killers.\nWill attempt to automatically parry when a killer attacks in range.
+1	^Pallet
+1	__index
+1	action
+1	addons/SaveManager.lua
+1	addons/ThemeManager.lua
+1	animationid
+1	arrowRadius
+1	arrowSize
+1	cflyspeed
+1	checkConditions
+1	clock
+1	cloneref
+1	disableVelocityFly
+1	espTeamColor
+1	espTeamMates
+1	espThickness
+1	eye
+1	firetouchinterest
+1	flingAll
+1	flingAllWhitelist
+1	flingstrength
+1	floor
+1	flykey
+1	format
+1	freeze
+1	freezekey
+1	function
+1	getcallingscript
+1	getgc
+1	gethui
+1	getrawmetatable
+1	grab
+1	gsub
+1	highlightBudget
+1	highlightDistance
+1	highlightOutlineColor
+1	highlightOutlineTransparency
+1	highlightTransparency
+1	hipheight
+1	hookfunction
+1	hookmetamethod
+1	hr
+1	https://discord.gg/38gFBKePFj
+1	https://raw.githubusercontent.com/TexRBLX/Roblox-stuff/refs/heads/main/noobsmustdie/test.lua
+1	https://raw.githubusercontent.com/deividcomsono/Obsidian/main/
+1	https://raw.githubusercontent.com/xTextured/kiriot22-fork/refs/heads/main/kiriot22.lua
+1	infjump
+1	infjumpkey
+1	info
+1	instanceEspDistance
+1	instanceEspHighlights
+1	instanceEspNames
+1	instanceEspOffScreenArrows
+1	instanceEspTracers
+1	invisKey
+1	isProgrammatic
+1	jumppower
+1	keybind
+1	keypress
+1	keyrelease
+1	loadstring
+1	match
+1	n
+1	newcclosure
+1	noclip
+1	notebook-pen
+1	originalProperties
+1	os
+1	parrying
+1	pencil
+1	playerEspDistance
+1	playerEspHealthBars
+1	playerEspHighlights
+1	playerEspNames
+1	playerEspOffScreenArrows
+1	playerEspTracers
+1	playerEspWeapon
+1	rbxassetid://106871536134254
+1	rbxassetid://111920872708571
+1	rbxassetid://12063984
+1	rbxassetid://12064107
+1	rbxassetid://12064115
+1	rbxassetid://12064121
+1	rbxassetid://12064131
+1	rbxassetid://12064152
+1	rbxassetid://130593238885843
+1	rbxassetid://132817836308238
+1	rbxassetid://133963973694098
+1	rbxassetid://138720291317243
+1	rbxassetid://139369275981139
+1	rbxassetid://1417494030
+1	rbxassetid://1417494146
+1	rbxassetid://1417494253
+1	rbxassetid://1417494402
+1	rbxassetid://1417494499
+1	rbxassetid://1417494643
+1	rbxassetid://153695320
+1	rbxassetid://153695352
+1	rbxassetid://153695383
+1	rbxassetid://153695414
+1	rbxassetid://153695452
+1	rbxassetid://153695471
+1	rbxassetid://153767200
+1	rbxassetid://153767216
+1	rbxassetid://153767231
+1	rbxassetid://153767241
+1	rbxassetid://153767266
+1	rbxassetid://153767288
+1	rbxassetid://159454286
+1	rbxassetid://159454288
+1	rbxassetid://159454293
+1	rbxassetid://159454296
+1	rbxassetid://159454299
+1	rbxassetid://159454300
+1	rbxassetid://218950090
+1	rbxassetid://218953419
+1	rbxassetid://218954524
+1	rbxassetid://218955819
+1	rbxassetid://218957134
+1	rbxassetid://218958493
+1	rbxassetid://271042310
+1	rbxassetid://271042467
+1	rbxassetid://271042516
+1	rbxassetid://271042556
+1	rbxassetid://271077243
+1	rbxassetid://271077958
+1	rbxassetid://401664839
+1	rbxassetid://401664862
+1	rbxassetid://401664881
+1	rbxassetid://401664901
+1	rbxassetid://401664936
+1	rbxassetid://401664960
+1	rbxassetid://626458639
+1	rbxassetid://626460216
+1	rbxassetid://626460377
+1	rbxassetid://626460513
+1	rbxassetid://626460625
+1	rbxassetid://626473032
+1	rbxassetid://74968262036854
+1	rbxassetid://78432063483146
+1	rbxassetid://78935059863801
+1	rbxassetid://80411309607666
+1	rbxassetid://82666958311998
+1	replicatesignal
+1	restorefunction
+1	returning 20
+1	running hook remote a bunch of times
+1	s
+1	setclipboard
+1	setmetatable
+1	setthreadcontext
+1	setthreadidentity
+1	settings
+1	sort
+1	spearaimkeybind
+1	speedAttributeLoop
+1	speedBoostLoop
+1	speedInput
+1	speedkeybind
+1	success
+1	tonumber
+1	updating
+1	user
+1	v1.3 - Made by TexRBLX
+1	vflyspeed
+1	wrench
+1	zero
+#
+# == NUMBERS: 67 distinct, 158 pool entries ==
+20	#1
+19	#0
+14	#2
+10	#5
+5	#10
+5	#50
+4	#0.1
+4	#0.5
+4	#8
+4	#20
+4	#100
+3	#999
+2	#-1
+2	#3
+2	#30
+2	#70
+2	#255
+2	#1000
+2	#10000
+1	#-500
+1	#-50
+1	#0.05
+1	#0.25
+1	#0.3
+1	#0.4
+1	#0.6
+1	#0.7
+1	#4
+1	#12
+1	#14
+1	#16
+1	#17
+1	#24
+1	#25
+1	#27
+1	#31
+1	#32
+1	#40
+1	#43
+1	#44
+1	#60
+1	#75
+1	#76
+1	#90
+1	#92
+1	#98.1
+1	#104
+1	#114
+1	#117
+1	#120
+1	#138
+1	#142.5
+1	#150
+1	#165
+1	#173
+1	#194
+1	#200
+1	#216
+1	#226
+1	#230
+1	#236
+1	#250
+1	#300
+1	#360
+1	#500
+1	#50000
+1	#9000000000
