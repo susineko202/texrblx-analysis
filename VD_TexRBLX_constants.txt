@@ -1,0 +1,739 @@
+# VD_TexRBLX_constants.txt
+# Source body: VD_TexRBLX_body.txt (172,600 bytes, MD5 e1675b413eb8abc8503f296e85374639)
+# Method (steps 1-2 only): sandboxed Luau harness; proxy-table hooks on string.char /
+#   string.sub / table.concat; IEEE754 double-reader return patched with a logging
+#   wrapper (__numlog) for full number values; all network/file IO stubbed inert.
+# Strings stored XOR-225-encoded in the stream were decoded and merged with the
+#   plaintext entries, so each line is the final materialized string.
+# NOT listed: the 77,870-byte LZW-decompressed blob itself (one table.concat result,
+#   1.9% printable - it is the serialized stream, not a constant), boolean constants
+#   (pool tag 1; not enumerable via stdlib hooks), and instruction operand immediates
+#   (raw u16/u32 fields - not pool constants).
+# Counts = materialization occurrences observed during load (deserialization is
+#   eager/recursive, so the full pool was captured) plus early payload init.
+#
+# == STRINGS: 667 distinct, 2590 total occurrences ==
+92	Value
+44	Name
+34	Disconnect
+32	table
+30	connections
+28	Connect
+28	FindFirstChild
+28	Humanoid
+28	ipairs
+28	task
+22	Instance
+22	espColors
+20	BasePart
+20	Parent
+20	Player
+20	Team
+20	WaitForChild
+20	insert
+20	pairs
+18	wait
+16	FindFirstChildWhichIsA
+16	SetValue
+16	Time
+16	Title
+14	Character
+14	Description
+14	Enum
+14	Heartbeat
+14	HumanoidRootPart
+14	Killer
+14	Notify
+12	CFrame
+12	FindFirstChildOfClass
+12	GetAttribute
+12	Velocity
+10	FireServer
+10	GetDescendants
+10	GetPropertyChangedSignal
+10	checkcaller
+10	flyMode
+10	speedboost
+10	walkflinging
+10	workspace
+9	new
+8	Ambient
+8	Anchored
+8	ClockTime
+8	Destroy
+8	Enabled
+8	Head
+8	Instant Escape
+8	Magnitude
+8	Noclipping
+8	Obsidian_CustomSky
+8	OutdoorAmbient
+8	Position
+8	Survivors
+8	Vector3
+8	disableWalkFling
+8	flingAllToggleActive
+8	gate
+8	isSpeedBoostActive
+8	pcall
+8	spawn
+8	speedBoostMultiplier
+7	IsA
+6	Ambience
+6	Backpack
+6	BodyMaterial
+6	Boxes
+6	Boxes3D
+6	CFloop
+6	CFspeed
+6	CanCollide
+6	Color
+6	CustomSaturation
+6	Distance
+6	Gate
+6	GateTool
+6	GetPlayers
+6	Highlights
+6	InsideAmbience
+6	KeyCode
+6	Material
+6	Names
+6	OutsideAmbience
+6	RepairProgress
+6	Saturation
+6	SaturationDensity
+6	SaturationTint
+6	SetVisible
+6	SkillCheckPromptGui
+6	TimeSlider
+6	TintColor
+6	Tracers
+6	VflyLoop
+6	VflySpeed
+6	WalkSpeed
+6	Weapon
+6	antiStun
+6	clear
+6	disableNoclip
+6	enableNoclip
+6	flingStrength
+6	flingWhitelist
+6	game
+6	generator
+6	hook
+6	infiniteLunge
+6	lastSpeedBoostValue
+6	noclipLoop
+6	originalEndLungeFunc
+6	pallet
+6	print
+6	remove
+6	tick
+6	typeof
+6	vault
+4	Attribute
+4	AutoEscape
+4	AutoParry
+4	CelestialBodiesShown
+4	Check
+4	ChildAdded
+4	ChildRemoved
+4	CurrentCamera
+4	DevEnableMouseLock
+4	Escaped from map!
+4	Gate Tool
+4	GetChildren
+4	GetService
+4	HealthBars
+4	HealthText
+4	HighlightBudget
+4	HighlightDepthMode
+4	HighlightDistance
+4	HighlightFillColor
+4	HighlightOutlineTransparency
+4	HipHeight
+4	Items
+4	JumpPower
+4	Legit
+4	Model
+4	MoveDirection
+4	NoFall
+4	Parrying Dagger
+4	PlatformStand
+4	Players
+4	PrimaryPart
+4	Redshift
+4	Remotes
+4	RenderStepped
+4	SetAttribute
+4	Space
+4	SpeedMethod
+4	Stop
+4	Unload
+4	Wait
+4	antiBlind
+4	autoPerfectSkillCheck
+4	autoSlash
+4	autoslashdropdown
+4	bodymaterialdropdown
+4	defer
+4	fling
+4	fly_method
+4	gateESP
+4	generatorEsp
+4	getnamecallmethod
+4	highlightFillColor
+4	hipheight
+4	hookESP
+4	hookfunction
+4	instanceEspBoxes
+4	instanceEspBoxes3D
+4	isUnloaded
+4	jumppower
+4	materialColor
+4	math
+4	newcclosure
+4	noTurnLimit
+4	noclip
+4	noparrycd
+4	originalInputFunc
+4	originalProperties
+4	palletEsp
+4	playerEspBoxes
+4	playerEspBoxes3D
+4	playerEspHealthText
+4	speedMethod
+4	unpack
+4	useCustomHighlightFill
+4	vaultESP
+3	Sky
+2	 studs
+2	2D Boxes
+2	3D Boxes
+2	Accessory
+2	Activated
+2	AddButton
+2	AddColorPicker
+2	AddDivider
+2	AddDropdown
+2	AddInput
+2	AddKeyPicker
+2	AddLabel
+2	AddLeftGroupbox
+2	AddLeftTabbox
+2	AddObjectListener
+2	AddRightGroupbox
+2	AddRightTabbox
+2	AddSlider
+2	AddTab
+2	AddToggle
+2	Adjust how powerful the fling is.
+2	Allow the use of shiftlock.
+2	AlwaysOnTop
+2	AncestryChanged
+2	Animation
+2	AnimationId
+2	Animations
+2	Anti Blind
+2	Anti Stun
+2	Anti-Fail Generator
+2	ApplyToTab
+2	Attacks
+2	Auto Escape
+2	Auto Parry
+2	Auto Perfect Skill Check
+2	Auto Slash
+2	Auto Slash Mode
+2	AutoRotate
+2	AutoShow
+2	Automatically presses space in the perfect skill check range
+2	BasicAttack
+2	Body Modifier
+2	BuildConfigSection
+2	CFrame Fly Speed
+2	Callback
+2	CanBeDropped
+2	Center
+2	Change your body to have a material and color from the options below.
+2	ChangeState
+2	CharacterAdded
+2	Clear
+2	Click this button when the killer picks you up to instantly kill both you, and the killer.
+2	Click this to escape the map immediately, even if the gates are not opened.
+2	Color3
+2	ColorCorrectionEffect
+2	ColorDynamic
+2	Copied Invite Link!
+2	Copy Invite Link
+2	CreateWindow
+2	Credits
+2	Custom Highlight Fill Color
+2	Custom Saturation
+2	CustomName
+2	Debris
+2	Default
+2	Died
+2	Discord
+2	DoesWrap
+2	ESP Library is a fork of kiriot22.
+2	ESP Settings
+2	Elegant Morning
+2	Emotes
+2	Enable Shift Lock
+2	Enter speed value here...
+2	ExcludeLocalPlayer
+2	Fade Blue
+2	Fall
+2	FallenPartsDestroyHeight
+2	Fininshline
+2	Finished
+2	Flashlight
+2	Fling
+2	Fling All
+2	Fling All Whitelist
+2	Fling Strength
+2	Flings others on contact.
+2	Fly Keybind
+2	Fly Method
+2	Foil
+2	Folder
+2	Footer
+2	Force Time
+2	ForceField
+2	ForceTime
+2	Freeze Keybind
+2	Freeze Self
+2	Freezes your player character.
+2	Func
+2	Gate Color
+2	Gate ESP
+2	Gate tool added to your backpack!
+2	Gate tool removed!
+2	Generator
+2	Generator Color
+2	Generator ESP
+2	Generators
+2	GetAttributeChangedSignal
+2	GetWeapon
+2	Gives you no fall penalty from high falls.
+2	Gives you the Gate tool when enabled.
+2	Glass
+2	Global Highlight Settings
+2	Goal
+2	GotBlinded
+2	Health
+2	Health Bars
+2	Health Text
+2	Highlight Distance
+2	Highlight Fill Transparency
+2	Highlight Mode
+2	Highlight Outline Color
+2	Highlight Outline Transparency
+2	HighlightFillTransparency
+2	HighlightOutlineColor
+2	Hinge
+2	Hip Height
+2	Hook
+2	Hook Color
+2	Hook ESP
+2	HttpGet
+2	HumanoidStateType
+2	IgnoreThemeSettings
+2	Immobile
+2	Inf Jump Keybind
+2	Infinite Jump
+2	Infinite Lunge
+2	Infinite Lunge: Could not find killer animation script in workspace.
+2	Infinite Lunge: Failed to find necessary game functions. The game may have updated.
+2	Infinite parries (requires parry dagger).
+2	Instances
+2	IsCarried
+2	IsEnabled
+2	IsHooked
+2	IsKeyDown
+2	Jump Power
+2	JumpRequest
+2	Jumping
+2	Kill
+2	Knocked
+2	Left Arm
+2	Left Leg
+2	LeftControl
+2	Library.lua
+2	Lighting
+2	Line
+2	LoadAnimation
+2	LoadAutoloadConfig
+2	LocalPlayer
+2	Main
+2	Makes you unable to fail the generator skill check.
+2	Map
+2	Material Color
+2	Max Highlights
+2	Mechanics
+2	Menu bind
+2	Menu keybind
+2	MenuKeybind
+2	Mode
+2	Morning Glow
+2	Multi
+2	Neon
+2	Neptune
+2	Night Sky
+2	No Fall
+2	No Parry Cooldown
+2	No Turn Speed Limit
+2	NoUI
+2	Noclip
+2	Noclip Keybind
+2	Numeric
+2	OFF: Highlights use the object's default ESP color.\nON: Use the color selected below.
+2	Object
+2	Obsidian_ColorCorrection
+2	Occluded
+2	OffScreenArrows
+2	OnAdded
+2	OnChanged
+2	Options
+2	Overrides
+2	Pallet
+2	Pallet Color
+2	Pallet ESP
+2	Pink Daylight
+2	Placeholder
+2	Play
+2	Play Emote
+2	Player ESP
+2	Player Mods
+2	PlayerGui
+2	Players selected here will NOT be flung.
+2	Prevents you from being slowed down when making sharp turns while sprinting.
+2	Purple Nebula
+2	RBXScriptConnection
+2	Rage
+2	Rage: can one shot survivors.\nLegit: will only slash once when in proximity.
+2	Recursive
+2	Remove
+2	ReplicatedStorage
+2	RequiresHandle
+2	Right Arm
+2	Right Leg
+2	RightControl
+2	Rotation
+2	Rounding
+2	RunService
+2	Sacrifice
+2	Sacrifice Self
+2	Saturation Density
+2	Saturation Tint
+2	Searchable
+2	Select Color
+2	Select Emote
+2	Select Material
+2	Select the material for your body.
+2	SendKeyEvent
+2	SetFolder
+2	SetIgnoreIndexes
+2	SetLibrary
+2	Sets how many of the 31 highlight slots to use. Lower if game highlights flicker.
+2	Setting Sun
+2	Settings
+2	Shaders/Ambience
+2	Show Distance
+2	Show Names
+2	Show Weapon
+2	Shows an ESP on all pallets, standing or dropped.
+2	Shows an ESP on gates.
+2	Shows an ESP on generators that are not completed.
+2	Shows an ESP on hooks.
+2	Shows an ESP on places you can vault (windows, etc).
+2	Size
+2	Skillcheck-gen
+2	Skybox Changer
+2	SkyboxAdded
+2	SkyboxBk
+2	SkyboxChanger
+2	SkyboxDn
+2	SkyboxDropdown
+2	SkyboxFt
+2	SkyboxLf
+2	SkyboxRemoved
+2	SkyboxRt
+2	SkyboxUp
+2	SmoothPlastic
+2	Song
+2	Sound
+2	SoundId
+2	SpecialType
+2	Speed
+2	Speed Boost
+2	Speed Input
+2	Speed Keybind
+2	Speed Method
+2	Stepped
+2	Suffix
+2	Survivor
+2	SyncToggleState
+2	TP
+2	Teleports to every player and attempts to fling them (requires Fling to be ON).
+2	TexRBLX
+2	TexRBLX/Violence-District
+2	Text
+2	This script was made by TexRBLX
+2	ToObjectSpace
+2	Toggle
+2	ToggleKeybind
+2	Toggles
+2	Tool
+2	Tooltip
+2	Torso
+2	TranslateBy
+2	Transparency
+2	Type
+2	UI Settings
+2	UI is obsidian, library made by deivid.
+2	Unit
+2	Unload the script.
+2	Unloading script...
+2	Use Custom Fill Color
+2	Use this to autofarm screws.
+2	UserInputService
+2	UserInputState
+2	Validator
+2	Values
+2	Vault
+2	Vault Color
+2	Vault ESP
+2	VectorToObjectSpace
+2	VectorToWorldSpace
+2	Velocity Fly Speed
+2	Violence District
+2	VirtualInputManager
+2	Visible
+2	Visuals
+2	Window
+2	Y
+2	You are not survivor!
+2	You can join my server to leave suggestions & bug reports.
+2	Your executor does not support this feature!
+2	[BUGGY] Spams parrying when killer is close.
+2	[KILLER ONLY] Attacks automatically for you when a player is in range.
+2	[KILLER ONLY] Hold LMB to lunge indefinitely. Release to attack.
+2	[KILLER ONLY] Makes you unable to be blinded.
+2	[KILLER ONLY] Makes you unable to be stunned.
+2	^Pallet
+2	__index
+2	__namecall
+2	addons/SaveManager.lua
+2	addons/ThemeManager.lua
+2	allowshiftlock
+2	animationid
+2	anti stun setup
+2	antifailgen
+2	cflyspeed
+2	cloneref
+2	debug
+2	delay
+2	disableVelocityFly
+2	espHighlightDepth
+2	espHighlightFillTrans
+2	espHighlightOutlineTrans
+2	espHiglightBudget
+2	espHiglightDist
+2	firetouchinterest
+2	flingAll
+2	flingAllWhitelist
+2	flingstrength
+2	floor
+2	fly
+2	flykey
+2	freeze
+2	freezekey
+2	fromRGB
+2	function
+2	function called
+2	gateColor
+2	generatorColor
+2	getcallingscript
+2	getfenv
+2	getgc
+2	getinfo
+2	getupvalue
+2	highlightOutlineColor
+2	hookColor
+2	hooked both
+2	hookmetamethod
+2	https://discord.gg/38gFBKePFj
+2	https://pastefy.app/QFO3JCIa/raw
+2	https://raw.githubusercontent.com/TexRBLX/Roblox-stuff/refs/heads/main/noobsmustdie/test.lua
+2	https://raw.githubusercontent.com/deividcomsono/Obsidian/main/
+2	huge
+2	infjump
+2	infjumpkey
+2	instanceEspDistance
+2	instanceEspHighlights
+2	instanceEspNames
+2	instanceEspTracers
+2	keybind
+2	loadstring
+2	match
+2	nups
+2	originalFunctions
+2	palletColor
+2	parry
+2	parrying dagger
+2	past initial checks
+2	pencil
+2	playerESP
+2	playerEspDistance
+2	playerEspHealthBars
+2	playerEspHighlights
+2	playerEspNames
+2	playerEspTracers
+2	playerEspWeapon
+2	rbxassetid://12063984
+2	rbxassetid://12064107
+2	rbxassetid://12064115
+2	rbxassetid://12064121
+2	rbxassetid://12064131
+2	rbxassetid://12064152
+2	rbxassetid://1417494030
+2	rbxassetid://1417494146
+2	rbxassetid://1417494253
+2	rbxassetid://1417494402
+2	rbxassetid://1417494499
+2	rbxassetid://1417494643
+2	rbxassetid://153695320
+2	rbxassetid://153695352
+2	rbxassetid://153695383
+2	rbxassetid://153695414
+2	rbxassetid://153695452
+2	rbxassetid://153695471
+2	rbxassetid://153767200
+2	rbxassetid://153767216
+2	rbxassetid://153767231
+2	rbxassetid://153767241
+2	rbxassetid://153767266
+2	rbxassetid://153767288
+2	rbxassetid://159454286
+2	rbxassetid://159454288
+2	rbxassetid://159454293
+2	rbxassetid://159454296
+2	rbxassetid://159454299
+2	rbxassetid://159454300
+2	rbxassetid://218950090
+2	rbxassetid://218953419
+2	rbxassetid://218954524
+2	rbxassetid://218955819
+2	rbxassetid://218957134
+2	rbxassetid://218958493
+2	rbxassetid://271042310
+2	rbxassetid://271042467
+2	rbxassetid://271042516
+2	rbxassetid://271042556
+2	rbxassetid://271077243
+2	rbxassetid://271077958
+2	rbxassetid://401664839
+2	rbxassetid://401664862
+2	rbxassetid://401664881
+2	rbxassetid://401664901
+2	rbxassetid://401664936
+2	rbxassetid://401664960
+2	rbxassetid://626458639
+2	rbxassetid://626460216
+2	rbxassetid://626460377
+2	rbxassetid://626460513
+2	rbxassetid://626460625
+2	rbxassetid://626473032
+2	replicatesignal
+2	script
+2	setclipboard
+2	setmetatable
+2	settings
+2	sort
+2	speedAttributeLoop
+2	speedBoostLoop
+2	speedInput
+2	speedkeybind
+2	user
+2	v1.0.0 - Made by TexRBLX
+2	vaultColor
+2	vflyspeed
+2	warn
+2	yielding 20sec
+1	%
+1	A
+1	D
+1	ESP
+1	End
+1	F
+1	Fly
+1	G
+1	H
+1	Max
+1	Min
+1	N
+1	S
+1	T
+1	W
+1	X
+1	Z
+1	eye
+1	hr
+#
+# == NUMBERS: 47 distinct, 92 total constants read ==
+15	#1
+8	#5
+6	#0.1
+5	#100
+5	#10
+4	#50
+4	#2
+3	#25
+2	#3
+2	#10000
+2	#-1
+1	#139
+1	#69
+1	#19
+1	#245
+1	#66
+1	#90
+1	#173
+1	#216
+1	#230
+1	#44
+1	#194
+1	#27
+1	#138
+1	#43
+1	#226
+1	#31
+1	#20
+1	#500
+1	#255
+1	#17
+1	#200
+1	#1000
+1	#50000
+1	#117
+1	#76
+1	#236
+1	#12
+1	#24
+1	#104
+1	#114
+1	#0.01
+1	#40
+1	#14
+1	#-500
+1	#0.25
+1	#4
+#
+# == API CALLS OBSERVED BEFORE STALL ==
+# 1	game:GetService(RunService)
+# == NETWORK (stubbed; returned empty string) ==
+# 1	game:HttpGet https://raw.githubusercontent.com/deividcomsono/Obsidian/main/Library.lua
+# 1	game:HttpGet https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/ThemeManager.lua
+# 1	game:HttpGet https://raw.githubusercontent.com/deividcomsono/Obsidian/main/addons/SaveManager.lua
+# 1	game:HttpGet https://pastefy.app/QFO3JCIa/raw
