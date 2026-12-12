@@ -1,0 +1,2973 @@
+# TexRBLX unresolved spots — extracted from VD_TexRBLX_translated_v5.txt
+# Purpose: only the still-unresolved parts, for the other AI. Full listing: VD_TexRBLX_translated_v5.txt
+# Translator rule assumed: a step=N superoperator consumes the next N-1 op=0 DATA_SLOT rows.
+# "found" = length of the op=0 run immediately following the instruction (before grouping).
+# Context lines are trimmed to instruction+operands (desc omitted; it is in the opcode map); "<orphan>"/"<grouped>" mark DATA_SLOT status.
+
+## SUMMARY
+
+STEP MISMATCH total: 235 sites, 146 distinct (opcode, expected->found) patterns, 146 distinct opcodes.
+  found > expected (extra op=0 rows left ungrouped/orphan): 168
+  found < expected (run shorter than step-1; incl. found=0, i.e. next row is a real instruction): 67
+
+Mismatch patterns by opcode (count desc): op NAME step expected->found xCount
+  op=1    SO_SETTABLE_CHAIN            step=2   1->0   x13
+  op=14   SO_SELF_LOADK_TABLE          step=8   7->8   x6
+  op=61   SO_GETUPVAL_SELF_0           step=4   3->4   x5
+  op=66   SO_NEWTABLE_GETTABLE         step=4   3->4   x5
+  op=99   SO_SELF_CALL_EQ              step=3   2->0   x5
+  op=180  SO_SELF_CALL_NOTIFY          step=7   6->5   x5
+  op=183  SO_LOADK_SETTABLE_2          step=3   2->5   x5
+  op=281  SO_SETTABLE_CALL_2I          step=2   1->8   x5
+  op=344  SO_SETTABLE_CALL_1N          step=2   1->8   x5
+  op=346  SO_SETTABLE_CALL_1O          step=2   1->9   x5
+  op=290  SO_GETUPVAL_SELF_4           step=2   1->6   x4
+  op=29   SO_LOADK_SETTABLE            step=2   1->5   x3
+  op=47   SO_GETUPVAL_SELF_TEST2       step=6   5->4   x3
+  op=52   SO_SELF_GETUPVAL_CALL        step=5   4->5   x3
+  op=108  SO_SETTABLE_CALL_1D          step=2   1->9   x3
+  op=216  SO_CALL_SETTABLE_INST        step=8   7->9   x3
+  op=226  SO_CALL_EMPTY_2              step=2   1->0   x3
+  op=251  SO_SELF_CALL_STOP_DEST       step=6   5->4   x3
+  op=276  SO_SETTABLE_CALL_1L          step=2   1->9   x3
+  op=294  SO_SETTABLE_CALL_2L          step=2   1->9   x3
+  op=369  SO_SETTABLE_CALL_1S          step=2   1->9   x3
+  op=377  SO_TFORLOOP_JMP              step=2   1->0   x3
+  op=18   SO_CALL_SELF_LOADK           step=4   3->8   x2
+  op=49   SO_VARARG_CALL_RET           step=4   3->4   x2
+  op=73   SO_SELF_SETTABLE_NIL         step=6   5->4   x2
+  op=96   SO_NEWTABLE_KV               step=2   1->9   x2
+  op=114  SO_CALL_SETGLOBAL            step=2   1->9   x2
+  op=177  SO_CALL_GETUPVAL_SELF        step=5   4->5   x2
+  op=191  SO_SETTABLE_CALL_1I          step=2   1->4   x2
+  op=228  SO_GETUPVAL_SELF_DISC2       step=4   3->7   x2
+  op=245  SO_LOADK_CALL_2B             step=2   1->5   x2
+  op=293  SO_GETUPVAL_GETTABLE_SELF    step=6   5->4   x2
+  op=304  SO_NEWTABLE_PAIRS            step=4   3->4   x2
+  op=324  SO_CALL_GETUPVAL_INSERT      step=8   7->8   x2
+  op=351  SO_SETTABLE_CALL_2P          step=2   1->5   x2
+  op=358  SO_SETTABLE_CALL_1P          step=2   1->8   x2
+  op=360  SO_SETTABLE_CALL_1Q          step=2   1->9   x2
+  op=3    SO_LOADK_GETTABLE            step=2   1->4   x1
+  op=7    SO_SETTABLE_CALL             step=2   1->9   x1
+  op=12   SO_SELF_CALL_TEST            step=6   5->4   x1
+  op=13   SO_CALL_EMPTY                step=2   1->9   x1
+  op=16   SO_SETTABLE_LOOP             step=3   2->9   x1
+  op=21   SO_CALL_SETUPVAL             step=3   2->5   x1
+  op=22   SO_SELF_CALL_MUL             step=9   8->9   x1
+  op=28   SO_LOADK_GETGLOBAL_CALL      step=5   4->8   x1
+  op=31   SO_LOADK_SETTABLE_STR        step=3   2->9   x1
+  op=32   SO_GETUPVAL_SELF_TEST        step=6   5->4   x1
+  op=33   SO_SELF_CALL_PROP            step=8   7->9   x1
+  op=34   SO_LOADK_SETGLOBAL           step=3   2->9   x1
+  op=44   SO_SETTABLE_KV_LOOP          step=6   5->8   x1
+  op=45   SO_SETTABLE_CALL_1           step=2   1->9   x1
+  op=51   SO_SETTABLE_CALL_0           step=3   2->9   x1
+  op=54   SO_GETGLOBAL_SELF_6          step=6   5->12  x1
+  op=55   SO_SELF_CALL_MATH            step=10  9->8   x1
+  op=57   SO_LT_JMP                    step=2   1->0   x1
+  op=60   SO_GETUPVAL_DIV_SUB          step=7   6->5   x1
+  op=64   SO_LOADK_SETGLOBAL_2         step=3   2->9   x1
+  op=67   SO_CALL_SELF_GETUPVAL        step=5   4->8   x1
+  op=70   SO_GETUPVAL_PAIRS            step=7   6->7   x1
+  op=80   SO_GETUPVAL_FIRETOUCH        step=6   5->4   x1
+  op=81   SO_SETTABLE_CALL_1B          step=2   1->9   x1
+  op=88   SO_SETTABLE_CALL_1C          step=2   1->5   x1
+  op=94   SO_SETTABLE_CALL_2           step=2   1->9   x1
+  op=100  SO_GETGLOBAL_LOADK_TEST      step=6   5->4   x1
+  op=101  SO_SELF_CALL_IPAIRS          step=6   5->6   x1
+  op=102  SO_GETUPVAL_MUL_VEC          step=12  11->17  x1
+  op=106  SO_SETTABLE_GETTABLE         step=3   2->9   x1
+  op=107  SO_CALL_RETURN               step=4   3->0   x1
+  op=109  SO_SETTABLE_CALL_2B          step=2   1->9   x1
+  op=115  SO_GETUPVAL_SELF_2           step=2   1->8   x1
+  op=122  SO_GETTABLE_VEC_SUB          step=6   5->4   x1
+  op=123  SO_SETTABLE_CALL_2C          step=2   1->9   x1
+  op=128  SO_GETUPVAL_SELF_3           step=3   2->7   x1
+  op=129  SO_CALL_MOVE_SELF            step=5   4->6   x1
+  op=130  SO_SETTABLE_CALL_1E          step=2   1->9   x1
+  op=133  SO_SETTABLE_CALL_1F          step=2   1->9   x1
+  op=136  SO_SETTABLE_CALL_1G          step=2   1->7   x1
+  op=139  SO_GETUPVAL_SELF_TEST3       step=12  11->10  x1
+  op=144  SO_GETUPVAL_SELF_CALL2       step=5   4->5   x1
+  op=149  SO_GETUPVAL_SELF_CALL3       step=6   5->4   x1
+  op=159  SO_SELF_NEW_SKY              step=9   8->11  x1
+  op=160  SO_TEST_GETGLOBAL            step=4   3->0   x1
+  op=165  SO_GETGLOBAL_GETTABLE2       step=8   7->6   x1
+  op=167  SO_LOADK_CALL_SELF           step=6   5->7   x1
+  op=168  SO_CALL_SETGLOBAL_2          step=3   2->9   x1
+  op=174  SO_SETTABLE_CALL_1H          step=2   1->9   x1
+  op=178  SO_CALL_SETTABLE_SELF        step=5   4->6   x1
+  op=184  SO_GETUPVAL_SETTABLE_VIS     step=8   7->5   x1
+  op=188  SO_GETTABLE_LOADK            step=5   4->8   x1
+  op=193  SO_GETUPVAL_DIST_LT          step=9   8->7   x1
+  op=199  SO_GETUPVAL_SETTABLE_CC      step=12  11->15  x1
+  op=203  SO_LOADK_CALL_WAIT           step=6   5->10  x1
+  op=204  SO_SELF_CALL_WAITFOR         step=11  10->12  x1
+  op=205  SO_CALL_VARARG_SET           step=3   2->0   x1
+  op=210  SO_LOADK_SETTABLE_3          step=6   5->4   x1
+  op=211  SO_GETTABLE_MUL_CF           step=6   5->53  x1
+  op=219  SO_LOADK_CALL_2              step=2   1->9   x1
+  op=224  SO_CALL_WAIT_6               step=6   5->8   x1
+  op=235  SO_SETTABLE_CALL_2D          step=2   1->5   x1
+  op=237  SO_GETUPVAL_SELF_STEP        step=7   6->4   x1
+  op=238  SO_GETUPVAL_SELF_CHAR        step=5   4->6   x1
+  op=239  SO_SETTABLE_CALL_2E          step=2   1->7   x1
+  op=241  SO_CALL_SETUPVAL_2           step=3   2->8   x1
+  op=243  SO_SETTABLE_CALL_2F          step=2   1->9   x1
+  op=252  SO_SETTABLE_CALL_1J          step=2   1->9   x1
+  op=255  SO_LOADK_CALL_1              step=2   1->5   x1
+  op=258  SO_LOADK_SETTABLE_4          step=3   2->79  x1
+  op=261  SO_GETUPVAL_SELF_TEST4       step=7   6->4   x1
+  op=262  SO_LOADK_SETGLOBAL_3         step=4   3->5   x1
+  op=267  SO_LOADK_CALL_2C             step=2   1->8   x1
+  op=269  SO_SETTABLE_CALL_1K          step=2   1->9   x1
+  op=270  SO_LOADK_GETTABLE_CALL       step=4   3->9   x1
+  op=273  SO_SETTABLE_CALL_2G          step=2   1->6   x1
+  op=274  SO_SETTABLE_CALL_2H          step=2   1->9   x1
+  op=278  SO_LOADK_SETTABLE_5          step=4   3->4   x1
+  op=283  SO_LOADK_NEWTABLE            step=4   3->5   x1
+  op=284  SO_LOADK_SETTABLE_6          step=3   2->9   x1
+  op=287  SO_CALL_SETGLOBAL_3          step=2   1->9   x1
+  op=289  SO_SETTABLE_CALL_2J          step=2   1->9   x1
+  op=291  SO_LOADK_SETTABLE_7          step=3   2->5   x1
+  op=292  SO_SETTABLE_CALL_2K          step=2   1->6   x1
+  op=295  SO_SELF_CALL_OBJLIST         step=21  20->6   x1
+  op=298  SO_SELF_CALL_2               step=3   2->4   x1
+  op=299  SO_SETTABLE_CALL_2M          step=2   1->66  x1
+  op=300  SO_SETTABLE_CALL_8           step=2   1->4   x1
+  op=307  SO_GETUPVAL_SELF_GETATTR     step=6   5->4   x1
+  op=315  SO_CALL_LOADK                step=2   1->7   x1
+  op=317  SO_GETUPVAL_SELF_5           step=2   1->7   x1
+  op=318  SO_GETUPVAL_SELF_FIRE2       step=7   6->4   x1
+  op=320  SO_GETUPVAL_GETTABLE_CMP     step=9   8->7   x1
+  op=321  SO_LOADK_SELF_CALL_2         step=4   3->9   x1
+  op=323  SO_SETTABLE_CALL_1M          step=2   1->9   x1
+  op=325  SO_SETTABLE_CALL_2N          step=2   1->9   x1
+  op=330  SO_GETUPVAL_SELF_WAIT2       step=6   5->6   x1
+  op=331  SO_GETUPVAL_CALL_NIL         step=7   6->5   x1
+  op=334  SO_GETGLOBAL_IPAIRS_COL      step=6   5->4   x1
+  op=339  SO_SELF_CALL_CLEAR           step=5   4->5   x1
+  op=348  SO_SELF_CALL_NEW_TOOL        step=15  14->9   x1
+  op=350  SO_LOADK_SETTABLE_8          step=3   2->6   x1
+  op=353  SO_SETTABLE_CALL_2Q          step=2   1->9   x1
+  op=361  SO_GETUPVAL_SELF_ANCHOR      step=6   5->7   x1
+  op=365  SO_SELF_CALL_ANIM            step=15  14->13  x1
+  op=366  SO_CALL_NOTIFY_END           step=8   7->4   x1
+  op=367  SO_SETTABLE_CALL_1R          step=2   1->9   x1
+  op=371  SO_CALL_SETTABLE_CONN        step=4   3->8   x1
+  op=373  SO_GETUPVAL_SETTABLE_2       step=6   5->9   x1
+
+orphan DATA_SLOT total: 1370 rows in 196 runs across 38 protos (of 164 protos / 5794 instructions; grouped DATA_SLOTs are not listed here).
+Run-length distribution (length x #runs): 1x37, 2x13, 3x14, 4x19, 5x22, 6x8, 7x24, 8x44, 9x7, 10x1, 11x1, 48x1, 65x1, 77x1, 79x3
+
+Orphans by proto: proto: total orphans, #runs, run lengths (desc)
+  proto 0: 1179 orphans, 143 runs, lengths [79, 79, 79, 77, 65, 9, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  proto 0.1: 17 orphans, 3 runs, lengths [11, 5, 1]
+  proto 0.4: 3 orphans, 2 runs, lengths [2, 1]
+  proto 0.57: 1 orphans, 1 runs, lengths [1]
+  proto 0.58: 1 orphans, 1 runs, lengths [1]
+  proto 0.61: 1 orphans, 1 runs, lengths [1]
+  proto 0.62: 3 orphans, 1 runs, lengths [3]
+  proto 0.63: 1 orphans, 1 runs, lengths [1]
+  proto 0.64: 15 orphans, 4 runs, lengths [6, 5, 3, 1]
+  proto 0.64.1: 4 orphans, 1 runs, lengths [4]
+  proto 0.67: 4 orphans, 1 runs, lengths [4]
+  proto 0.70: 1 orphans, 1 runs, lengths [1]
+  proto 0.79: 8 orphans, 2 runs, lengths [4, 4]
+  proto 0.80: 12 orphans, 2 runs, lengths [10, 2]
+  proto 0.80.0: 1 orphans, 1 runs, lengths [1]
+  proto 0.82: 4 orphans, 2 runs, lengths [2, 2]
+  proto 0.82.0: 48 orphans, 1 runs, lengths [48]
+  proto 0.83: 5 orphans, 2 runs, lengths [4, 1]
+  proto 0.84: 7 orphans, 1 runs, lengths [7]
+  proto 0.85: 2 orphans, 1 runs, lengths [2]
+  proto 0.85.0: 1 orphans, 1 runs, lengths [1]
+  proto 0.86: 10 orphans, 3 runs, lengths [5, 4, 1]
+  proto 0.91: 1 orphans, 1 runs, lengths [1]
+  proto 0.100: 1 orphans, 1 runs, lengths [1]
+  proto 0.101: 2 orphans, 2 runs, lengths [1, 1]
+  proto 0.103: 1 orphans, 1 runs, lengths [1]
+  proto 0.104: 1 orphans, 1 runs, lengths [1]
+  proto 0.109: 2 orphans, 1 runs, lengths [2]
+  proto 0.109.0: 6 orphans, 1 runs, lengths [6]
+  proto 0.111.0: 1 orphans, 1 runs, lengths [1]
+  proto 0.113: 1 orphans, 1 runs, lengths [1]
+  proto 0.114: 9 orphans, 2 runs, lengths [5, 4]
+  proto 0.119: 6 orphans, 2 runs, lengths [4, 2]
+  proto 0.122: 3 orphans, 1 runs, lengths [3]
+  proto 0.123: 2 orphans, 1 runs, lengths [2]
+  proto 0.125: 1 orphans, 1 runs, lengths [1]
+  proto 0.133: 1 orphans, 1 runs, lengths [1]
+  proto 0.134: 4 orphans, 2 runs, lengths [2, 2]
+
+Known ambiguities (not resolvable from the dump alone):
+  - Numeric operands are post-replacement values: a numeric pool constant is indistinguishable
+    from a raw numeric immediate/register operand. String/boolean operands carry (K[n]) tags.
+  - Boolean constants are not enumerable via the extraction hooks; only booleans that appear
+    as operands (tagged K[n]) or in a proto constant pool are visible.
+  - Orphan runs in proto 0 are often shared by several consecutive fused instructions:
+    the run cannot be attributed to a single preceding opcode under the step-1 rule.
+  - step may in some cases count non-DATA_SLOT rows (e.g. a trailing JMP) rather than only
+    op=0 rows; such sites show as found = expected-1.
+
+## STEP MISMATCH SITES (deduplicated by opcode+pattern; up to 3 examples each, +-3 context)
+
+### op=1 SO_SETTABLE_CHAIN step=2 expected 1 -> found 0  (total 13 site(s))
+all sites: proto 0 [1110], proto 0 [1202], proto 0 [1265], proto 0 [1554], proto 0 [1844], proto 0 [1861], proto 0 [1864], proto 0 [1865], proto 0.0 [7], proto 0.80 [28], proto 0.122 [20], proto 0.122 [56], proto 0.122 [79]
+-- example: proto 0 [1110]
+   [1107] op=310 CLOSURE A=50 B=76 C=2
+   [1108] op=85 UPVAL_BIND A=0 B=2 C=0
+   [1109] op=85 UPVAL_BIND A=0 B=12 C=0
+>> [1110] op=1 SO_SETTABLE_CHAIN A=48 B=49 C=50 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [1111] op=177 SO_CALL_GETUPVAL_SELF A=46 B=48 C=1 ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1112] op=0 DATA_SLOT A=48 B="GetPropertyChangedSignal" (K[294]) C=nil ; <grouped>
+       [1113] op=0 DATA_SLOT A=46 B=12 C=48 ; <grouped>
+-- example: proto 0 [1202]
+   [1199] op=0 DATA_SLOT A=32 B="Text" (K[91]) C=33 ; <orphan>
+   [1200] op=0 DATA_SLOT A=33 B="Numeric" (K[321]) C=nil ; <orphan>
+   [1201] op=0 DATA_SLOT A=34 B=1 C=0 ; <orphan>
+>> [1202] op=1 SO_SETTABLE_CHAIN A=32 B=33 C=34 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [1203] op=291 SO_LOADK_SETTABLE_7 A=33 B="Finished" (K[322]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1204] op=0 DATA_SLOT A=34 B=1 C=0 ; <grouped>
+       [1205] op=0 DATA_SLOT A=32 B=33 C=34 ; <grouped>
+-- example: proto 0 [1265]
+   [1262] op=303 SETTABLE_RK A=34 B="Default" (K[93]) C=35
+   [1263] op=194 LOADK A=35 B="Mode" (K[337]) C=nil
+   [1264] op=194 LOADK A=36 B="Toggle" (K[338]) C=nil
+>> [1265] op=1 SO_SETTABLE_CHAIN A=34 B=35 C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [1266] op=310 CLOSURE A=35 B=91 C=2
+   [1267] op=85 UPVAL_BIND A=0 B=15 C=0
+   [1268] op=85 UPVAL_BIND A=0 B=17 C=0
+-- (10 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=14 SO_SELF_LOADK_TABLE step=8 expected 7 -> found 8  (total 6 site(s))
+all sites: proto 0 [905], proto 0 [943], proto 0 [970], proto 0 [1048], proto 0 [1563], proto 0 [2069]
+-- example: proto 0 [905]
+   [902] op=209 GETTABLE_R A=34 B=34 C=35
+   [903] op=194 LOADK A=35 B="BasicAttack" (K[271]) C=nil
+   [904] op=209 GETTABLE_R A=34 B=34 C=35
+>> [905] op=14 SO_SELF_LOADK_TABLE A=35 B=24 C="AddToggle" (K[89]) ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [906] op=0 DATA_SLOT A=37 B="autoSlash" (K[272]) C=nil ; <grouped>
+       [907] op=0 DATA_SLOT A=38 B=0 C=3 ; <grouped>
+       [908] op=0 DATA_SLOT A=39 B="Auto Slash" (K[273]) C=nil ; <grouped>
+-- example: proto 0 [943]
+   [940] op=0 DATA_SLOT A=39 B="Rage: can one shot survivors.\x0aLegit: will only slash once when in proximity." (K[281]) C=nil ; <orphan>
+   [941] op=0 DATA_SLOT A=38 B="Tooltip" (K[94]) C=39 ; <orphan>
+   [942] op=0 DATA_SLOT A=35 B=38 C=1 ; <orphan>
+>> [943] op=14 SO_SELF_LOADK_TABLE A=35 B=24 C="AddToggle" (K[89]) ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [944] op=0 DATA_SLOT A=37 B="antiBlind" (K[282]) C=nil ; <grouped>
+       [945] op=0 DATA_SLOT A=38 B=0 C=3 ; <grouped>
+       [946] op=0 DATA_SLOT A=39 B="Anti Blind" (K[283]) C=nil ; <grouped>
+-- example: proto 0 [970]
+   [967] op=85 UPVAL_BIND A=0 B=36 C=0
+   [968] op=164 CALL_FIXED_1 A=37 B=40 C=2
+   [969] op=309 MOVE A=36 B=37 C=0
+>> [970] op=14 SO_SELF_LOADK_TABLE A=37 B=24 C="AddToggle" (K[89]) ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [971] op=0 DATA_SLOT A=39 B="antiStun" (K[287]) C=nil ; <grouped>
+       [972] op=0 DATA_SLOT A=40 B=0 C=3 ; <grouped>
+       [973] op=0 DATA_SLOT A=41 B="Anti Stun" (K[288]) C=nil ; <grouped>
+-- (3 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=61 SO_GETUPVAL_SELF_0 step=4 expected 3 -> found 4  (total 5 site(s))
+all sites: proto 0.61 [6], proto 0.80.0 [18], proto 0.103 [7], proto 0.104 [6], proto 0.111.0 [25]
+-- example: proto 0.61 [6]
+   [3] op=72 GETGLOBAL A=2 B="math" (K[1]) C=nil
+   [4] op=376 GETTABLE_K A=2 B=2 C="huge" (K[2])
+   [5] op=72 GETGLOBAL A=3 B="pairs" (K[3]) C=nil
+>> [6] op=61 SO_GETUPVAL_SELF_0 A=4 B=0 C=0 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [7] op=0 DATA_SLOT A=4 B=4 C="GetPlayers" (K[4]) ; <grouped>
+       [8] op=0 DATA_SLOT A=4 B=5 C=0 ; <grouped>
+       [9] op=0 DATA_SLOT A=3 B=0 C=5 ; <grouped>
+-- example: proto 0.80.0 [18]
+   [15] op=132 CALL_0_0 A=0 B=1 C=1
+   [16] op=135 RETURN_VOID A=0 B=1 C=0
+   [17] op=72 GETGLOBAL A=0 B="ipairs" (K[4]) C=nil
+>> [18] op=61 SO_GETUPVAL_SELF_0 A=1 B=1 C=0 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [19] op=0 DATA_SLOT A=1 B=1 C="GetDescendants" (K[5]) ; <grouped>
+       [20] op=0 DATA_SLOT A=1 B=2 C=0 ; <grouped>
+       [21] op=0 DATA_SLOT A=0 B=0 C=2 ; <grouped>
+-- example: proto 0.103 [7]
+   [4] op=240 JMP A=0 B=5 C=nil
+   [5] op=135 RETURN_VOID A=0 B=1 C=0
+   [6] op=72 GETGLOBAL A=0 B="ipairs" (K[1]) C=nil
+>> [7] op=61 SO_GETUPVAL_SELF_0 A=1 B=0 C=0 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [8] op=0 DATA_SLOT A=1 B=1 C="GetDescendants" (K[2]) ; <grouped>
+       [9] op=0 DATA_SLOT A=1 B=2 C=0 ; <grouped>
+       [10] op=0 DATA_SLOT A=0 B=0 C=2 ; <grouped>
+-- (2 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=66 SO_NEWTABLE_GETTABLE step=4 expected 3 -> found 4  (total 5 site(s))
+all sites: proto 0 [230], proto 0 [248], proto 0 [266], proto 0 [284], proto 0 [302]
+-- example: proto 0 [230]
+   [227] op=0 DATA_SLOT A=22 B=25 C=2 ; <orphan>
+   [228] op=0 DATA_SLOT A=23 B=22 C="AddColorPicker" (K[111]) ; <orphan>
+   [229] op=194 LOADK A=25 B="generatorColor" (K[112]) C=nil
+>> [230] op=66 SO_NEWTABLE_GETTABLE A=26 B=0 C=3 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [231] op=0 DATA_SLOT A=27 B=17 C="espColors" (K[42]) ; <grouped>
+       [232] op=0 DATA_SLOT A=27 B=27 C="generator" (K[43]) ; <grouped>
+       [233] op=0 DATA_SLOT A=26 B="Default" (K[93]) C=27 ; <grouped>
+-- example: proto 0 [248]
+   [245] op=0 DATA_SLOT A=23 B=26 C=2 ; <orphan>
+   [246] op=0 DATA_SLOT A=24 B=23 C="AddColorPicker" (K[111]) ; <orphan>
+   [247] op=194 LOADK A=26 B="hookColor" (K[117]) C=nil
+>> [248] op=66 SO_NEWTABLE_GETTABLE A=27 B=0 C=3 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [249] op=0 DATA_SLOT A=28 B=17 C="espColors" (K[42]) ; <grouped>
+       [250] op=0 DATA_SLOT A=28 B=28 C="hook" (K[49]) ; <grouped>
+       [251] op=0 DATA_SLOT A=27 B="Default" (K[93]) C=28 ; <grouped>
+-- example: proto 0 [266]
+   [263] op=0 DATA_SLOT A=24 B=27 C=2 ; <orphan>
+   [264] op=0 DATA_SLOT A=25 B=24 C="AddColorPicker" (K[111]) ; <orphan>
+   [265] op=194 LOADK A=27 B="palletColor" (K[122]) C=nil
+>> [266] op=66 SO_NEWTABLE_GETTABLE A=28 B=0 C=3 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [267] op=0 DATA_SLOT A=29 B=17 C="espColors" (K[42]) ; <grouped>
+       [268] op=0 DATA_SLOT A=29 B=29 C="pallet" (K[53]) ; <grouped>
+       [269] op=0 DATA_SLOT A=28 B="Default" (K[93]) C=29 ; <grouped>
+-- (2 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=99 SO_SELF_CALL_EQ step=3 expected 2 -> found 0  (total 5 site(s))
+all sites: proto 0 [897], proto 0 [1220], proto 0 [1278], proto 0 [2046], proto 0 [2052]
+-- example: proto 0 [897]
+   [894] op=85 UPVAL_BIND A=0 B=12 C=0
+   [895] op=72 GETGLOBAL A=34 B="game" (K[5]) C=nil
+   [896] op=194 LOADK A=36 B="GetService" (K[269]) C=nil
+>> [897] op=99 SO_SELF_CALL_EQ A=34 B=34 C=36 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 0
+   [898] op=194 LOADK A=36 B="ReplicatedStorage" (K[15]) C=nil
+   [899] op=164 CALL_FIXED_1 A=34 B=36 C=2
+   [900] op=376 GETTABLE_K A=34 B=34 C="Remotes" (K[248])
+-- example: proto 0 [1220]
+   [1217] op=194 LOADK A=29 B="speedAttributeLoop" (K[325]) C=nil
+   [1218] op=209 GETTABLE_R A=29 B=17 C=29
+   [1219] op=194 LOADK A=31 B="Disconnect" (K[326]) C=nil
+>> [1220] op=99 SO_SELF_CALL_EQ A=29 B=29 C=31 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 0
+   [1221] op=196 CALL_FIXED_0 A=29 B=2 C=1
+   [1222] op=194 LOADK A=29 B="speedAttributeLoop" (K[325]) C=nil
+   [1223] op=194 LOADK A=30 B="Heartbeat" (K[268]) C=nil
+-- example: proto 0 [1278]
+   [1275] op=194 LOADK A=31 B="speedBoostLoop" (K[339]) C=nil
+   [1276] op=209 GETTABLE_R A=31 B=17 C=31
+   [1277] op=194 LOADK A=33 B="Disconnect" (K[326]) C=nil
+>> [1278] op=99 SO_SELF_CALL_EQ A=31 B=31 C=33 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 0
+   [1279] op=196 CALL_FIXED_0 A=31 B=2 C=1
+   [1280] op=194 LOADK A=31 B="speedBoostLoop" (K[339]) C=nil
+   [1281] op=194 LOADK A=32 B="Heartbeat" (K[268]) C=nil
+-- (2 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=180 SO_SELF_CALL_NOTIFY step=7 expected 6 -> found 5  (total 5 site(s))
+all sites: proto 0.70 [44], proto 0.75 [10], proto 0.75 [20], proto 0.76 [5], proto 0.137 [5]
+-- example: proto 0.70 [44]
+   [41] op=240 JMP A=0 B=42 C=nil
+   [42] op=240 JMP A=0 B=49 C=nil
+   [43] op=141 GETUPVAL A=1 B=3 C=0
+>> [44] op=180 SO_SELF_CALL_NOTIFY A=1 B=1 C="Notify" (K[17]) ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 5
+       [45] op=0 DATA_SLOT A=3 B=0 C=3 ; <grouped>
+       [46] op=0 DATA_SLOT A=3 B="Title" (K[18]) C="Instant Escape" (K[19]) ; <grouped>
+       [47] op=0 DATA_SLOT A=3 B="Description" (K[20]) C="You are not survivor!" (K[21]) ; <grouped>
+-- example: proto 0.75 [10]
+   [7] op=141 GETUPVAL A=1 B=1 C=0
+   [8] op=132 CALL_0_0 A=1 B=1 C=1
+   [9] op=141 GETUPVAL A=1 B=2 C=0
+>> [10] op=180 SO_SELF_CALL_NOTIFY A=1 B=1 C="Notify" (K[3]) ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 5
+       [11] op=0 DATA_SLOT A=3 B=0 C=3 ; <grouped>
+       [12] op=0 DATA_SLOT A=3 B="Title" (K[4]) C="Gate Tool" (K[5]) ; <grouped>
+       [13] op=0 DATA_SLOT A=3 B="Description" (K[6]) C="Gate tool added to your backpack!" (K[7]) ; <grouped>
+-- example: proto 0.75 [20]
+   [17] op=141 GETUPVAL A=1 B=3 C=0
+   [18] op=132 CALL_0_0 A=1 B=1 C=1
+   [19] op=141 GETUPVAL A=1 B=2 C=0
+>> [20] op=180 SO_SELF_CALL_NOTIFY A=1 B=1 C="Notify" (K[3]) ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 5
+       [21] op=0 DATA_SLOT A=3 B=0 C=3 ; <grouped>
+       [22] op=0 DATA_SLOT A=3 B="Title" (K[4]) C="Gate Tool" (K[5]) ; <grouped>
+       [23] op=0 DATA_SLOT A=3 B="Description" (K[6]) C="Gate tool removed!" (K[10]) ; <grouped>
+-- (2 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=183 SO_LOADK_SETTABLE_2 step=3 expected 2 -> found 5  (total 5 site(s))
+all sites: proto 0 [1350], proto 0 [1382], proto 0 [1485], proto 0 [1531], proto 0 [2194]
+-- example: proto 0 [1350]
+   [1347] op=0 DATA_SLOT A=38 B="Noclip Keybind" (K[348]) C=nil ; <orphan>
+   [1348] op=0 DATA_SLOT A=37 B="Text" (K[91]) C=38 ; <orphan>
+   [1349] op=194 LOADK A=38 B="Mode" (K[337]) C=nil
+>> [1350] op=183 SO_LOADK_SETTABLE_2 A=39 B="Toggle" (K[338]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1351] op=0 DATA_SLOT A=37 B=38 C=39 ; <grouped>
+       [1352] op=0 DATA_SLOT A=38 B="SyncToggleState" (K[349]) C=nil ; <grouped>
+   [1353] op=0 DATA_SLOT A=39 B=1 C=0 ; <orphan>
+-- example: proto 0 [1382]
+   [1379] op=0 DATA_SLOT A=39 B="Fly Keybind" (K[354]) C=nil ; <orphan>
+   [1380] op=0 DATA_SLOT A=38 B="Text" (K[91]) C=39 ; <orphan>
+   [1381] op=194 LOADK A=39 B="Mode" (K[337]) C=nil
+>> [1382] op=183 SO_LOADK_SETTABLE_2 A=40 B="Toggle" (K[338]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1383] op=0 DATA_SLOT A=38 B=39 C=40 ; <grouped>
+       [1384] op=0 DATA_SLOT A=39 B="SyncToggleState" (K[349]) C=nil ; <grouped>
+   [1385] op=0 DATA_SLOT A=40 B=1 C=0 ; <orphan>
+-- example: proto 0 [1485]
+   [1482] op=0 DATA_SLOT A=46 B="Inf Jump Keybind" (K[368]) C=nil ; <orphan>
+   [1483] op=0 DATA_SLOT A=45 B="Text" (K[91]) C=46 ; <orphan>
+   [1484] op=194 LOADK A=46 B="Mode" (K[337]) C=nil
+>> [1485] op=183 SO_LOADK_SETTABLE_2 A=47 B="Toggle" (K[338]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1486] op=0 DATA_SLOT A=45 B=46 C=47 ; <grouped>
+       [1487] op=0 DATA_SLOT A=46 B="SyncToggleState" (K[349]) C=nil ; <grouped>
+   [1488] op=0 DATA_SLOT A=47 B=1 C=0 ; <orphan>
+-- (2 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=281 SO_SETTABLE_CALL_2I step=2 expected 1 -> found 8  (total 5 site(s))
+all sites: proto 0 [332], proto 0 [344], proto 0 [402], proto 0 [444], proto 0 [456]
+-- example: proto 0 [332]
+   [329] op=310 CLOSURE A=34 B=14 C=2
+   [330] op=85 UPVAL_BIND A=0 B=5 C=0
+   [331] op=85 UPVAL_BIND A=0 B=16 C=0
+>> [332] op=281 SO_SETTABLE_CALL_2I A=33 B="Callback" (K[96]) C=34 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [333] op=0 DATA_SLOT A=30 B=33 C=2 ; <grouped>
+   [334] op=0 DATA_SLOT A=31 B=29 C="AddToggle" (K[89]) ; <orphan>
+   [335] op=0 DATA_SLOT A=33 B="playerEspBoxes3D" (K[142]) C=nil ; <orphan>
+-- example: proto 0 [344]
+   [341] op=310 CLOSURE A=35 B=15 C=2
+   [342] op=85 UPVAL_BIND A=0 B=5 C=0
+   [343] op=85 UPVAL_BIND A=0 B=16 C=0
+>> [344] op=281 SO_SETTABLE_CALL_2I A=34 B="Callback" (K[96]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [345] op=0 DATA_SLOT A=31 B=34 C=2 ; <grouped>
+   [346] op=0 DATA_SLOT A=32 B=29 C="AddToggle" (K[89]) ; <orphan>
+   [347] op=0 DATA_SLOT A=34 B="playerEspNames" (K[145]) C=nil ; <orphan>
+-- example: proto 0 [402]
+   [399] op=310 CLOSURE A=36 B=20 C=2
+   [400] op=85 UPVAL_BIND A=0 B=5 C=0
+   [401] op=85 UPVAL_BIND A=0 B=16 C=0
+>> [402] op=281 SO_SETTABLE_CALL_2I A=35 B="Callback" (K[96]) C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [403] op=0 DATA_SLOT A=32 B=35 C=2 ; <grouped>
+   [404] op=0 DATA_SLOT A=33 B=29 C="AddToggle" (K[89]) ; <orphan>
+   [405] op=0 DATA_SLOT A=35 B="playerEspHealthText" (K[160]) C=nil ; <orphan>
+-- (2 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=344 SO_SETTABLE_CALL_1N step=2 expected 1 -> found 8  (total 5 site(s))
+all sites: proto 0 [355], proto 0 [366], proto 0 [377], proto 0 [467], proto 0 [478]
+-- example: proto 0 [355]
+   [352] op=0 DATA_SLOT A=35 B="Default" (K[93]) C=36 ; <orphan>
+   [353] op=310 CLOSURE A=36 B=16 C=1
+   [354] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [355] op=344 SO_SETTABLE_CALL_1N A=35 B="Callback" (K[96]) C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [356] op=0 DATA_SLOT A=32 B=35 C=1 ; <grouped>
+   [357] op=0 DATA_SLOT A=32 B=29 C="AddToggle" (K[89]) ; <orphan>
+   [358] op=0 DATA_SLOT A=34 B="playerEspDistance" (K[148]) C=nil ; <orphan>
+-- example: proto 0 [366]
+   [363] op=0 DATA_SLOT A=35 B="Default" (K[93]) C=36 ; <orphan>
+   [364] op=310 CLOSURE A=36 B=17 C=1
+   [365] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [366] op=344 SO_SETTABLE_CALL_1N A=35 B="Callback" (K[96]) C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [367] op=0 DATA_SLOT A=32 B=35 C=1 ; <grouped>
+   [368] op=0 DATA_SLOT A=32 B=29 C="AddToggle" (K[89]) ; <orphan>
+   [369] op=0 DATA_SLOT A=34 B="playerEspWeapon" (K[151]) C=nil ; <orphan>
+-- example: proto 0 [377]
+   [374] op=0 DATA_SLOT A=35 B="Default" (K[93]) C=36 ; <orphan>
+   [375] op=310 CLOSURE A=36 B=18 C=1
+   [376] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [377] op=344 SO_SETTABLE_CALL_1N A=35 B="Callback" (K[96]) C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [378] op=0 DATA_SLOT A=32 B=35 C=1 ; <grouped>
+   [379] op=0 DATA_SLOT A=32 B=29 C="AddToggle" (K[89]) ; <orphan>
+   [380] op=0 DATA_SLOT A=34 B="playerEspTracers" (K[154]) C=nil ; <orphan>
+-- (2 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=346 SO_SETTABLE_CALL_1O step=2 expected 1 -> found 9  (total 5 site(s))
+all sites: proto 0 [219], proto 0 [237], proto 0 [255], proto 0 [273], proto 0 [291]
+-- example: proto 0 [219]
+   [216] op=333 SETTABLE_KK A=25 B="Default" (K[93]) C=false (K[24])
+   [217] op=310 CLOSURE A=26 B=8 C=1
+   [218] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [219] op=346 SO_SETTABLE_CALL_1O A=25 B="Callback" (K[96]) C=26 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [220] op=0 DATA_SLOT A=22 B=25 C=1 ; <grouped>
+   [221] op=0 DATA_SLOT A=22 B=21 C="AddToggle" (K[89]) ; <orphan>
+   [222] op=0 DATA_SLOT A=24 B="generatorEsp" (K[108]) C=nil ; <orphan>
+-- example: proto 0 [237]
+   [234] op=0 DATA_SLOT A=26 B="Title" (K[66]) C="Generator Color" (K[113]) ; <orphan>
+   [235] op=310 CLOSURE A=27 B=9 C=1
+   [236] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [237] op=346 SO_SETTABLE_CALL_1O A=26 B="Callback" (K[96]) C=27 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [238] op=0 DATA_SLOT A=23 B=26 C=1 ; <grouped>
+   [239] op=0 DATA_SLOT A=23 B=21 C="AddToggle" (K[89]) ; <orphan>
+   [240] op=0 DATA_SLOT A=25 B="hookESP" (K[114]) C=nil ; <orphan>
+-- example: proto 0 [255]
+   [252] op=0 DATA_SLOT A=27 B="Title" (K[66]) C="Hook Color" (K[118]) ; <orphan>
+   [253] op=310 CLOSURE A=28 B=10 C=1
+   [254] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [255] op=346 SO_SETTABLE_CALL_1O A=27 B="Callback" (K[96]) C=28 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [256] op=0 DATA_SLOT A=24 B=27 C=1 ; <grouped>
+   [257] op=0 DATA_SLOT A=24 B=21 C="AddToggle" (K[89]) ; <orphan>
+   [258] op=0 DATA_SLOT A=26 B="palletEsp" (K[119]) C=nil ; <orphan>
+-- (2 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=290 SO_GETUPVAL_SELF_4 step=2 expected 1 -> found 6  (total 4 site(s))
+all sites: proto 0 [1356], proto 0 [1464], proto 0 [1930], proto 0 [2017]
+-- example: proto 0 [1356]
+   [1353] op=0 DATA_SLOT A=39 B=1 C=0 ; <orphan>
+   [1354] op=0 DATA_SLOT A=37 B=38 C=39 ; <orphan>
+   [1355] op=0 DATA_SLOT A=34 B=37 C=1 ; <orphan>
+>> [1356] op=290 SO_GETUPVAL_SELF_4 A=34 B=21 C="AddToggle" (K[89]) ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [1357] op=0 DATA_SLOT A=36 B="fly" (K[350]) C=nil ; <grouped>
+   [1358] op=0 DATA_SLOT A=37 B=0 C=3 ; <orphan>
+   [1359] op=0 DATA_SLOT A=38 B="Fly" (K[351]) C=nil ; <orphan>
+-- example: proto 0 [1464]
+   [1461] op=85 UPVAL_BIND A=0 B=37 C=0
+   [1462] op=85 UPVAL_BIND A=0 B=17 C=0
+   [1463] op=85 UPVAL_BIND A=0 B=38 C=0
+>> [1464] op=290 SO_GETUPVAL_SELF_4 A=41 B=21 C="AddToggle" (K[89]) ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [1465] op=0 DATA_SLOT A=43 B="infjump" (K[364]) C=nil ; <grouped>
+   [1466] op=0 DATA_SLOT A=44 B=0 C=3 ; <orphan>
+   [1467] op=0 DATA_SLOT A=45 B="Infinite Jump" (K[365]) C=nil ; <orphan>
+-- example: proto 0 [1930]
+   [1927] op=85 UPVAL_BIND A=0 B=11 C=0
+   [1928] op=303 SETTABLE_RK A=36 B="Callback" (K[96]) C=37
+   [1929] op=82 CALL_1_0 A=33 B=36 C=1
+>> [1930] op=290 SO_GETUPVAL_SELF_4 A=33 B=25 C="AddToggle" (K[89]) ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [1931] op=0 DATA_SLOT A=35 B="ForceTime" (K[488]) C=nil ; <grouped>
+   [1932] op=0 DATA_SLOT A=36 B=0 C=3 ; <orphan>
+   [1933] op=0 DATA_SLOT A=37 B="Force Time" (K[489]) C=nil ; <orphan>
+-- (1 more site(s) with this pattern omitted; see all-sites list above)
+
+### op=29 SO_LOADK_SETTABLE step=2 expected 1 -> found 5  (total 3 site(s))
+all sites: proto 0 [1184], proto 0 [1601], proto 0 [2097]
+-- example: proto 0 [1184]
+   [1181] op=0 DATA_SLOT A=31 B="Text" (K[91]) C=32 ; <orphan>
+   [1182] op=0 DATA_SLOT A=32 B=0 C=nil ; <orphan>
+   [1183] op=0 DATA_SLOT A=31 B="Default" (K[93]) C=32 ; <orphan>
+>> [1184] op=29 SO_LOADK_SETTABLE A=32 B=0 C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1185] op=0 DATA_SLOT A=31 B="Min" (K[181]) C=32 ; <grouped>
+   [1186] op=0 DATA_SLOT A=32 B=50 C=nil ; <orphan>
+   [1187] op=0 DATA_SLOT A=31 B="Max" (K[182]) C=32 ; <orphan>
+-- example: proto 0 [1601]
+   [1598] op=0 DATA_SLOT A=28 B="flingStrength" (K[379]) C=nil ; <orphan>
+   [1599] op=0 DATA_SLOT A=28 B=17 C=28 ; <orphan>
+   [1600] op=0 DATA_SLOT A=27 B="Default" (K[93]) C=28 ; <orphan>
+>> [1601] op=29 SO_LOADK_SETTABLE A=28 B=1000 C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1602] op=0 DATA_SLOT A=27 B="Min" (K[181]) C=28 ; <grouped>
+   [1603] op=0 DATA_SLOT A=28 B=50000 C=nil ; <orphan>
+   [1604] op=0 DATA_SLOT A=27 B="Max" (K[182]) C=28 ; <orphan>
+-- example: proto 0 [2097]
+   [2094] op=194 LOADK A=57 B="Glass" (K[513]) C=nil
+   [2095] op=179 SO_SETLIST_FIXED A=52 B=57 C=1
+   [2096] op=303 SETTABLE_RK A=51 B="Values" (K[194]) C=52
+>> [2097] op=29 SO_LOADK_SETTABLE A=52 B=1 C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [2098] op=0 DATA_SLOT A=51 B="Default" (K[93]) C=52 ; <grouped>
+   [2099] op=0 DATA_SLOT A=52 B="Select Material" (K[514]) C=nil ; <orphan>
+   [2100] op=0 DATA_SLOT A=51 B="Text" (K[91]) C=52 ; <orphan>
+
+### op=47 SO_GETUPVAL_SELF_TEST2 step=6 expected 5 -> found 4  (total 3 site(s))
+all sites: proto 0.2 [1], proto 0.7 [1], proto 0.67.0 [15]
+-- example: proto 0.2 [1]
+>> [1] op=47 SO_GETUPVAL_SELF_TEST2 A=1 B=0 C=0 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [2] op=0 DATA_SLOT A=1 B=1 C="FindFirstChild" (K[1]) ; <grouped>
+       [3] op=0 DATA_SLOT A=3 B="Skillcheck-gen" (K[2]) C=nil ; <grouped>
+       [4] op=0 DATA_SLOT A=1 B=3 C=2 ; <grouped>
+-- example: proto 0.7 [1]
+>> [1] op=47 SO_GETUPVAL_SELF_TEST2 A=0 B=0 C=0 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [2] op=0 DATA_SLOT A=0 B=0 C="FindFirstChild" (K[1]) ; <grouped>
+       [3] op=0 DATA_SLOT A=2 B="SkillCheckPromptGui" (K[2]) C=nil ; <grouped>
+       [4] op=0 DATA_SLOT A=0 B=2 C=2 ; <grouped>
+-- example: proto 0.67.0 [15]
+   [12] op=68 SELF_K A=0 B=0 C="GetAttribute" (K[6])
+   [13] op=194 LOADK A=2 B="Speed" (K[7]) C=nil
+   [14] op=164 CALL_FIXED_1 A=0 B=2 C=2
+>> [15] op=47 SO_GETUPVAL_SELF_TEST2 A=1 B=2 C=0 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [16] op=0 DATA_SLOT A=1 B=1 C="GetAttribute" (K[6]) ; <grouped>
+       [17] op=0 DATA_SLOT A=3 B="speedboost" (K[8]) C=nil ; <grouped>
+       [18] op=0 DATA_SLOT A=1 B=3 C=2 ; <grouped>
+
+### op=52 SO_SELF_GETUPVAL_CALL step=5 expected 4 -> found 5  (total 3 site(s))
+all sites: proto 0.83 [20], proto 0.86 [19], proto 0.101 [17]
+-- example: proto 0.83 [20]
+   [17] op=240 JMP A=0 B=18 C=nil
+   [18] op=240 JMP A=0 B=25 C=nil
+   [19] op=72 GETGLOBAL A=5 B="table" (K[5]) C=nil
+>> [20] op=52 SO_SELF_GETUPVAL_CALL A=5 B=5 C="remove" (K[6]) ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [21] op=0 DATA_SLOT A=6 B=0 C=0 ; <grouped>
+       [22] op=0 DATA_SLOT A=6 B=6 C="connections" (K[4]) ; <grouped>
+       [23] op=0 DATA_SLOT A=7 B=3 C=0 ; <grouped>
+-- example: proto 0.86 [19]
+   [16] op=157 EQ_RR A=4 B=24 C=5
+   [17] op=240 JMP A=0 B=24 C=nil
+   [18] op=72 GETGLOBAL A=5 B="table" (K[5]) C=nil
+>> [19] op=52 SO_SELF_GETUPVAL_CALL A=5 B=5 C="remove" (K[6]) ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [20] op=0 DATA_SLOT A=6 B=0 C=0 ; <grouped>
+       [21] op=0 DATA_SLOT A=6 B=6 C="connections" (K[4]) ; <grouped>
+       [22] op=0 DATA_SLOT A=7 B=3 C=0 ; <grouped>
+-- example: proto 0.101 [17]
+   [14] op=157 EQ_RR A=4 B=22 C=5
+   [15] op=240 JMP A=0 B=22 C=nil
+   [16] op=72 GETGLOBAL A=5 B="table" (K[4]) C=nil
+>> [17] op=52 SO_SELF_GETUPVAL_CALL A=5 B=5 C="remove" (K[5]) ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [18] op=0 DATA_SLOT A=6 B=1 C=0 ; <grouped>
+       [19] op=0 DATA_SLOT A=6 B=6 C="connections" (K[3]) ; <grouped>
+       [20] op=0 DATA_SLOT A=7 B=3 C=0 ; <grouped>
+
+### op=108 SO_SETTABLE_CALL_1D step=2 expected 1 -> found 9  (total 3 site(s))
+all sites: proto 0 [719], proto 0 [754], proto 0 [771]
+-- example: proto 0 [719]
+   [716] op=85 UPVAL_BIND A=0 B=16 C=0
+   [717] op=303 SETTABLE_RK A=34 B="IsEnabled" (K[231]) C=35
+   [718] op=116 SO_CLOSURE_NO_UPVAL A=35 B=42 C=nil
+>> [719] op=108 SO_SETTABLE_CALL_1D A=34 B="OnAdded" (K[232]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [720] op=0 DATA_SLOT A=31 B=34 C=1 ; <grouped>
+   [721] op=0 DATA_SLOT A=31 B=5 C="AddObjectListener" (K[219]) ; <orphan>
+   [722] op=0 DATA_SLOT A=33 B="workspace" (K[220]) C=nil ; <orphan>
+-- example: proto 0 [754]
+   [751] op=303 SETTABLE_RK A=34 B="PrimaryPart" (K[230]) C=35
+   [752] op=310 CLOSURE A=35 B=49 C=1
+   [753] op=85 UPVAL_BIND A=0 B=16 C=0
+>> [754] op=108 SO_SETTABLE_CALL_1D A=34 B="IsEnabled" (K[231]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [755] op=0 DATA_SLOT A=31 B=34 C=1 ; <grouped>
+   [756] op=0 DATA_SLOT A=31 B=5 C="AddObjectListener" (K[219]) ; <orphan>
+   [757] op=0 DATA_SLOT A=33 B="workspace" (K[220]) C=nil ; <orphan>
+-- example: proto 0 [771]
+   [768] op=303 SETTABLE_RK A=34 B="PrimaryPart" (K[230]) C=35
+   [769] op=310 CLOSURE A=35 B=52 C=1
+   [770] op=85 UPVAL_BIND A=0 B=16 C=0
+>> [771] op=108 SO_SETTABLE_CALL_1D A=34 B="IsEnabled" (K[231]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [772] op=0 DATA_SLOT A=31 B=34 C=1 ; <grouped>
+   [773] op=0 DATA_SLOT A=31 B=5 C="AddObjectListener" (K[219]) ; <orphan>
+   [774] op=0 DATA_SLOT A=33 B="workspace" (K[220]) C=nil ; <orphan>
+
+### op=216 SO_CALL_SETTABLE_INST step=8 expected 7 -> found 9  (total 3 site(s))
+all sites: proto 0.80 [47], proto 0.82 [37], proto 0.85 [36]
+-- example: proto 0.80 [47]
+   [44] op=310 CLOSURE A=3 B=0 C=2
+   [45] op=53 SO_CLOSURE_UPVAL A=0 B=0 C=0
+   [46] op=53 SO_CLOSURE_UPVAL A=0 B=1 C=0
+>> [47] op=216 SO_CALL_SETTABLE_INST A=1 B=3 C=2 ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [48] op=0 DATA_SLOT A=0 B="noclipLoop" (K[10]) C=1 ; <grouped>
+       [49] op=0 DATA_SLOT A=0 B="table" (K[3]) C=nil ; <grouped>
+       [50] op=0 DATA_SLOT A=0 B=0 C="insert" (K[14]) ; <grouped>
+-- example: proto 0.82 [37]
+   [34] op=53 SO_CLOSURE_UPVAL A=0 B=1 C=0
+   [35] op=85 UPVAL_BIND A=0 B=0 C=0
+   [36] op=85 UPVAL_BIND A=0 B=1 C=0
+>> [37] op=216 SO_CALL_SETTABLE_INST A=3 B=5 C=2 ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [38] op=0 DATA_SLOT A=2 B="CFloop" (K[8]) C=3 ; <grouped>
+       [39] op=0 DATA_SLOT A=2 B="table" (K[12]) C=nil ; <grouped>
+       [40] op=0 DATA_SLOT A=2 B=2 C="insert" (K[13]) ; <grouped>
+-- example: proto 0.85 [36]
+   [33] op=53 SO_CLOSURE_UPVAL A=0 B=1 C=0
+   [34] op=85 UPVAL_BIND A=0 B=0 C=0
+   [35] op=53 SO_CLOSURE_UPVAL A=0 B=3 C=0
+>> [36] op=216 SO_CALL_SETTABLE_INST A=2 B=4 C=2 ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [37] op=0 DATA_SLOT A=1 B="VflyLoop" (K[3]) C=2 ; <grouped>
+       [38] op=0 DATA_SLOT A=1 B="table" (K[7]) C=nil ; <grouped>
+       [39] op=0 DATA_SLOT A=1 B=1 C="insert" (K[8]) ; <grouped>
+
+### op=226 SO_CALL_EMPTY_2 step=2 expected 1 -> found 0  (total 3 site(s))
+all sites: proto 0 [1537], proto 0.1 [47], proto 0.89 [25]
+-- example: proto 0 [1537]
+   [1534] op=0 DATA_SLOT A=50 B=1 C=0 ; <orphan>
+   [1535] op=0 DATA_SLOT A=48 B=49 C=50 ; <orphan>
+   [1536] op=0 DATA_SLOT A=45 B=48 C=1 ; <orphan>
+>> [1537] op=226 SO_CALL_EMPTY_2 A=22 B=0 C=0 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [1538] op=376 GETTABLE_K A=21 B=19 C="Main" (K[77])
+   [1539] op=68 SELF_K A=21 B=21 C="AddLeftGroupbox" (K[86])
+   [1540] op=194 LOADK A=23 B="Fling" (K[378]) C=nil
+-- example: proto 0.1 [47]
+   [44] op=310 CLOSURE A=6 B=0 C=1
+   [45] op=85 UPVAL_BIND A=0 B=4 C=0
+   [46] op=196 CALL_FIXED_0 A=5 B=2 C=1
+>> [47] op=226 SO_CALL_EMPTY_2 A=3 B=0 C=0 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [48] op=26 FORLOOP A=0 B=33 C=2
+   [49] op=240 JMP A=0 B=33 C=nil
+   [50] op=72 GETGLOBAL A=0 B="table" (K[20]) C=nil
+-- example: proto 0.89 [25]
+   [22] op=53 SO_CLOSURE_UPVAL A=0 B=0 C=0
+   [23] op=85 UPVAL_BIND A=0 B=1 C=0
+   [24] op=196 CALL_FIXED_0 A=2 B=2 C=1
+>> [25] op=226 SO_CALL_EMPTY_2 A=1 B=0 C=0 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [26] op=135 RETURN_VOID A=0 B=1 C=0
+
+### op=251 SO_SELF_CALL_STOP_DEST step=6 expected 5 -> found 4  (total 3 site(s))
+all sites: proto 0.42.0 [8], proto 0.134 [14], proto 0.136 [26]
+-- example: proto 0.42.0 [8]
+       [5] op=0 DATA_SLOT A=0 B=12 C=100 ; <grouped>
+   [6] op=240 JMP A=0 B=12 C=nil
+   [7] op=141 GETUPVAL A=0 B=1 C=0
+>> [8] op=251 SO_SELF_CALL_STOP_DEST A=0 B=0 C="Remove" (K[4]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [9] op=0 DATA_SLOT A=0 B=2 C=1 ; <grouped>
+       [10] op=0 DATA_SLOT A=0 B=2 C=0 ; <grouped>
+       [11] op=0 DATA_SLOT A=0 B=0 C="Disconnect" (K[5]) ; <grouped>
+-- example: proto 0.134 [14]
+   [11] op=240 JMP A=0 B=12 C=nil
+   [12] op=240 JMP A=0 B=20 C=nil
+   [13] op=141 GETUPVAL A=1 B=1 C=0
+>> [14] op=251 SO_SELF_CALL_STOP_DEST A=1 B=1 C="Stop" (K[1]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [15] op=0 DATA_SLOT A=1 B=2 C=1 ; <grouped>
+       [16] op=0 DATA_SLOT A=1 B=1 C=0 ; <grouped>
+       [17] op=0 DATA_SLOT A=1 B=1 C="Destroy" (K[2]) ; <grouped>
+-- example: proto 0.136 [26]
+   [23] op=240 JMP A=0 B=24 C=nil
+   [24] op=240 JMP A=0 B=32 C=nil
+   [25] op=141 GETUPVAL A=1 B=4 C=0
+>> [26] op=251 SO_SELF_CALL_STOP_DEST A=1 B=1 C="Stop" (K[1]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [27] op=0 DATA_SLOT A=1 B=2 C=1 ; <grouped>
+       [28] op=0 DATA_SLOT A=1 B=4 C=0 ; <grouped>
+       [29] op=0 DATA_SLOT A=1 B=1 C="Destroy" (K[2]) ; <grouped>
+
+### op=276 SO_SETTABLE_CALL_1L step=2 expected 1 -> found 9  (total 3 site(s))
+all sites: proto 0 [518], proto 0 [590], proto 0 [603]
+-- example: proto 0 [518]
+   [515] op=333 SETTABLE_KK A=32 B="Tooltip" (K[94]) C="Sets how many of the 31 highlight slots to use. Lower if game highlights flicker." (K[184])
+   [516] op=310 CLOSURE A=33 B=29 C=1
+   [517] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [518] op=276 SO_SETTABLE_CALL_1L A=32 B="Callback" (K[96]) C=33 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [519] op=0 DATA_SLOT A=29 B=32 C=1 ; <grouped>
+   [520] op=0 DATA_SLOT A=29 B=28 C="AddSlider" (K[177]) ; <orphan>
+   [521] op=0 DATA_SLOT A=31 B="espHiglightDist" (K[185]) C=nil ; <orphan>
+-- example: proto 0 [590]
+   [587] op=333 SETTABLE_KK A=34 B="Title" (K[66]) C="Highlight Outline Color" (K[205])
+   [588] op=310 CLOSURE A=35 B=34 C=1
+   [589] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [590] op=276 SO_SETTABLE_CALL_1L A=34 B="Callback" (K[96]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [591] op=0 DATA_SLOT A=31 B=34 C=1 ; <grouped>
+   [592] op=0 DATA_SLOT A=31 B=28 C="AddSlider" (K[177]) ; <orphan>
+   [593] op=0 DATA_SLOT A=33 B="espHighlightFillTrans" (K[206]) C=nil ; <orphan>
+-- example: proto 0 [603]
+   [600] op=333 SETTABLE_KK A=34 B="Suffix" (K[189]) C="%" (K[208])
+   [601] op=310 CLOSURE A=35 B=35 C=1
+   [602] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [603] op=276 SO_SETTABLE_CALL_1L A=34 B="Callback" (K[96]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [604] op=0 DATA_SLOT A=31 B=34 C=1 ; <grouped>
+   [605] op=0 DATA_SLOT A=31 B=28 C="AddSlider" (K[177]) ; <orphan>
+   [606] op=0 DATA_SLOT A=33 B="espHighlightOutlineTrans" (K[209]) C=nil ; <orphan>
+
+### op=294 SO_SETTABLE_CALL_2L step=2 expected 1 -> found 9  (total 3 site(s))
+all sites: proto 0 [1339], proto 0 [1371], proto 0 [1474]
+-- example: proto 0 [1339]
+   [1336] op=0 DATA_SLOT A=37 B=0 C=0 ; <orphan>
+   [1337] op=0 DATA_SLOT A=36 B="Default" (K[93]) C=37 ; <orphan>
+   [1338] op=116 SO_CLOSURE_NO_UPVAL A=37 B=95 C=nil
+>> [1339] op=294 SO_SETTABLE_CALL_2L A=36 B="Callback" (K[96]) C=37 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1340] op=0 DATA_SLOT A=33 B=36 C=2 ; <grouped>
+   [1341] op=0 DATA_SLOT A=36 B="AddKeyPicker" (K[334]) C=nil ; <orphan>
+   [1342] op=0 DATA_SLOT A=34 B=33 C=36 ; <orphan>
+-- example: proto 0 [1371]
+   [1368] op=85 UPVAL_BIND A=0 B=26 C=0
+   [1369] op=85 UPVAL_BIND A=0 B=24 C=0
+   [1370] op=85 UPVAL_BIND A=0 B=27 C=0
+>> [1371] op=294 SO_SETTABLE_CALL_2L A=37 B="Callback" (K[96]) C=38 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1372] op=0 DATA_SLOT A=34 B=37 C=2 ; <grouped>
+   [1373] op=0 DATA_SLOT A=37 B="AddKeyPicker" (K[334]) C=nil ; <orphan>
+   [1374] op=0 DATA_SLOT A=35 B=34 C=37 ; <orphan>
+-- example: proto 0 [1474]
+   [1471] op=310 CLOSURE A=45 B=102 C=2
+   [1472] op=85 UPVAL_BIND A=0 B=39 C=0
+   [1473] op=85 UPVAL_BIND A=0 B=40 C=0
+>> [1474] op=294 SO_SETTABLE_CALL_2L A=44 B="Callback" (K[96]) C=45 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1475] op=0 DATA_SLOT A=41 B=44 C=2 ; <grouped>
+   [1476] op=0 DATA_SLOT A=44 B="AddKeyPicker" (K[334]) C=nil ; <orphan>
+   [1477] op=0 DATA_SLOT A=42 B=41 C=44 ; <orphan>
+
+### op=369 SO_SETTABLE_CALL_1S step=2 expected 1 -> found 9  (total 3 site(s))
+all sites: proto 0 [1312], proto 0 [1403], proto 0 [1941]
+-- example: proto 0 [1312]
+   [1309] op=303 SETTABLE_RK A=34 B="Rounding" (K[183]) C=35
+   [1310] op=310 CLOSURE A=35 B=93 C=1
+   [1311] op=85 UPVAL_BIND A=0 B=13 C=0
+>> [1312] op=369 SO_SETTABLE_CALL_1S A=34 B="Callback" (K[96]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1313] op=0 DATA_SLOT A=31 B=34 C=2 ; <grouped>
+   [1314] op=0 DATA_SLOT A=32 B=21 C="AddSlider" (K[177]) ; <orphan>
+   [1315] op=0 DATA_SLOT A=34 B="hipheight" (K[342]) C=nil ; <orphan>
+-- example: proto 0 [1403]
+   [1400] op=303 SETTABLE_RK A=38 B="Rounding" (K[183]) C=39
+   [1401] op=310 CLOSURE A=39 B=97 C=1
+   [1402] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1403] op=369 SO_SETTABLE_CALL_1S A=38 B="Callback" (K[96]) C=39 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1404] op=0 DATA_SLOT A=35 B=38 C=2 ; <grouped>
+   [1405] op=0 DATA_SLOT A=36 B=21 C="AddSlider" (K[177]) ; <orphan>
+   [1406] op=0 DATA_SLOT A=38 B="vflyspeed" (K[359]) C=nil ; <orphan>
+-- example: proto 0 [1941]
+   [1938] op=85 UPVAL_BIND A=0 B=11 C=0
+   [1939] op=85 UPVAL_BIND A=0 B=15 C=0
+   [1940] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1941] op=369 SO_SETTABLE_CALL_1S A=36 B="Callback" (K[96]) C=37 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1942] op=0 DATA_SLOT A=33 B=36 C=2 ; <grouped>
+   [1943] op=0 DATA_SLOT A=34 B=25 C="AddSlider" (K[177]) ; <orphan>
+   [1944] op=0 DATA_SLOT A=36 B="TimeSlider" (K[490]) C=nil ; <orphan>
+
+### op=377 SO_TFORLOOP_JMP step=2 expected 1 -> found 0  (total 3 site(s))
+all sites: proto 0.64 [51], proto 0.70 [26], proto 0.125 [27]
+-- example: proto 0.64 [51]
+   [48] op=0 DATA_SLOT A=4 B="getgc" (K[16]) C=nil ; <orphan>
+   [49] op=0 DATA_SLOT A=5 B=1 C=0 ; <orphan>
+   [50] op=0 DATA_SLOT A=4 B=5 C=0 ; <orphan>
+>> [51] op=377 SO_TFORLOOP_JMP A=3 B=0 C=5 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [52] op=240 JMP A=0 B=98 C=nil
+   [53] op=72 GETGLOBAL A=8 B="typeof" (K[17]) C=nil
+   [54] op=309 MOVE A=9 B=7 C=0
+-- example: proto 0.70 [26]
+   [23] op=376 GETTABLE_K A=2 B=2 C="Map" (K[11])
+   [24] op=68 SELF_K A=2 B=2 C="GetChildren" (K[12])
+   [25] op=0 DATA_SLOT A=2 B=3 C=0 ; <orphan>
+>> [26] op=377 SO_TFORLOOP_JMP A=1 B=0 C=3 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [27] op=240 JMP A=0 B=36 C=nil
+   [28] op=376 GETTABLE_K A=6 B=5 C="Name" (K[7])
+   [29] op=355 EQ_RK A=6 B=36 C="Fininshline" (K[13])
+-- example: proto 0.125 [27]
+   [24] op=72 GETGLOBAL A=4 B="ipairs" (K[7]) C=nil
+   [25] op=68 SELF_K A=5 B=0 C="GetDescendants" (K[9])
+   [26] op=0 DATA_SLOT A=5 B=6 C=0 ; <orphan>
+>> [27] op=377 SO_TFORLOOP_JMP A=4 B=0 C=6 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [28] op=240 JMP A=0 B=53 C=nil
+   [29] op=68 SELF_K A=9 B=8 C="IsA" (K[10])
+   [30] op=194 LOADK A=11 B="BasePart" (K[11]) C=nil
+
+### op=18 SO_CALL_SELF_LOADK step=4 expected 3 -> found 8  (total 2 site(s))
+all sites: proto 0 [1098], proto 0 [1119]
+-- example: proto 0 [1098]
+   [1095] op=85 UPVAL_BIND A=0 B=2 C=0
+   [1096] op=85 UPVAL_BIND A=0 B=45 C=0
+   [1097] op=303 SETTABLE_RK A=49 B="Callback" (K[96]) C=50
+>> [1098] op=18 SO_CALL_SELF_LOADK A=46 B=49 C=1 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [1099] op=0 DATA_SLOT A=48 B="AddButton" (K[305]) C=nil ; <grouped>
+       [1100] op=0 DATA_SLOT A=46 B=23 C=48 ; <grouped>
+       [1101] op=0 DATA_SLOT A=48 B=0 C=3 ; <grouped>
+-- example: proto 0 [1119]
+   [1116] op=0 DATA_SLOT A=46 B=46 C="Connect" (K[101]) ; <orphan>
+   [1117] op=310 CLOSURE A=48 B=77 C=1
+   [1118] op=85 UPVAL_BIND A=0 B=41 C=0
+>> [1119] op=18 SO_CALL_SELF_LOADK A=46 B=48 C=1 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [1120] op=0 DATA_SLOT A=48 B="AddButton" (K[305]) C=nil ; <grouped>
+       [1121] op=0 DATA_SLOT A=46 B=23 C=48 ; <grouped>
+       [1122] op=0 DATA_SLOT A=48 B=0 C=3 ; <grouped>
+
+### op=49 SO_VARARG_CALL_RET step=4 expected 3 -> found 4  (total 2 site(s))
+all sites: proto 0.57 [22], proto 0.63 [21]
+-- example: proto 0.57 [22]
+   [19] op=197 LOADNIL A=2 B=2 C=0
+   [20] op=229 RETURN_ONE A=2 B=2 C=0
+   [21] op=141 GETUPVAL A=2 B=2 C=0
+>> [22] op=49 SO_VARARG_CALL_RET A=3 B=0 C=0 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [23] op=0 DATA_SLOT A=4 B=0 C=0 ; <grouped>
+       [24] op=0 DATA_SLOT A=2 B=0 C=0 ; <grouped>
+       [25] op=0 DATA_SLOT A=2 B=0 C=0 ; <grouped>
+-- example: proto 0.63 [21]
+   [18] op=197 LOADNIL A=3 B=3 C=0
+   [19] op=229 RETURN_ONE A=3 B=2 C=0
+   [20] op=141 GETUPVAL A=3 B=2 C=0
+>> [21] op=49 SO_VARARG_CALL_RET A=4 B=0 C=0 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [22] op=0 DATA_SLOT A=5 B=0 C=0 ; <grouped>
+       [23] op=0 DATA_SLOT A=3 B=0 C=0 ; <grouped>
+       [24] op=0 DATA_SLOT A=3 B=0 C=0 ; <grouped>
+
+### op=73 SO_SELF_SETTABLE_NIL step=6 expected 5 -> found 4  (total 2 site(s))
+all sites: proto 0.114 [62], proto 0.123 [45]
+-- example: proto 0.114 [62]
+   [59] op=68 SELF_K A=1 B=1 C="Disconnect" (K[9])
+   [60] op=196 CALL_FIXED_0 A=1 B=2 C=1
+   [61] op=141 GETUPVAL A=1 B=2 C=0
+>> [62] op=73 SO_SELF_SETTABLE_NIL A=1 B=1 C="connections" (K[6]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [63] op=0 DATA_SLOT A=1 B="Ambient" (K[1]) C=nil ; <grouped>
+       [64] op=0 DATA_SLOT A=1 B=2 C=0 ; <grouped>
+       [65] op=0 DATA_SLOT A=1 B=1 C="connections" (K[6]) ; <grouped>
+-- example: proto 0.123 [45]
+   [42] op=68 SELF_K A=1 B=1 C="Disconnect" (K[7])
+   [43] op=196 CALL_FIXED_0 A=1 B=2 C=1
+   [44] op=141 GETUPVAL A=1 B=0 C=0
+>> [45] op=73 SO_SELF_SETTABLE_NIL A=1 B=1 C="connections" (K[1]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [46] op=0 DATA_SLOT A=1 B="SkyboxAdded" (K[2]) C=nil ; <grouped>
+       [47] op=0 DATA_SLOT A=1 B=0 C=0 ; <grouped>
+       [48] op=0 DATA_SLOT A=1 B=1 C="connections" (K[1]) ; <grouped>
+
+### op=96 SO_NEWTABLE_KV step=2 expected 1 -> found 9  (total 2 site(s))
+all sites: proto 0 [1299], proto 0 [1390]
+-- example: proto 0 [1299]
+   [1296] op=0 DATA_SLOT A=31 B=33 C=1 ; <orphan>
+   [1297] op=0 DATA_SLOT A=31 B=21 C="AddSlider" (K[177]) ; <orphan>
+   [1298] op=194 LOADK A=33 B="jumppower" (K[340]) C=nil
+>> [1299] op=96 SO_NEWTABLE_KV A=34 B=0 C=6 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1300] op=0 DATA_SLOT A=35 B="Jump Power" (K[341]) C=nil ; <grouped>
+   [1301] op=0 DATA_SLOT A=34 B="Text" (K[91]) C=35 ; <orphan>
+   [1302] op=0 DATA_SLOT A=35 B=50 C=nil ; <orphan>
+-- example: proto 0 [1390]
+   [1387] op=0 DATA_SLOT A=35 B=38 C=1 ; <orphan>
+   [1388] op=68 SELF_K A=35 B=21 C="AddSlider" (K[177])
+   [1389] op=194 LOADK A=37 B="cflyspeed" (K[355]) C=nil
+>> [1390] op=96 SO_NEWTABLE_KV A=38 B=0 C=6 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1391] op=0 DATA_SLOT A=39 B="CFrame Fly Speed" (K[356]) C=nil ; <grouped>
+   [1392] op=0 DATA_SLOT A=38 B="Text" (K[91]) C=39 ; <orphan>
+   [1393] op=0 DATA_SLOT A=39 B=50 C=nil ; <orphan>
+
+### op=114 SO_CALL_SETGLOBAL step=2 expected 1 -> found 9  (total 2 site(s))
+all sites: proto 0 [1229], proto 0 [1288]
+-- example: proto 0 [1229]
+   [1226] op=310 CLOSURE A=32 B=89 C=2
+   [1227] op=85 UPVAL_BIND A=0 B=13 C=0
+   [1228] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1229] op=114 SO_CALL_SETGLOBAL A=30 B=32 C=2 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1230] op=0 DATA_SLOT A=17 B=29 C=30 ; <grouped>
+   [1231] op=0 DATA_SLOT A=29 B="table" (K[327]) C=nil ; <orphan>
+   [1232] op=0 DATA_SLOT A=30 B="insert" (K[328]) C=nil ; <orphan>
+-- example: proto 0 [1288]
+   [1285] op=85 UPVAL_BIND A=0 B=13 C=0
+   [1286] op=85 UPVAL_BIND A=0 B=17 C=0
+   [1287] op=85 UPVAL_BIND A=0 B=15 C=0
+>> [1288] op=114 SO_CALL_SETGLOBAL A=32 B=34 C=2 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1289] op=0 DATA_SLOT A=17 B=31 C=32 ; <grouped>
+   [1290] op=0 DATA_SLOT A=31 B="table" (K[327]) C=nil ; <orphan>
+   [1291] op=0 DATA_SLOT A=32 B="insert" (K[328]) C=nil ; <orphan>
+
+### op=177 SO_CALL_GETUPVAL_SELF step=5 expected 4 -> found 5  (total 2 site(s))
+all sites: proto 0 [1003], proto 0 [1111]
+-- example: proto 0 [1003]
+   [1000] op=85 UPVAL_BIND A=0 B=13 C=0
+   [1001] op=85 UPVAL_BIND A=0 B=37 C=0
+   [1002] op=85 UPVAL_BIND A=0 B=38 C=0
+>> [1003] op=177 SO_CALL_GETUPVAL_SELF A=39 B=41 C=1 ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1004] op=0 DATA_SLOT A=41 B="GetPropertyChangedSignal" (K[294]) C=nil ; <grouped>
+       [1005] op=0 DATA_SLOT A=39 B=12 C=41 ; <grouped>
+       [1006] op=0 DATA_SLOT A=41 B="Team" (K[295]) C=nil ; <grouped>
+-- example: proto 0 [1111]
+   [1108] op=85 UPVAL_BIND A=0 B=2 C=0
+   [1109] op=85 UPVAL_BIND A=0 B=12 C=0
+   [1110] op=1 SO_SETTABLE_CHAIN A=48 B=49 C=50 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+>> [1111] op=177 SO_CALL_GETUPVAL_SELF A=46 B=48 C=1 ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1112] op=0 DATA_SLOT A=48 B="GetPropertyChangedSignal" (K[294]) C=nil ; <grouped>
+       [1113] op=0 DATA_SLOT A=46 B=12 C=48 ; <grouped>
+       [1114] op=0 DATA_SLOT A=48 B="Team" (K[295]) C=nil ; <grouped>
+
+### op=191 SO_SETTABLE_CALL_1I step=2 expected 1 -> found 4  (total 2 site(s))
+all sites: proto 0 [1211], proto 0 [1269]
+-- example: proto 0 [1211]
+   [1208] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+   [1209] op=310 CLOSURE A=33 B=88 C=1
+   [1210] op=85 UPVAL_BIND A=0 B=15 C=0
+>> [1211] op=191 SO_SETTABLE_CALL_1I A=32 B="Callback" (K[96]) C=33 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [1212] op=0 DATA_SLOT A=29 B=32 C=1 ; <grouped>
+   [1213] op=0 DATA_SLOT A=29 B="speedAttributeLoop" (K[325]) C=nil ; <orphan>
+   [1214] op=0 DATA_SLOT A=29 B=17 C=29 ; <orphan>
+-- example: proto 0 [1269]
+   [1266] op=310 CLOSURE A=35 B=91 C=2
+   [1267] op=85 UPVAL_BIND A=0 B=15 C=0
+   [1268] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1269] op=191 SO_SETTABLE_CALL_1I A=34 B="Callback" (K[96]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [1270] op=0 DATA_SLOT A=31 B=34 C=1 ; <grouped>
+   [1271] op=0 DATA_SLOT A=31 B="speedBoostLoop" (K[339]) C=nil ; <orphan>
+   [1272] op=0 DATA_SLOT A=31 B=17 C=31 ; <orphan>
+
+### op=228 SO_GETUPVAL_SELF_DISC2 step=4 expected 3 -> found 7  (total 2 site(s))
+all sites: proto 0.83 [6], proto 0.86 [6]
+-- example: proto 0.83 [6]
+   [3] op=117 TEST_TRUE A=0 B=29 C=0
+   [4] op=240 JMP A=0 B=29 C=nil
+   [5] op=141 GETUPVAL A=0 B=0 C=0
+>> [6] op=228 SO_GETUPVAL_SELF_DISC2 A=0 B=0 C="CFloop" (K[1]) ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [7] op=0 DATA_SLOT A=0 B=0 C="Disconnect" (K[2]) ; <grouped>
+       [8] op=0 DATA_SLOT A=0 B=2 C=1 ; <grouped>
+       [9] op=0 DATA_SLOT A=0 B="ipairs" (K[3]) C=nil ; <grouped>
+-- example: proto 0.86 [6]
+   [3] op=117 TEST_TRUE A=0 B=28 C=0
+   [4] op=240 JMP A=0 B=28 C=nil
+   [5] op=141 GETUPVAL A=0 B=0 C=0
+>> [6] op=228 SO_GETUPVAL_SELF_DISC2 A=0 B=0 C="VflyLoop" (K[1]) ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [7] op=0 DATA_SLOT A=0 B=0 C="Disconnect" (K[2]) ; <grouped>
+       [8] op=0 DATA_SLOT A=0 B=2 C=1 ; <grouped>
+       [9] op=0 DATA_SLOT A=0 B="ipairs" (K[3]) C=nil ; <grouped>
+
+### op=245 SO_LOADK_CALL_2B step=2 expected 1 -> found 5  (total 2 site(s))
+all sites: proto 0.79 [7], proto 0.79 [19]
+-- example: proto 0.79 [7]
+   [4] op=117 TEST_TRUE A=1 B=12 C=0
+   [5] op=240 JMP A=0 B=12 C=nil
+   [6] op=68 SELF_K A=1 B=0 C="WaitForChild" (K[2])
+>> [7] op=245 SO_LOADK_CALL_2B A=3 B="Humanoid" (K[3]) C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [8] op=0 DATA_SLOT A=1 B=3 C=2 ; <grouped>
+   [9] op=0 DATA_SLOT A=2 B=1 C=0 ; <orphan>
+   [10] op=0 DATA_SLOT A=2 B=2 C="jumppower" (K[1]) ; <orphan>
+-- example: proto 0.79 [19]
+   [16] op=240 JMP A=0 B=17 C=nil
+   [17] op=240 JMP A=0 B=24 C=nil
+   [18] op=68 SELF_K A=1 B=0 C="WaitForChild" (K[2])
+>> [19] op=245 SO_LOADK_CALL_2B A=3 B="Humanoid" (K[3]) C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [20] op=0 DATA_SLOT A=1 B=3 C=2 ; <grouped>
+   [21] op=0 DATA_SLOT A=2 B=1 C=0 ; <orphan>
+   [22] op=0 DATA_SLOT A=2 B=2 C="hipheight" (K[6]) ; <orphan>
+
+### op=293 SO_GETUPVAL_GETTABLE_SELF step=6 expected 5 -> found 4  (total 2 site(s))
+all sites: proto 0.60 [42], proto 0.134 [40]
+-- example: proto 0.60 [42]
+       [39] op=0 DATA_SLOT A=4 B=59 C=5 ; <grouped>
+   [40] op=240 JMP A=0 B=59 C=nil
+   [41] op=141 GETUPVAL A=5 B=5 C=0
+>> [42] op=293 SO_GETUPVAL_GETTABLE_SELF A=5 B=5 C="Backpack" (K[9]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [43] op=0 DATA_SLOT A=5 B=5 C="FindFirstChild" (K[5]) ; <grouped>
+       [44] op=0 DATA_SLOT A=7 B="Parrying Dagger" (K[10]) C=nil ; <grouped>
+       [45] op=0 DATA_SLOT A=5 B=7 C=2 ; <grouped>
+-- example: proto 0.134 [40]
+   [37] op=240 JMP A=0 B=38 C=nil
+   [38] op=240 JMP A=0 B=87 C=nil
+   [39] op=141 GETUPVAL A=4 B=3 C=0
+>> [40] op=293 SO_GETUPVAL_GETTABLE_SELF A=4 B=4 C="Character" (K[7]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [41] op=0 DATA_SLOT A=4 B=4 C="FindFirstChildOfClass" (K[8]) ; <grouped>
+       [42] op=0 DATA_SLOT A=6 B="Humanoid" (K[9]) C=nil ; <grouped>
+       [43] op=0 DATA_SLOT A=4 B=6 C=2 ; <grouped>
+
+### op=304 SO_NEWTABLE_PAIRS step=4 expected 3 -> found 4  (total 2 site(s))
+all sites: proto 0 [1866], proto 0.113 [1]
+-- example: proto 0 [1866]
+   [1863] op=194 LOADK A=34 B="rbxassetid://401664936" (K[479]) C=nil
+   [1864] op=1 SO_SETTABLE_CHAIN A=32 B=33 C=34 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [1865] op=1 SO_SETTABLE_CHAIN A=30 B=31 C=32 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+>> [1866] op=304 SO_NEWTABLE_PAIRS A=31 B=0 C=0 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [1867] op=0 DATA_SLOT A=32 B="pairs" (K[480]) C=nil ; <grouped>
+       [1868] op=0 DATA_SLOT A=33 B=30 C=0 ; <grouped>
+       [1869] op=0 DATA_SLOT A=32 B=2 C=34 ; <grouped>
+-- example: proto 0.113 [1]
+>> [1] op=304 SO_NEWTABLE_PAIRS A=1 B=0 C=0 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [2] op=0 DATA_SLOT A=2 B="pairs" (K[1]) C=nil ; <grouped>
+       [3] op=0 DATA_SLOT A=3 B=0 C=0 ; <grouped>
+       [4] op=0 DATA_SLOT A=2 B=2 C=4 ; <grouped>
+
+### op=324 SO_CALL_GETUPVAL_INSERT step=8 expected 7 -> found 8  (total 2 site(s))
+all sites: proto 0.4 [20], proto 0.100 [13]
+-- example: proto 0.4 [20]
+   [17] op=53 SO_CLOSURE_UPVAL A=0 B=0 C=0
+   [18] op=53 SO_CLOSURE_UPVAL A=0 B=1 C=0
+   [19] op=53 SO_CLOSURE_UPVAL A=0 B=6 C=0
+>> [20] op=324 SO_CALL_GETUPVAL_INSERT A=1 B=3 C=2 ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [21] op=0 DATA_SLOT A=1 B=3 C=0 ; <grouped>
+       [22] op=0 DATA_SLOT A=1 B="table" (K[6]) C=nil ; <grouped>
+       [23] op=0 DATA_SLOT A=1 B=1 C="insert" (K[7]) ; <grouped>
+-- example: proto 0.100 [13]
+   [10] op=310 CLOSURE A=2 B=0 C=2
+   [11] op=53 SO_CLOSURE_UPVAL A=0 B=2 C=0
+   [12] op=53 SO_CLOSURE_UPVAL A=0 B=3 C=0
+>> [13] op=324 SO_CALL_GETUPVAL_INSERT A=0 B=2 C=2 ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [14] op=0 DATA_SLOT A=0 B=0 C=0 ; <grouped>
+       [15] op=0 DATA_SLOT A=0 B="table" (K[4]) C=nil ; <grouped>
+       [16] op=0 DATA_SLOT A=0 B=0 C="insert" (K[5]) ; <grouped>
+
+### op=351 SO_SETTABLE_CALL_2P step=2 expected 1 -> found 5  (total 2 site(s))
+all sites: proto 0 [558], proto 0 [1898]
+-- example: proto 0 [558]
+   [555] op=310 CLOSURE A=33 B=32 C=2
+   [556] op=85 UPVAL_BIND A=0 B=5 C=0
+   [557] op=85 UPVAL_BIND A=0 B=15 C=0
+>> [558] op=351 SO_SETTABLE_CALL_2P A=32 B="Callback" (K[96]) C=33 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [559] op=0 DATA_SLOT A=29 B=32 C=2 ; <grouped>
+   [560] op=0 DATA_SLOT A=30 B=29 C="AddColorPicker" (K[111]) ; <orphan>
+   [561] op=0 DATA_SLOT A=32 B="highlightFillColor" (K[201]) C=nil ; <orphan>
+-- example: proto 0 [1898]
+   [1895] op=85 UPVAL_BIND A=0 B=16 C=0
+   [1896] op=85 UPVAL_BIND A=0 B=22 C=0
+   [1897] op=85 UPVAL_BIND A=0 B=23 C=0
+>> [1898] op=351 SO_SETTABLE_CALL_2P A=35 B="Callback" (K[96]) C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1899] op=0 DATA_SLOT A=32 B=35 C=2 ; <grouped>
+   [1900] op=0 DATA_SLOT A=33 B=32 C="AddColorPicker" (K[111]) ; <orphan>
+   [1901] op=0 DATA_SLOT A=35 B="InsideAmbience" (K[483]) C=nil ; <orphan>
+
+### op=358 SO_SETTABLE_CALL_1P step=2 expected 1 -> found 8  (total 2 site(s))
+all sites: proto 0 [1329], proto 0 [2167]
+-- example: proto 0 [1329]
+   [1326] op=303 SETTABLE_RK A=35 B="Rounding" (K[183]) C=36
+   [1327] op=310 CLOSURE A=36 B=94 C=1
+   [1328] op=85 UPVAL_BIND A=0 B=13 C=0
+>> [1329] op=358 SO_SETTABLE_CALL_1P A=35 B="Callback" (K[96]) C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [1330] op=0 DATA_SLOT A=32 B=35 C=2 ; <grouped>
+   [1331] op=0 DATA_SLOT A=33 B=21 C="AddToggle" (K[89]) ; <orphan>
+   [1332] op=0 DATA_SLOT A=35 B="noclip" (K[344]) C=nil ; <orphan>
+-- example: proto 0 [2167]
+   [2164] op=85 UPVAL_BIND A=0 B=27 C=0
+   [2165] op=85 UPVAL_BIND A=0 B=28 C=0
+   [2166] op=85 UPVAL_BIND A=0 B=29 C=0
+>> [2167] op=358 SO_SETTABLE_CALL_1P A=33 B="Callback" (K[96]) C=34 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [2168] op=0 DATA_SLOT A=30 B=33 C=2 ; <grouped>
+   [2169] op=0 DATA_SLOT A=31 B=24 C="AddToggle" (K[89]) ; <orphan>
+   [2170] op=0 DATA_SLOT A=33 B="Play Emote" (K[522]) C=nil ; <orphan>
+
+### op=360 SO_SETTABLE_CALL_1Q step=2 expected 1 -> found 9  (total 2 site(s))
+all sites: proto 0 [388], proto 0 [489]
+-- example: proto 0 [388]
+   [385] op=0 DATA_SLOT A=35 B="Default" (K[93]) C=36 ; <orphan>
+   [386] op=310 CLOSURE A=36 B=19 C=1
+   [387] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [388] op=360 SO_SETTABLE_CALL_1Q A=35 B="Callback" (K[96]) C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [389] op=0 DATA_SLOT A=32 B=35 C=1 ; <grouped>
+   [390] op=0 DATA_SLOT A=32 B=29 C="AddDivider" (K[156]) ; <orphan>
+   [391] op=0 DATA_SLOT A=32 B=2 C=1 ; <orphan>
+-- example: proto 0 [489]
+   [486] op=0 DATA_SLOT A=35 B="Default" (K[93]) C=36 ; <orphan>
+   [487] op=310 CLOSURE A=36 B=27 C=1
+   [488] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [489] op=360 SO_SETTABLE_CALL_1Q A=35 B="Callback" (K[96]) C=36 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [490] op=0 DATA_SLOT A=32 B=35 C=1 ; <grouped>
+   [491] op=0 DATA_SLOT A=32 B=29 C="AddDivider" (K[156]) ; <orphan>
+   [492] op=0 DATA_SLOT A=32 B=2 C=1 ; <orphan>
+
+### op=3 SO_LOADK_GETTABLE step=2 expected 1 -> found 4  (total 1 site(s))
+all sites: proto 0 [1872]
+-- example: proto 0 [1872]
+       [1869] op=0 DATA_SLOT A=32 B=2 C=34 ; <grouped>
+   [1870] op=0 DATA_SLOT A=0 B=1876 C=nil ; <orphan>
+   [1871] op=72 GETGLOBAL A=37 B="table" (K[327]) C=nil
+>> [1872] op=3 SO_LOADK_GETTABLE A=38 B="insert" (K[328]) C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [1873] op=0 DATA_SLOT A=37 B=37 C=38 ; <grouped>
+   [1874] op=0 DATA_SLOT A=38 B=31 C=0 ; <orphan>
+   [1875] op=0 DATA_SLOT A=39 B=35 C=0 ; <orphan>
+
+### op=7 SO_SETTABLE_CALL step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1252]
+-- example: proto 0 [1252]
+   [1249] op=303 SETTABLE_RK A=32 B="Text" (K[91]) C=33
+   [1250] op=310 CLOSURE A=33 B=90 C=1
+   [1251] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1252] op=7 SO_SETTABLE_CALL A=32 B="Callback" (K[96]) C=33 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1253] op=0 DATA_SLOT A=29 B=32 C=2 ; <grouped>
+   [1254] op=0 DATA_SLOT A=30 B=21 C="AddLabel" (K[175]) ; <orphan>
+   [1255] op=0 DATA_SLOT A=32 B="Speed Keybind" (K[333]) C=nil ; <orphan>
+
+### op=12 SO_SELF_CALL_TEST step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0.67 [1]
+-- example: proto 0.67 [1]
+>> [1] op=12 SO_SELF_CALL_TEST A=1 B=0 C="WaitForChild" (K[1]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [2] op=0 DATA_SLOT A=3 B="Humanoid" (K[2]) C=nil ; <grouped>
+       [3] op=0 DATA_SLOT A=4 B=5 C=nil ; <grouped>
+       [4] op=0 DATA_SLOT A=1 B=4 C=2 ; <grouped>
+
+### op=13 SO_CALL_EMPTY step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [206]
+-- example: proto 0 [206]
+   [203] op=85 UPVAL_BIND A=0 B=22 C=0
+   [204] op=85 UPVAL_BIND A=0 B=24 C=0
+   [205] op=85 UPVAL_BIND A=0 B=28 C=0
+>> [206] op=13 SO_CALL_EMPTY A=29 B=2 C=1 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [207] op=0 DATA_SLOT A=21 B=0 C=0 ; <grouped>
+   [208] op=0 DATA_SLOT A=21 B=19 C="Visuals" (K[80]) ; <orphan>
+   [209] op=0 DATA_SLOT A=21 B=21 C="AddLeftGroupbox" (K[86]) ; <orphan>
+
+### op=16 SO_SETTABLE_LOOP step=3 expected 2 -> found 9  (total 1 site(s))
+all sites: proto 0 [1822]
+-- example: proto 0 [1822]
+   [1819] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+   [1820] op=0 DATA_SLOT A=33 B="SkyboxUp" (K[422]) C=nil ; <orphan>
+   [1821] op=0 DATA_SLOT A=34 B="rbxassetid://153767288" (K[465]) C=nil ; <orphan>
+>> [1822] op=16 SO_SETTABLE_LOOP A=32 B=33 C=34 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1823] op=0 DATA_SLOT A=30 B=31 C=32 ; <grouped>
+       [1824] op=0 DATA_SLOT A=31 B="Neptune" (K[466]) C=nil ; <grouped>
+   [1825] op=0 DATA_SLOT A=32 B=0 C=6 ; <orphan>
+
+### op=21 SO_CALL_SETUPVAL step=3 expected 2 -> found 5  (total 1 site(s))
+all sites: proto 0.64 [116]
+-- example: proto 0.64 [116]
+   [113] op=72 GETGLOBAL A=5 B="newcclosure" (K[32]) C=nil
+   [114] op=310 CLOSURE A=6 B=0 C=1
+   [115] op=53 SO_CLOSURE_UPVAL A=0 B=3 C=0
+>> [116] op=21 SO_CALL_SETUPVAL A=5 B=6 C=0 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [117] op=0 DATA_SLOT A=3 B=0 C=2 ; <grouped>
+       [118] op=0 DATA_SLOT A=3 B="originalEndLungeFunc" (K[30]) C=nil ; <grouped>
+   [119] op=0 DATA_SLOT A=3 B="hookfunction" (K[31]) C=nil ; <orphan>
+
+### op=22 SO_SELF_CALL_MUL step=9 expected 8 -> found 9  (total 1 site(s))
+all sites: proto 0.85.0 [23]
+-- example: proto 0.85.0 [23]
+   [20] op=240 JMP A=0 B=21 C=nil
+   [21] op=135 RETURN_VOID A=0 B=1 C=0
+   [22] op=376 GETTABLE_K A=1 B=0 C="CFrame" (K[7])
+>> [23] op=22 SO_SELF_CALL_MUL A=1 B=1 C="VectorToWorldSpace" (K[8]) ; STEP MISMATCH: step=9 expects 8 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [24] op=0 DATA_SLOT A=3 B=2 C=0 ; <grouped>
+       [25] op=0 DATA_SLOT A=3 B=1 C=0 ; <grouped>
+       [26] op=0 DATA_SLOT A=1 B=0 C=2 ; <grouped>
+
+### op=28 SO_LOADK_GETGLOBAL_CALL step=5 expected 4 -> found 8  (total 1 site(s))
+all sites: proto 0.64.1 [20]
+-- example: proto 0.64.1 [20]
+   [17] op=157 EQ_RR A=2 B=28 C=3
+   [18] op=240 JMP A=0 B=28 C=nil
+   [19] op=72 GETGLOBAL A=3 B="pcall" (K[8]) C=nil
+>> [20] op=28 SO_LOADK_GETGLOBAL_CALL A=4 B="originalEndLungeFunc" (K[9]) C=nil ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [21] op=0 DATA_SLOT A=5 B="unpack" (K[10]) C=nil ; <grouped>
+       [22] op=0 DATA_SLOT A=6 B=1 C=0 ; <grouped>
+       [23] op=0 DATA_SLOT A=5 B=6 C=0 ; <grouped>
+
+### op=31 SO_LOADK_SETTABLE_STR step=3 expected 2 -> found 9  (total 1 site(s))
+all sites: proto 0 [933]
+-- example: proto 0 [933]
+   [930] op=0 DATA_SLOT A=41 B="Legit" (K[278]) C=nil ; <orphan>
+   [931] op=0 DATA_SLOT A=39 B=41 C=1 ; <orphan>
+   [932] op=303 SETTABLE_RK A=38 B="Values" (K[194]) C=39
+>> [933] op=31 SO_LOADK_SETTABLE_STR A=39 B=1 C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [934] op=0 DATA_SLOT A=38 B="Default" (K[93]) C=39 ; <grouped>
+       [935] op=0 DATA_SLOT A=39 B="Multi" (K[279]) C=nil ; <grouped>
+   [936] op=0 DATA_SLOT A=40 B=0 C=0 ; <orphan>
+
+### op=32 SO_GETUPVAL_SELF_TEST step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0.122 [1]
+-- example: proto 0.122 [1]
+>> [1] op=32 SO_GETUPVAL_SELF_TEST A=0 B=0 C=0 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [2] op=0 DATA_SLOT A=0 B=0 C="FindFirstChildOfClass" (K[1]) ; <grouped>
+       [3] op=0 DATA_SLOT A=2 B="Sky" (K[2]) C=nil ; <grouped>
+       [4] op=0 DATA_SLOT A=0 B=2 C=2 ; <grouped>
+
+### op=33 SO_SELF_CALL_PROP step=8 expected 7 -> found 9  (total 1 site(s))
+all sites: proto 0.134 [67]
+-- example: proto 0.134 [67]
+   [64] op=231 NE_RK A=3 B=87 C="" (K[18])
+   [65] op=240 JMP A=0 B=87 C=nil
+   [66] op=72 GETGLOBAL A=5 B="Instance" (K[10]) C=nil
+>> [67] op=33 SO_SELF_CALL_PROP A=5 B=5 C="new" (K[11]) ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [68] op=0 DATA_SLOT A=6 B="Sound" (K[19]) C=nil ; <grouped>
+       [69] op=0 DATA_SLOT A=5 B=2 C=2 ; <grouped>
+       [70] op=0 DATA_SLOT A=5 B=1 C=0 ; <grouped>
+
+### op=34 SO_LOADK_SETGLOBAL step=3 expected 2 -> found 9  (total 1 site(s))
+all sites: proto 0 [1543]
+-- example: proto 0 [1543]
+   [1540] op=194 LOADK A=23 B="Fling" (K[378]) C=nil
+   [1541] op=164 CALL_FIXED_1 A=21 B=23 C=2
+   [1542] op=116 SO_CLOSURE_NO_UPVAL A=22 B=107 C=nil
+>> [1543] op=34 SO_LOADK_SETGLOBAL A=23 B="flingStrength" (K[379]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1544] op=0 DATA_SLOT A=24 B=10000 C=nil ; <grouped>
+       [1545] op=0 DATA_SLOT A=17 B=23 C=24 ; <grouped>
+   [1546] op=0 DATA_SLOT A=23 B="walkflinging" (K[381]) C=nil ; <orphan>
+
+### op=44 SO_SETTABLE_KV_LOOP step=6 expected 5 -> found 8  (total 1 site(s))
+all sites: proto 0 [1622]
+-- example: proto 0 [1622]
+   [1619] op=303 SETTABLE_RK A=27 B="Text" (K[91]) C=28
+   [1620] op=194 LOADK A=28 B="Multi" (K[279]) C=nil
+   [1621] op=352 LOADBOOL A=29 B=1 C=0
+>> [1622] op=44 SO_SETTABLE_KV_LOOP A=27 B=28 C=29 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [1623] op=0 DATA_SLOT A=28 B="ExcludeLocalPlayer" (K[398]) C=nil ; <grouped>
+       [1624] op=0 DATA_SLOT A=29 B=1 C=0 ; <grouped>
+       [1625] op=0 DATA_SLOT A=27 B=28 C=29 ; <grouped>
+
+### op=45 SO_SETTABLE_CALL_1 step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1420]
+-- example: proto 0 [1420]
+   [1417] op=303 SETTABLE_RK A=39 B="Rounding" (K[183]) C=40
+   [1418] op=310 CLOSURE A=40 B=98 C=1
+   [1419] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1420] op=45 SO_SETTABLE_CALL_1 A=39 B="Callback" (K[96]) C=40 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1421] op=0 DATA_SLOT A=36 B=39 C=2 ; <grouped>
+   [1422] op=0 DATA_SLOT A=37 B=35 C="SetVisible" (K[163]) ; <orphan>
+   [1423] op=0 DATA_SLOT A=39 B=0 C=0 ; <orphan>
+
+### op=51 SO_SETTABLE_CALL_0 step=3 expected 2 -> found 9  (total 1 site(s))
+all sites: proto 0 [1961]
+-- example: proto 0 [1961]
+   [1958] op=310 CLOSURE A=38 B=118 C=2
+   [1959] op=85 UPVAL_BIND A=0 B=33 C=0
+   [1960] op=85 UPVAL_BIND A=0 B=11 C=0
+>> [1961] op=51 SO_SETTABLE_CALL_0 A=37 B="Callback" (K[96]) C=38 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1962] op=0 DATA_SLOT A=34 B=37 C=1 ; <grouped>
+       [1963] op=0 DATA_SLOT A=34 B=35 C=0 ; <grouped>
+   [1964] op=0 DATA_SLOT A=36 B=25 C="AddToggle" (K[89]) ; <orphan>
+
+### op=54 SO_GETGLOBAL_SELF_6 step=6 expected 5 -> found 12  (total 1 site(s))
+all sites: proto 0.84 [1]
+-- example: proto 0.84 [1]
+>> [1] op=54 SO_GETGLOBAL_SELF_6 A=0 B="Vector3" (K[1]) C=nil ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 12 op=0 row(s); extra row(s) left ungrouped
+       [2] op=0 DATA_SLOT A=0 B=0 C="new" (K[2]) ; <grouped>
+       [3] op=0 DATA_SLOT A=1 B=0 C=nil ; <grouped>
+       [4] op=0 DATA_SLOT A=2 B=0 C=nil ; <grouped>
+
+### op=55 SO_SELF_CALL_MATH step=10 expected 9 -> found 8  (total 1 site(s))
+all sites: proto 0.109.0 [69]
+-- example: proto 0.109.0 [69]
+   [66] op=240 JMP A=0 B=67 C=nil
+   [67] op=240 JMP A=0 B=19 C=nil
+   [68] op=72 GETGLOBAL A=2 B="Vector3" (K[15]) C=nil
+>> [69] op=55 SO_SELF_CALL_MATH A=2 B=2 C="new" (K[16]) ; STEP MISMATCH: step=10 expects 9 DATA_SLOT row(s), found 8
+       [70] op=0 DATA_SLOT A=3 B=0 C=nil ; <grouped>
+       [71] op=0 DATA_SLOT A=4 B="math" (K[20]) C=nil ; <grouped>
+       [72] op=0 DATA_SLOT A=4 B=4 C="floor" (K[21]) ; <grouped>
+
+### op=57 SO_LT_JMP step=2 expected 1 -> found 0  (total 1 site(s))
+all sites: proto 0.4.0 [36]
+-- example: proto 0.4.0 [36]
+       [33] op=0 DATA_SLOT A=1 B=35 C=0 ; <grouped>
+   [34] op=240 JMP A=0 B=35 C=nil
+   [35] op=240 JMP A=0 B=59 C=nil
+>> [36] op=57 SO_LT_JMP A=0 B=59 C=2 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [37] op=240 JMP A=0 B=59 C=nil
+   [38] op=141 GETUPVAL A=3 B=4 C=0
+   [39] op=62 SO_SELF_CALL_WAIT_REL A=3 B=3 C="SendKeyEvent" (K[7])
+
+### op=60 SO_GETUPVAL_DIV_SUB step=7 expected 6 -> found 5  (total 1 site(s))
+all sites: proto 0.119.1 [8]
+-- example: proto 0.119.1 [8]
+   [5] op=240 JMP A=0 B=6 C=nil
+   [6] op=240 JMP A=0 B=13 C=nil
+   [7] op=141 GETUPVAL A=0 B=1 C=0
+>> [8] op=60 SO_GETUPVAL_DIV_SUB A=1 B=2 C=0 ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 5
+       [9] op=0 DATA_SLOT A=1 B=1 C="SaturationDensity" (K[4]) ; <grouped>
+       [10] op=0 DATA_SLOT A=1 B=1 C="Value" (K[2]) ; <grouped>
+       [11] op=0 DATA_SLOT A=1 B=1 C=50 ; <grouped>
+
+### op=64 SO_LOADK_SETGLOBAL_2 step=3 expected 2 -> found 9  (total 1 site(s))
+all sites: proto 0 [1174]
+-- example: proto 0 [1174]
+   [1171] op=310 CLOSURE A=27 B=86 C=2
+   [1172] op=85 UPVAL_BIND A=0 B=17 C=0
+   [1173] op=85 UPVAL_BIND A=0 B=13 C=0
+>> [1174] op=64 SO_LOADK_SETGLOBAL_2 A=28 B="lastSpeedBoostValue" (K[314]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1175] op=0 DATA_SLOT A=29 B=3 C=nil ; <grouped>
+       [1176] op=0 DATA_SLOT A=17 B=28 C=29 ; <grouped>
+   [1177] op=0 DATA_SLOT A=28 B=21 C="AddSlider" (K[177]) ; <orphan>
+
+### op=67 SO_CALL_SELF_GETUPVAL step=5 expected 4 -> found 8  (total 1 site(s))
+all sites: proto 0 [2295]
+-- example: proto 0 [2295]
+   [2292] op=0 DATA_SLOT A=23 B="BuildConfigSection" (K[542]) C=nil ; <orphan>
+   [2293] op=0 DATA_SLOT A=21 B=4 C=23 ; <orphan>
+   [2294] op=376 GETTABLE_K A=23 B=19 C="UI Settings" (K[84])
+>> [2295] op=67 SO_CALL_SELF_GETUPVAL A=21 B=23 C=1 ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [2296] op=0 DATA_SLOT A=23 B="ApplyToTab" (K[543]) C=nil ; <grouped>
+       [2297] op=0 DATA_SLOT A=21 B=3 C=23 ; <grouped>
+       [2298] op=0 DATA_SLOT A=23 B=19 C="UI Settings" (K[84]) ; <grouped>
+
+### op=70 SO_GETUPVAL_PAIRS step=7 expected 6 -> found 7  (total 1 site(s))
+all sites: proto 0.133 [1]
+-- example: proto 0.133 [1]
+>> [1] op=70 SO_GETUPVAL_PAIRS A=0 B=0 C=0 ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [2] op=0 DATA_SLOT A=0 B=0 C=0 ; <grouped>
+       [3] op=0 DATA_SLOT A=0 B="pairs" (K[1]) C=nil ; <grouped>
+       [4] op=0 DATA_SLOT A=1 B=1 C=0 ; <grouped>
+
+### op=80 SO_GETUPVAL_FIRETOUCH step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0.70 [32]
+-- example: proto 0.70 [32]
+   [29] op=355 EQ_RK A=6 B=36 C="Fininshline" (K[13])
+   [30] op=240 JMP A=0 B=36 C=nil
+   [31] op=72 GETGLOBAL A=6 B="firetouchinterest" (K[14]) C=nil
+>> [32] op=80 SO_GETUPVAL_FIRETOUCH A=7 B=2 C=0 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [33] op=0 DATA_SLOT A=7 B=7 C="HumanoidRootPart" (K[15]) ; <grouped>
+       [34] op=0 DATA_SLOT A=8 B=5 C=0 ; <grouped>
+       [35] op=0 DATA_SLOT A=9 B=0 C=nil ; <grouped>
+
+### op=81 SO_SETTABLE_CALL_1B step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1574]
+-- example: proto 0 [1574]
+   [1571] op=0 DATA_SLOT A=27 B="Tooltip" (K[94]) C=28 ; <orphan>
+   [1572] op=310 CLOSURE A=28 B=110 C=1
+   [1573] op=85 UPVAL_BIND A=0 B=23 C=0
+>> [1574] op=81 SO_SETTABLE_CALL_1B A=27 B="Callback" (K[96]) C=28 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1575] op=0 DATA_SLOT A=24 B=27 C=1 ; <grouped>
+   [1576] op=0 DATA_SLOT A=24 B=21 C="AddToggle" (K[89]) ; <orphan>
+   [1577] op=0 DATA_SLOT A=26 B="flingAll" (K[387]) C=nil ; <orphan>
+
+### op=88 SO_SETTABLE_CALL_1C step=2 expected 1 -> found 5  (total 1 site(s))
+all sites: proto 0 [1913]
+-- example: proto 0 [1913]
+   [1910] op=310 CLOSURE A=37 B=115 C=2
+   [1911] op=85 UPVAL_BIND A=0 B=32 C=0
+   [1912] op=85 UPVAL_BIND A=0 B=11 C=0
+>> [1913] op=88 SO_SETTABLE_CALL_1C A=36 B="Callback" (K[96]) C=37 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1914] op=0 DATA_SLOT A=33 B=36 C=1 ; <grouped>
+   [1915] op=0 DATA_SLOT A=33 B=32 C="AddColorPicker" (K[111]) ; <orphan>
+   [1916] op=0 DATA_SLOT A=35 B="OutsideAmbience" (K[487]) C=nil ; <orphan>
+
+### op=94 SO_SETTABLE_CALL_2 step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1192]
+-- example: proto 0 [1192]
+   [1189] op=0 DATA_SLOT A=31 B="Rounding" (K[183]) C=32 ; <orphan>
+   [1190] op=310 CLOSURE A=32 B=87 C=1
+   [1191] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1192] op=94 SO_SETTABLE_CALL_2 A=31 B="Callback" (K[96]) C=32 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1193] op=0 DATA_SLOT A=28 B=31 C=2 ; <grouped>
+   [1194] op=0 DATA_SLOT A=31 B="AddInput" (K[318]) C=nil ; <orphan>
+   [1195] op=0 DATA_SLOT A=29 B=21 C=31 ; <orphan>
+
+### op=100 SO_GETGLOBAL_LOADK_TEST step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0.64 [1]
+-- example: proto 0.64 [1]
+>> [1] op=100 SO_GETGLOBAL_LOADK_TEST A=0 B="warn" (K[1]) C=nil ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [2] op=0 DATA_SLOT A=1 B="function called" (K[2]) C=nil ; <grouped>
+       [3] op=0 DATA_SLOT A=0 B=2 C=1 ; <grouped>
+       [4] op=0 DATA_SLOT A=0 B=0 C=0 ; <grouped>
+
+### op=101 SO_SELF_CALL_IPAIRS step=6 expected 5 -> found 6  (total 1 site(s))
+all sites: proto 0.101 [6]
+-- example: proto 0.101 [6]
+   [3] op=240 JMP A=0 B=4 C=nil
+   [4] op=240 JMP A=0 B=26 C=nil
+   [5] op=141 GETUPVAL A=0 B=0 C=0
+>> [6] op=101 SO_SELF_CALL_IPAIRS A=0 B=0 C="Disconnect" (K[1]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [7] op=0 DATA_SLOT A=0 B=2 C=1 ; <grouped>
+       [8] op=0 DATA_SLOT A=0 B="ipairs" (K[2]) C=nil ; <grouped>
+       [9] op=0 DATA_SLOT A=1 B=1 C=0 ; <grouped>
+
+### op=102 SO_GETUPVAL_MUL_VEC step=12 expected 11 -> found 17  (total 1 site(s))
+all sites: proto 0.109.0 [39]
+-- example: proto 0.109.0 [39]
+   [36] op=240 JMP A=0 B=37 C=nil
+   [37] op=240 JMP A=0 B=19 C=nil
+   [38] op=376 GETTABLE_K A=1 B=0 C="Velocity" (K[13])
+>> [39] op=102 SO_GETUPVAL_MUL_VEC A=2 B=1 C=0 ; STEP MISMATCH: step=12 expects 11 DATA_SLOT row(s), found 17 op=0 row(s); extra row(s) left ungrouped
+       [40] op=0 DATA_SLOT A=2 B=2 C="flingStrength" (K[14]) ; <grouped>
+       [41] op=0 DATA_SLOT A=2 B=1 C=2 ; <grouped>
+       [42] op=0 DATA_SLOT A=3 B="Vector3" (K[15]) C=nil ; <grouped>
+
+### op=106 SO_SETTABLE_GETTABLE step=3 expected 2 -> found 9  (total 1 site(s))
+all sites: proto 0 [135]
+-- example: proto 0 [135]
+   [132] op=0 DATA_SLOT A=22 B="Visuals" (K[80]) C=nil ; <orphan>
+   [133] op=0 DATA_SLOT A=23 B="eye" (K[81]) C=nil ; <orphan>
+   [134] op=164 CALL_FIXED_1 A=20 B=23 C=2
+>> [135] op=106 SO_SETTABLE_GETTABLE A=19 B="Visuals" (K[80]) C=20 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [136] op=0 DATA_SLOT A=20 B=18 C="AddTab" (K[78]) ; <grouped>
+       [137] op=0 DATA_SLOT A=22 B="Credits" (K[82]) C=nil ; <grouped>
+   [138] op=0 DATA_SLOT A=23 B="pencil" (K[83]) C=nil ; <orphan>
+
+### op=107 SO_CALL_RETURN step=4 expected 3 -> found 0  (total 1 site(s))
+all sites: proto 0.0 [6]
+-- example: proto 0.0 [6]
+   [3] op=68 SELF_K A=3 B=3 C="GetService" (K[3])
+   [4] op=309 MOVE A=5 B=1 C=0
+   [5] op=205 SO_CALL_VARARG_SET A=3 B=5 C=0 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 0
+>> [6] op=107 SO_CALL_RETURN A=2 B=0 C=2 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 0
+   [7] op=1 SO_SETTABLE_CHAIN A=0 B=1 C=2 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [8] op=209 GETTABLE_R A=2 B=0 C=1
+   [9] op=229 RETURN_ONE A=2 B=2 C=0
+
+### op=109 SO_SETTABLE_CALL_2B step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [2182]
+-- example: proto 0 [2182]
+   [2179] op=85 UPVAL_BIND A=0 B=29 C=0
+   [2180] op=85 UPVAL_BIND A=0 B=25 C=0
+   [2181] op=85 UPVAL_BIND A=0 B=26 C=0
+>> [2182] op=109 SO_SETTABLE_CALL_2B A=34 B="Callback" (K[96]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [2183] op=0 DATA_SLOT A=31 B=34 C=2 ; <grouped>
+   [2184] op=0 DATA_SLOT A=21 B=0 C=0 ; <orphan>
+   [2185] op=0 DATA_SLOT A=21 B=19 C="Credits" (K[82]) ; <orphan>
+
+### op=115 SO_GETUPVAL_SELF_2 step=2 expected 1 -> found 8  (total 1 site(s))
+all sites: proto 0 [1495]
+-- example: proto 0 [1495]
+   [1492] op=85 UPVAL_BIND A=0 B=13 C=0
+   [1493] op=310 CLOSURE A=43 B=104 C=1
+   [1494] op=85 UPVAL_BIND A=0 B=13 C=0
+>> [1495] op=115 SO_GETUPVAL_SELF_2 A=44 B=21 C="AddToggle" (K[89]) ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [1496] op=0 DATA_SLOT A=46 B="freeze" (K[369]) C=nil ; <grouped>
+   [1497] op=0 DATA_SLOT A=47 B=0 C=4 ; <orphan>
+   [1498] op=0 DATA_SLOT A=48 B="Freeze Self" (K[370]) C=nil ; <orphan>
+
+### op=122 SO_GETTABLE_VEC_SUB step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0.60 [35]
+-- example: proto 0.60 [35]
+   [32] op=240 JMP A=0 B=33 C=nil
+   [33] op=240 JMP A=0 B=59 C=nil
+   [34] op=376 GETTABLE_K A=4 B=2 C="Position" (K[7])
+>> [35] op=122 SO_GETTABLE_VEC_SUB A=5 B=3 C="Position" (K[7]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [36] op=0 DATA_SLOT A=4 B=4 C=5 ; <grouped>
+       [37] op=0 DATA_SLOT A=4 B=4 C="Magnitude" (K[8]) ; <grouped>
+       [38] op=0 DATA_SLOT A=5 B=4 C=0 ; <grouped>
+
+### op=123 SO_SETTABLE_CALL_2C step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1978]
+-- example: proto 0 [1978]
+   [1975] op=85 UPVAL_BIND A=0 B=16 C=0
+   [1976] op=85 UPVAL_BIND A=0 B=35 C=0
+   [1977] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1978] op=123 SO_SETTABLE_CALL_2C A=39 B="Callback" (K[96]) C=40 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1979] op=0 DATA_SLOT A=36 B=39 C=2 ; <grouped>
+   [1980] op=0 DATA_SLOT A=37 B=36 C="AddColorPicker" (K[111]) ; <orphan>
+   [1981] op=0 DATA_SLOT A=39 B="SaturationTint" (K[497]) C=nil ; <orphan>
+
+### op=128 SO_GETUPVAL_SELF_3 step=3 expected 2 -> found 7  (total 1 site(s))
+all sites: proto 0 [1644]
+-- example: proto 0 [1644]
+   [1641] op=0 DATA_SLOT A=23 B=11 C=23 ; <orphan>
+   [1642] op=0 DATA_SLOT A=24 B="ClockTime" (K[403]) C=nil ; <orphan>
+   [1643] op=209 GETTABLE_R A=24 B=11 C=24
+>> [1644] op=128 SO_GETUPVAL_SELF_3 A=25 B=21 C="AddLeftGroupbox" (K[86]) ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [1645] op=0 DATA_SLOT A=27 B="Shaders/Ambience" (K[404]) C=nil ; <grouped>
+       [1646] op=0 DATA_SLOT A=25 B=27 C=2 ; <grouped>
+   [1647] op=0 DATA_SLOT A=28 B="FindFirstChild" (K[264]) C=nil ; <orphan>
+
+### op=129 SO_CALL_MOVE_SELF step=5 expected 4 -> found 6  (total 1 site(s))
+all sites: proto 0.119 [27]
+-- example: proto 0.119 [27]
+   [24] op=53 SO_CLOSURE_UPVAL A=0 B=3 C=0
+   [25] op=53 SO_CLOSURE_UPVAL A=0 B=0 C=0
+   [26] op=53 SO_CLOSURE_UPVAL A=0 B=1 C=0
+>> [27] op=129 SO_CALL_MOVE_SELF A=1 B=3 C=2 ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [28] op=0 DATA_SLOT A=1 B=2 C=0 ; <grouped>
+       [29] op=0 DATA_SLOT A=1 B=0 C=0 ; <grouped>
+       [30] op=0 DATA_SLOT A=1 B=1 C="GetPropertyChangedSignal" (K[9]) ; <grouped>
+
+### op=130 SO_SETTABLE_CALL_1E step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1520]
+-- example: proto 0 [1520]
+   [1517] op=303 SETTABLE_RK A=48 B="Default" (K[93]) C=49
+   [1518] op=310 CLOSURE A=49 B=106 C=1
+   [1519] op=85 UPVAL_BIND A=0 B=12 C=0
+>> [1520] op=130 SO_SETTABLE_CALL_1E A=48 B="Callback" (K[96]) C=49 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1521] op=0 DATA_SLOT A=45 B=48 C=1 ; <grouped>
+   [1522] op=0 DATA_SLOT A=47 B="AddKeyPicker" (K[334]) C=nil ; <orphan>
+   [1523] op=0 DATA_SLOT A=45 B=44 C=47 ; <orphan>
+
+### op=133 SO_SETTABLE_CALL_1F step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1591]
+-- example: proto 0 [1591]
+   [1588] op=85 UPVAL_BIND A=0 B=22 C=0
+   [1589] op=85 UPVAL_BIND A=0 B=12 C=0
+   [1590] op=85 UPVAL_BIND A=0 B=7 C=0
+>> [1591] op=133 SO_SETTABLE_CALL_1F A=27 B="Callback" (K[96]) C=28 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1592] op=0 DATA_SLOT A=24 B=27 C=1 ; <grouped>
+   [1593] op=0 DATA_SLOT A=24 B=21 C="AddSlider" (K[177]) ; <orphan>
+   [1594] op=0 DATA_SLOT A=26 B="flingstrength" (K[390]) C=nil ; <orphan>
+
+### op=136 SO_SETTABLE_CALL_1G step=2 expected 1 -> found 7  (total 1 site(s))
+all sites: proto 0 [736]
+-- example: proto 0 [736]
+   [733] op=303 SETTABLE_RK A=34 B="PrimaryPart" (K[230]) C=35
+   [734] op=310 CLOSURE A=35 B=45 C=1
+   [735] op=85 UPVAL_BIND A=0 B=16 C=0
+>> [736] op=136 SO_SETTABLE_CALL_1G A=34 B="IsEnabled" (K[231]) C=35 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [737] op=0 DATA_SLOT A=31 B=34 C=1 ; <grouped>
+   [738] op=0 DATA_SLOT A=31 B=5 C="AddObjectListener" (K[219]) ; <orphan>
+   [739] op=0 DATA_SLOT A=33 B="workspace" (K[220]) C=nil ; <orphan>
+
+### op=139 SO_GETUPVAL_SELF_TEST3 step=12 expected 11 -> found 10  (total 1 site(s))
+all sites: proto 0.74 [1]
+-- example: proto 0.74 [1]
+>> [1] op=139 SO_GETUPVAL_SELF_TEST3 A=1 B=0 C=0 ; STEP MISMATCH: step=12 expects 11 DATA_SLOT row(s), found 10
+       [2] op=0 DATA_SLOT A=1 B=1 C=1 ; <grouped>
+       [3] op=0 DATA_SLOT A=1 B=2 C=0 ; <grouped>
+       [4] op=0 DATA_SLOT A=1 B=1 C="WaitForChild" (K[1]) ; <grouped>
+
+### op=144 SO_GETUPVAL_SELF_CALL2 step=5 expected 4 -> found 5  (total 1 site(s))
+all sites: proto 0.91 [4]
+-- example: proto 0.91 [4]
+   [1] op=117 TEST_TRUE A=0 B=9 C=0
+   [2] op=240 JMP A=0 B=9 C=nil
+   [3] op=141 GETUPVAL A=1 B=0 C=0
+>> [4] op=144 SO_GETUPVAL_SELF_CALL2 A=1 B=1 C="speedboost" (K[1]) ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [5] op=0 DATA_SLOT A=1 B=1 C="SetValue" (K[2]) ; <grouped>
+       [6] op=0 DATA_SLOT A=3 B=1 C=0 ; <grouped>
+       [7] op=0 DATA_SLOT A=3 B=3 C="lastSpeedBoostValue" (K[3]) ; <grouped>
+
+### op=149 SO_GETUPVAL_SELF_CALL3 step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0.96 [11]
+-- example: proto 0.96 [11]
+   [8] op=240 JMP A=0 B=9 C=nil
+   [9] op=240 JMP A=0 B=15 C=nil
+   [10] op=141 GETUPVAL A=1 B=1 C=0
+>> [11] op=149 SO_GETUPVAL_SELF_CALL3 A=1 B=1 C="fly_method" (K[3]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [12] op=0 DATA_SLOT A=1 B=1 C="SetValue" (K[4]) ; <grouped>
+       [13] op=0 DATA_SLOT A=3 B="CFrame" (K[5]) C=nil ; <grouped>
+       [14] op=0 DATA_SLOT A=1 B=3 C=1 ; <grouped>
+
+### op=159 SO_SELF_NEW_SKY step=9 expected 8 -> found 11  (total 1 site(s))
+all sites: proto 0.122 [43]
+-- example: proto 0.122 [43]
+   [40] op=68 SELF_K A=3 B=3 C="Destroy" (K[6])
+   [41] op=196 CALL_FIXED_0 A=3 B=2 C=1
+   [42] op=72 GETGLOBAL A=3 B="Instance" (K[7]) C=nil
+>> [43] op=159 SO_SELF_NEW_SKY A=3 B=3 C="new" (K[8]) ; STEP MISMATCH: step=9 expects 8 DATA_SLOT row(s), found 11 op=0 row(s); extra row(s) left ungrouped
+       [44] op=0 DATA_SLOT A=4 B="Sky" (K[2]) C=nil ; <grouped>
+       [45] op=0 DATA_SLOT A=3 B=2 C=2 ; <grouped>
+       [46] op=0 DATA_SLOT A=3 B=6 C=0 ; <grouped>
+
+### op=160 SO_TEST_GETGLOBAL step=4 expected 3 -> found 0  (total 1 site(s))
+all sites: proto 0.61 [1]
+-- example: proto 0.61 [1]
+>> [1] op=160 SO_TEST_GETGLOBAL A=2 B=4 C=0 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 0
+   [2] op=240 JMP A=0 B=4 C=nil
+   [3] op=72 GETGLOBAL A=2 B="math" (K[1]) C=nil
+   [4] op=376 GETTABLE_K A=2 B=2 C="huge" (K[2])
+
+### op=165 SO_GETGLOBAL_GETTABLE2 step=8 expected 7 -> found 6  (total 1 site(s))
+all sites: proto 0.64 [73]
+-- example: proto 0.64 [73]
+       [70] op=0 DATA_SLOT A=8 B=83 C=10 ; <grouped>
+   [71] op=240 JMP A=0 B=83 C=nil
+   [72] op=72 GETGLOBAL A=8 B="typeof" (K[17]) C=nil
+>> [73] op=165 SO_GETGLOBAL_GETTABLE2 A=9 B="debug" (K[21]) C=nil ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 6
+       [74] op=0 DATA_SLOT A=9 B=9 C="getupvalue" (K[25]) ; <grouped>
+       [75] op=0 DATA_SLOT A=10 B=7 C=0 ; <grouped>
+       [76] op=0 DATA_SLOT A=11 B=3 C=nil ; <grouped>
+
+### op=167 SO_LOADK_CALL_SELF step=6 expected 5 -> found 7  (total 1 site(s))
+all sites: proto 0.134 [29]
+-- example: proto 0.134 [29]
+   [26] op=240 JMP A=0 B=27 C=nil
+   [27] op=135 RETURN_VOID A=0 B=1 C=0
+   [28] op=68 SELF_K A=2 B=1 C="GetAttribute" (K[4])
+>> [29] op=167 SO_LOADK_CALL_SELF A=4 B="animationid" (K[5]) C=nil ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [30] op=0 DATA_SLOT A=2 B=4 C=2 ; <grouped>
+       [31] op=0 DATA_SLOT A=3 B=1 C="GetAttribute" (K[4]) ; <grouped>
+       [32] op=0 DATA_SLOT A=5 B="Song" (K[6]) C=nil ; <grouped>
+
+### op=168 SO_CALL_SETGLOBAL_2 step=3 expected 2 -> found 9  (total 1 site(s))
+all sites: proto 0 [861]
+-- example: proto 0 [861]
+   [858] op=310 CLOSURE A=32 B=58 C=2
+   [859] op=85 UPVAL_BIND A=0 B=16 C=0
+   [860] op=85 UPVAL_BIND A=0 B=28 C=0
+>> [861] op=168 SO_CALL_SETGLOBAL_2 A=31 B=32 C=0 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [862] op=0 DATA_SLOT A=29 B=0 C=2 ; <grouped>
+       [863] op=0 DATA_SLOT A=28 B=29 C=0 ; <grouped>
+   [864] op=0 DATA_SLOT A=29 B=9 C="Remotes" (K[248]) ; <orphan>
+
+### op=174 SO_SETTABLE_CALL_1H step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1633]
+-- example: proto 0 [1633]
+   [1630] op=0 DATA_SLOT A=27 B=28 C=29 ; <orphan>
+   [1631] op=310 CLOSURE A=28 B=113 C=1
+   [1632] op=85 UPVAL_BIND A=0 B=17 C=0
+>> [1633] op=174 SO_SETTABLE_CALL_1H A=27 B="Callback" (K[96]) C=28 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1634] op=0 DATA_SLOT A=24 B=27 C=1 ; <grouped>
+   [1635] op=0 DATA_SLOT A=23 B=0 C=0 ; <orphan>
+   [1636] op=0 DATA_SLOT A=21 B=0 C=0 ; <orphan>
+
+### op=178 SO_CALL_SETTABLE_SELF step=5 expected 4 -> found 6  (total 1 site(s))
+all sites: proto 0.123 [11]
+-- example: proto 0.123 [11]
+   [8] op=310 CLOSURE A=4 B=0 C=2
+   [9] op=53 SO_CLOSURE_UPVAL A=0 B=2 C=0
+   [10] op=53 SO_CLOSURE_UPVAL A=0 B=3 C=0
+>> [11] op=178 SO_CALL_SETTABLE_SELF A=2 B=4 C=2 ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [12] op=0 DATA_SLOT A=1 B="SkyboxAdded" (K[2]) C=2 ; <grouped>
+       [13] op=0 DATA_SLOT A=1 B=0 C=0 ; <grouped>
+       [14] op=0 DATA_SLOT A=1 B=1 C="connections" (K[1]) ; <grouped>
+
+### op=184 SO_GETUPVAL_SETTABLE_VIS step=8 expected 7 -> found 5  (total 1 site(s))
+all sites: proto 0.20 [1]
+-- example: proto 0.20 [1]
+>> [1] op=184 SO_GETUPVAL_SETTABLE_VIS A=1 B=0 C=0 ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 5
+       [2] op=0 DATA_SLOT A=1 B=1 C="Player" (K[1]) ; <grouped>
+       [3] op=0 DATA_SLOT A=1 B="HealthBars" (K[2]) C=0 ; <grouped>
+       [4] op=0 DATA_SLOT A=1 B=1 C=0 ; <grouped>
+
+### op=188 SO_GETTABLE_LOADK step=5 expected 4 -> found 8  (total 1 site(s))
+all sites: proto 0 [955]
+-- example: proto 0 [955]
+   [952] op=82 CALL_1_0 A=35 B=38 C=1
+   [953] op=376 GETTABLE_K A=35 B=9 C="Remotes" (K[248])
+   [954] op=194 LOADK A=36 B="Items" (K[263]) C=nil
+>> [955] op=188 SO_GETTABLE_LOADK A=35 B=35 C=36 ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [956] op=0 DATA_SLOT A=36 B="Flashlight" (K[285]) C=nil ; <grouped>
+       [957] op=0 DATA_SLOT A=35 B=35 C=36 ; <grouped>
+       [958] op=0 DATA_SLOT A=36 B="GotBlinded" (K[286]) C=nil ; <grouped>
+
+### op=193 SO_GETUPVAL_DIST_LT step=9 expected 8 -> found 7  (total 1 site(s))
+all sites: proto 0.61 [40]
+-- example: proto 0.61 [40]
+   [37] op=240 JMP A=0 B=38 C=nil
+   [38] op=240 JMP A=0 B=51 C=nil
+   [39] op=376 GETTABLE_K A=9 B=8 C="HumanoidRootPart" (K[10])
+>> [40] op=193 SO_GETUPVAL_DIST_LT A=10 B=1 C=0 ; STEP MISMATCH: step=9 expects 8 DATA_SLOT row(s), found 7
+       [41] op=0 DATA_SLOT A=10 B=10 C="Character" (K[8]) ; <grouped>
+       [42] op=0 DATA_SLOT A=10 B=10 C="HumanoidRootPart" (K[10]) ; <grouped>
+       [43] op=0 DATA_SLOT A=10 B=10 C="Position" (K[12]) ; <grouped>
+
+### op=199 SO_GETUPVAL_SETTABLE_CC step=12 expected 11 -> found 15  (total 1 site(s))
+all sites: proto 0.119 [7]
+-- example: proto 0.119 [7]
+   [4] op=240 JMP A=0 B=5 C=nil
+   [5] op=240 JMP A=0 B=52 C=nil
+   [6] op=141 GETUPVAL A=1 B=0 C=0
+>> [7] op=199 SO_GETUPVAL_SETTABLE_CC A=2 B=1 C=0 ; STEP MISMATCH: step=12 expects 11 DATA_SLOT row(s), found 15 op=0 row(s); extra row(s) left ungrouped
+       [8] op=0 DATA_SLOT A=2 B=2 C="SaturationTint" (K[3]) ; <grouped>
+       [9] op=0 DATA_SLOT A=2 B=2 C="Value" (K[4]) ; <grouped>
+       [10] op=0 DATA_SLOT A=1 B="TintColor" (K[2]) C=2 ; <grouped>
+
+### op=203 SO_LOADK_CALL_WAIT step=6 expected 5 -> found 10  (total 1 site(s))
+all sites: proto 0.64 [40]
+-- example: proto 0.64 [40]
+   [37] op=131 CALL_FIXED_MULT A=1 B=2 C=0
+   [38] op=368 RETURN_TOP A=1 B=0 C=0
+   [39] op=72 GETGLOBAL A=1 B="warn" (K[1]) C=nil
+>> [40] op=203 SO_LOADK_CALL_WAIT A=2 B="yielding 20sec" (K[11]) C=nil ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 10 op=0 row(s); extra row(s) left ungrouped
+       [41] op=0 DATA_SLOT A=1 B=2 C=1 ; <grouped>
+       [42] op=0 DATA_SLOT A=1 B="task" (K[12]) C=nil ; <grouped>
+       [43] op=0 DATA_SLOT A=1 B=1 C="wait" (K[13]) ; <grouped>
+
+### op=204 SO_SELF_CALL_WAITFOR step=11 expected 10 -> found 12  (total 1 site(s))
+all sites: proto 0.4 [1]
+-- example: proto 0.4 [1]
+>> [1] op=204 SO_SELF_CALL_WAITFOR A=1 B=0 C="WaitForChild" (K[1]) ; STEP MISMATCH: step=11 expects 10 DATA_SLOT row(s), found 12 op=0 row(s); extra row(s) left ungrouped
+       [2] op=0 DATA_SLOT A=3 B="Line" (K[2]) C=nil ; <grouped>
+       [3] op=0 DATA_SLOT A=1 B=3 C=2 ; <grouped>
+       [4] op=0 DATA_SLOT A=1 B=0 C=0 ; <grouped>
+
+### op=205 SO_CALL_VARARG_SET step=3 expected 2 -> found 0  (total 1 site(s))
+all sites: proto 0.0 [5]
+-- example: proto 0.0 [5]
+   [2] op=72 GETGLOBAL A=3 B="game" (K[2]) C=nil
+   [3] op=68 SELF_K A=3 B=3 C="GetService" (K[3])
+   [4] op=309 MOVE A=5 B=1 C=0
+>> [5] op=205 SO_CALL_VARARG_SET A=3 B=5 C=0 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 0
+   [6] op=107 SO_CALL_RETURN A=2 B=0 C=2 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 0
+   [7] op=1 SO_SETTABLE_CHAIN A=0 B=1 C=2 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+   [8] op=209 GETTABLE_R A=2 B=0 C=1
+
+### op=210 SO_LOADK_SETTABLE_3 step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0 [2123]
+-- example: proto 0 [2123]
+   [2120] op=0 DATA_SLOT A=56 B=255 C=nil ; <orphan>
+   [2121] op=0 DATA_SLOT A=53 B=56 C=2 ; <orphan>
+   [2122] op=0 DATA_SLOT A=52 B="Default" (K[93]) C=53 ; <orphan>
+>> [2123] op=210 SO_LOADK_SETTABLE_3 A=53 B="Select Color" (K[518]) C=nil ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [2124] op=0 DATA_SLOT A=52 B="Title" (K[66]) C=53 ; <grouped>
+       [2125] op=0 DATA_SLOT A=53 B="Transparency" (K[519]) C=nil ; <grouped>
+       [2126] op=0 DATA_SLOT A=54 B=0 C=nil ; <grouped>
+
+### op=211 SO_GETTABLE_MUL_CF step=6 expected 5 -> found 53  (total 1 site(s))
+all sites: proto 0.82.0 [7]
+-- example: proto 0.82.0 [7]
+   [4] op=240 JMP A=0 B=5 C=nil
+   [5] op=135 RETURN_VOID A=0 B=1 C=0
+   [6] op=141 GETUPVAL A=1 B=1 C=0
+>> [7] op=211 SO_GETTABLE_MUL_CF A=1 B=1 C="MoveDirection" (K[3]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 53 op=0 row(s); extra row(s) left ungrouped
+       [8] op=0 DATA_SLOT A=2 B=0 C=0 ; <grouped>
+       [9] op=0 DATA_SLOT A=2 B=2 C="CFspeed" (K[4]) ; <grouped>
+       [10] op=0 DATA_SLOT A=2 B=2 C=0 ; <grouped>
+
+### op=219 SO_LOADK_CALL_2 step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [799]
+-- example: proto 0 [799]
+   [796] op=194 LOADK A=25 B="Survivor" (K[240]) C=nil
+   [797] op=164 CALL_FIXED_1 A=23 B=25 C=2
+   [798] op=68 SELF_K A=24 B=22 C="AddTab" (K[78])
+>> [799] op=219 SO_LOADK_CALL_2 A=26 B="Killer" (K[241]) C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [800] op=0 DATA_SLOT A=24 B=26 C=2 ; <grouped>
+   [801] op=0 DATA_SLOT A=25 B=23 C="AddToggle" (K[89]) ; <orphan>
+   [802] op=0 DATA_SLOT A=27 B="noparrycd" (K[242]) C=nil ; <orphan>
+
+### op=224 SO_CALL_WAIT_6 step=6 expected 5 -> found 8  (total 1 site(s))
+all sites: proto 0.62 [64]
+-- example: proto 0.62 [64]
+       [61] op=0 DATA_SLOT A=6 B=0 C="Character" (K[10]) ; <grouped>
+       [62] op=0 DATA_SLOT A=5 B=6 C=1 ; <grouped>
+   [63] op=352 LOADBOOL A=6 B=0 C=0
+>> [64] op=224 SO_CALL_WAIT_6 A=3 B=6 C=1 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [65] op=0 DATA_SLOT A=3 B="task" (K[1]) C=nil ; <grouped>
+       [66] op=0 DATA_SLOT A=3 B=3 C="wait" (K[2]) ; <grouped>
+       [67] op=0 DATA_SLOT A=4 B=0.10000000000000001 C=nil ; <grouped>
+
+### op=235 SO_SETTABLE_CALL_2D step=2 expected 1 -> found 5  (total 1 site(s))
+all sites: proto 0 [1131]
+-- example: proto 0 [1131]
+   [1128] op=310 CLOSURE A=50 B=78 C=2
+   [1129] op=85 UPVAL_BIND A=0 B=41 C=0
+   [1130] op=85 UPVAL_BIND A=0 B=2 C=0
+>> [1131] op=235 SO_SETTABLE_CALL_2D A=48 B=49 C=50 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1132] op=0 DATA_SLOT A=46 B=48 C=1 ; <grouped>
+   [1133] op=0 DATA_SLOT A=21 B=0 C=0 ; <orphan>
+   [1134] op=0 DATA_SLOT A=21 B="CharacterAdded" (K[293]) C=nil ; <orphan>
+
+### op=237 SO_GETUPVAL_SELF_STEP step=7 expected 6 -> found 4  (total 1 site(s))
+all sites: proto 0.109.0 [61]
+-- example: proto 0.109.0 [61]
+   [58] op=240 JMP A=0 B=59 C=nil
+   [59] op=303 SETTABLE_RK A=0 B="Velocity" (K[13]) C=1
+   [60] op=141 GETUPVAL A=2 B=2 C=0
+>> [61] op=237 SO_GETUPVAL_SELF_STEP A=2 B=2 C="Stepped" (K[19]) ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 4
+       [62] op=0 DATA_SLOT A=2 B=2 C="Wait" (K[11]) ; <grouped>
+       [63] op=0 DATA_SLOT A=2 B=2 C=1 ; <grouped>
+       [64] op=0 DATA_SLOT A=2 B=0 C="Parent" (K[12]) ; <grouped>
+
+### op=238 SO_GETUPVAL_SELF_CHAR step=5 expected 4 -> found 6  (total 1 site(s))
+all sites: proto 0 [1024]
+-- example: proto 0 [1024]
+   [1021] op=376 GETTABLE_K A=41 B=12 C="Character" (K[19])
+   [1022] op=196 CALL_FIXED_0 A=40 B=2 C=1
+   [1023] op=194 LOADK A=40 B="CharacterAdded" (K[293]) C=nil
+>> [1024] op=238 SO_GETUPVAL_SELF_CHAR A=40 B=12 C=40 ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [1025] op=0 DATA_SLOT A=40 B=40 C="Connect" (K[101]) ; <grouped>
+       [1026] op=0 DATA_SLOT A=42 B=39 C=0 ; <grouped>
+       [1027] op=0 DATA_SLOT A=40 B=42 C=1 ; <grouped>
+
+### op=239 SO_SETTABLE_CALL_2E step=2 expected 1 -> found 7  (total 1 site(s))
+all sites: proto 0 [2131]
+-- example: proto 0 [2131]
+   [2128] op=310 CLOSURE A=53 B=132 C=2
+   [2129] op=85 UPVAL_BIND A=0 B=16 C=0
+   [2130] op=85 UPVAL_BIND A=0 B=46 C=0
+>> [2131] op=239 SO_SETTABLE_CALL_2E A=52 B="Callback" (K[96]) C=53 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [2132] op=0 DATA_SLOT A=49 B=52 C=2 ; <grouped>
+   [2133] op=0 DATA_SLOT A=21 B=0 C=0 ; <orphan>
+   [2134] op=0 DATA_SLOT A=23 B="WaitForChild" (K[300]) C=nil ; <orphan>
+
+### op=241 SO_CALL_SETUPVAL_2 step=3 expected 2 -> found 8  (total 1 site(s))
+all sites: proto 0.64 [124]
+-- example: proto 0.64 [124]
+   [121] op=0 DATA_SLOT A=5 B="newcclosure" (K[32]) C=nil ; <orphan>
+   [122] op=310 CLOSURE A=6 B=1 C=1
+   [123] op=53 SO_CLOSURE_UPVAL A=0 B=3 C=0
+>> [124] op=241 SO_CALL_SETUPVAL_2 A=5 B=6 C=0 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [125] op=0 DATA_SLOT A=3 B=0 C=2 ; <grouped>
+       [126] op=0 DATA_SLOT A=3 B="originalInputFunc" (K[33]) C=nil ; <grouped>
+   [127] op=0 DATA_SLOT A=3 B=1 C=0 ; <orphan>
+
+### op=243 SO_SETTABLE_CALL_2F step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [413]
+-- example: proto 0 [413]
+   [410] op=0 DATA_SLOT A=36 B="Default" (K[93]) C=37 ; <orphan>
+   [411] op=310 CLOSURE A=37 B=21 C=1
+   [412] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [413] op=243 SO_SETTABLE_CALL_2F A=36 B="Callback" (K[96]) C=37 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [414] op=0 DATA_SLOT A=33 B=36 C=2 ; <grouped>
+   [415] op=0 DATA_SLOT A=34 B=33 C="SetVisible" (K[163]) ; <orphan>
+   [416] op=0 DATA_SLOT A=36 B=32 C="Value" (K[164]) ; <orphan>
+
+### op=252 SO_SETTABLE_CALL_1J step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [429]
+-- example: proto 0 [429]
+   [426] op=303 SETTABLE_RK A=37 B="Default" (K[93]) C=38
+   [427] op=310 CLOSURE A=38 B=22 C=1
+   [428] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [429] op=252 SO_SETTABLE_CALL_1J A=37 B="Callback" (K[96]) C=38 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [430] op=0 DATA_SLOT A=34 B=37 C=1 ; <grouped>
+   [431] op=0 DATA_SLOT A=29 B=27 C="AddTab" (K[78]) ; <orphan>
+   [432] op=0 DATA_SLOT A=31 B="Instances" (K[167]) C=nil ; <orphan>
+
+### op=255 SO_LOADK_CALL_1 step=2 expected 1 -> found 5  (total 1 site(s))
+all sites: proto 0.67 [9]
+-- example: proto 0.67 [9]
+   [6] op=240 JMP A=0 B=7 C=nil
+   [7] op=135 RETURN_VOID A=0 B=1 C=0
+   [8] op=72 GETGLOBAL A=2 B="print" (K[4]) C=nil
+>> [9] op=255 SO_LOADK_CALL_1 A=3 B="anti stun setup" (K[5]) C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [10] op=0 DATA_SLOT A=2 B=2 C=1 ; <grouped>
+   [11] op=0 DATA_SLOT A=2 B=1 C="GetPropertyChangedSignal" (K[6]) ; <orphan>
+   [12] op=0 DATA_SLOT A=4 B="WalkSpeed" (K[7]) C=nil ; <orphan>
+
+### op=258 SO_LOADK_SETTABLE_4 step=3 expected 2 -> found 79  (total 1 site(s))
+all sites: proto 0 [1742]
+-- example: proto 0 [1742]
+   [1739] op=0 DATA_SLOT A=30 B=31 C=32 ; <orphan>
+   [1740] op=0 DATA_SLOT A=31 B="Morning Glow" (K[438]) C=nil ; <orphan>
+   [1741] op=254 NEWTABLE A=32 B=0 C=6
+>> [1742] op=258 SO_LOADK_SETTABLE_4 A=33 B="SkyboxBk" (K[412]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 79 op=0 row(s); extra row(s) left ungrouped
+       [1743] op=0 DATA_SLOT A=34 B="rbxassetid://1417494030" (K[439]) C=nil ; <grouped>
+       [1744] op=0 DATA_SLOT A=32 B=33 C=34 ; <grouped>
+   [1745] op=0 DATA_SLOT A=33 B="SkyboxDn" (K[414]) C=nil ; <orphan>
+
+### op=261 SO_GETUPVAL_SELF_TEST4 step=7 expected 6 -> found 4  (total 1 site(s))
+all sites: proto 0.56 [23]
+-- example: proto 0.56 [23]
+   [20] op=117 TEST_TRUE A=0 B=36 C=0
+   [21] op=240 JMP A=0 B=36 C=nil
+   [22] op=141 GETUPVAL A=0 B=2 C=0
+>> [23] op=261 SO_GETUPVAL_SELF_TEST4 A=0 B=0 C="WaitForChild" (K[6]) ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 4
+       [24] op=0 DATA_SLOT A=2 B="Humanoid" (K[7]) C=nil ; <grouped>
+       [25] op=0 DATA_SLOT A=0 B=2 C=2 ; <grouped>
+       [26] op=0 DATA_SLOT A=1 B=0 C="WalkSpeed" (K[8]) ; <grouped>
+
+### op=262 SO_LOADK_SETGLOBAL_3 step=4 expected 3 -> found 5  (total 1 site(s))
+all sites: proto 0.109 [1]
+-- example: proto 0.109 [1]
+>> [1] op=262 SO_LOADK_SETGLOBAL_3 A=0 B="disableWalkFling" (K[1]) C=nil ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [2] op=0 DATA_SLOT A=0 B=1 C=1 ; <grouped>
+       [3] op=0 DATA_SLOT A=0 B=0 C=0 ; <grouped>
+       [4] op=0 DATA_SLOT A=0 B="walkflinging" (K[2]) C=true (K[3]) ; <grouped>
+
+### op=267 SO_LOADK_CALL_2C step=2 expected 1 -> found 8  (total 1 site(s))
+all sites: proto 0 [320]
+-- example: proto 0 [320]
+   [317] op=194 LOADK A=30 B="ESP Settings" (K[137]) C=nil
+   [318] op=164 CALL_FIXED_1 A=28 B=30 C=2
+   [319] op=68 SELF_K A=29 B=27 C="AddTab" (K[78])
+>> [320] op=267 SO_LOADK_CALL_2C A=31 B="Players" (K[12]) C=nil ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [321] op=0 DATA_SLOT A=29 B=31 C=2 ; <grouped>
+   [322] op=0 DATA_SLOT A=30 B=29 C="AddToggle" (K[89]) ; <orphan>
+   [323] op=0 DATA_SLOT A=32 B="playerEspBoxes" (K[138]) C=nil ; <orphan>
+
+### op=269 SO_SETTABLE_CALL_1K step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [165]
+-- example: proto 0 [165]
+   [162] op=333 SETTABLE_KK A=26 B="Tooltip" (K[94]) C="Makes you unable to fail the generator skill check." (K[95])
+   [163] op=310 CLOSURE A=27 B=2 C=1
+   [164] op=85 UPVAL_BIND A=0 B=13 C=0
+>> [165] op=269 SO_SETTABLE_CALL_1K A=26 B="Callback" (K[96]) C=27 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [166] op=0 DATA_SLOT A=23 B=26 C=1 ; <grouped>
+   [167] op=0 DATA_SLOT A=23 B=21 C="AddToggle" (K[89]) ; <orphan>
+   [168] op=0 DATA_SLOT A=25 B="autoPerfectSkillCheck" (K[97]) C=nil ; <orphan>
+
+### op=270 SO_LOADK_GETTABLE_CALL step=4 expected 3 -> found 9  (total 1 site(s))
+all sites: proto 0 [1880]
+-- example: proto 0 [1880]
+   [1877] op=26 FORLOOP A=32 B=1870 C=2
+   [1878] op=240 JMP A=0 B=1870 C=nil
+   [1879] op=72 GETGLOBAL A=32 B="table" (K[327]) C=nil
+>> [1880] op=270 SO_LOADK_GETTABLE_CALL A=33 B="sort" (K[481]) C=nil ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1881] op=0 DATA_SLOT A=32 B=32 C=33 ; <grouped>
+       [1882] op=0 DATA_SLOT A=33 B=31 C=0 ; <grouped>
+       [1883] op=0 DATA_SLOT A=32 B=2 C=1 ; <grouped>
+
+### op=273 SO_SETTABLE_CALL_2G step=2 expected 1 -> found 6  (total 1 site(s))
+all sites: proto 0 [1060]
+-- example: proto 0 [1060]
+   [1057] op=310 CLOSURE A=46 B=71 C=2
+   [1058] op=85 UPVAL_BIND A=0 B=41 C=0
+   [1059] op=85 UPVAL_BIND A=0 B=2 C=0
+>> [1060] op=273 SO_SETTABLE_CALL_2G A=45 B="Callback" (K[96]) C=46 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [1061] op=0 DATA_SLOT A=42 B=45 C=1 ; <grouped>
+   [1062] op=0 DATA_SLOT A=44 B="WaitForChild" (K[300]) C=nil ; <orphan>
+   [1063] op=0 DATA_SLOT A=42 B=12 C=44 ; <orphan>
+
+### op=274 SO_SETTABLE_CALL_2H step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [2084]
+-- example: proto 0 [2084]
+   [2081] op=85 UPVAL_BIND A=0 B=15 C=0
+   [2082] op=85 UPVAL_BIND A=0 B=46 C=0
+   [2083] op=85 UPVAL_BIND A=0 B=44 C=0
+>> [2084] op=274 SO_SETTABLE_CALL_2H A=50 B="Callback" (K[96]) C=51 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [2085] op=0 DATA_SLOT A=47 B=50 C=2 ; <grouped>
+   [2086] op=0 DATA_SLOT A=48 B=25 C="AddDropdown" (K[191]) ; <orphan>
+   [2087] op=0 DATA_SLOT A=50 B="bodymaterialdropdown" (K[508]) C=nil ; <orphan>
+
+### op=278 SO_LOADK_SETTABLE_5 step=4 expected 3 -> found 4  (total 1 site(s))
+all sites: proto 0 [2007]
+-- example: proto 0 [2007]
+   [2004] op=0 DATA_SLOT A=40 B="Default" (K[93]) C=41 ; <orphan>
+   [2005] op=0 DATA_SLOT A=41 B=0 C=nil ; <orphan>
+   [2006] op=303 SETTABLE_RK A=40 B="Min" (K[181]) C=41
+>> [2007] op=278 SO_LOADK_SETTABLE_5 A=41 B=100 C=nil ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [2008] op=0 DATA_SLOT A=40 B="Max" (K[182]) C=41 ; <grouped>
+       [2009] op=0 DATA_SLOT A=41 B=0 C=nil ; <grouped>
+       [2010] op=0 DATA_SLOT A=40 B="Rounding" (K[183]) C=41 ; <grouped>
+
+### op=283 SO_LOADK_NEWTABLE step=4 expected 3 -> found 5  (total 1 site(s))
+all sites: proto 0 [2026]
+-- example: proto 0 [2026]
+   [2023] op=0 DATA_SLOT A=40 B="Default" (K[93]) C=41 ; <orphan>
+   [2024] op=164 CALL_FIXED_1 A=37 B=40 C=2
+   [2025] op=68 SELF_K A=38 B=25 C="AddDropdown" (K[191])
+>> [2026] op=283 SO_LOADK_NEWTABLE A=40 B="SkyboxDropdown" (K[503]) C=nil ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [2027] op=0 DATA_SLOT A=41 B=0 C=2 ; <grouped>
+       [2028] op=0 DATA_SLOT A=42 B="Redshift" (K[473]) C=nil ; <grouped>
+       [2029] op=0 DATA_SLOT A=41 B="Default" (K[93]) C=42 ; <grouped>
+
+### op=284 SO_LOADK_SETTABLE_6 step=3 expected 2 -> found 9  (total 1 site(s))
+all sites: proto 0 [2204]
+-- example: proto 0 [2204]
+   [2201] op=254 NEWTABLE A=24 B=0 C=2
+   [2202] op=194 LOADK A=25 B="You can join my server to leave suggestions & bug reports." (K[526]) C=nil
+   [2203] op=303 SETTABLE_RK A=24 B="Text" (K[91]) C=25
+>> [2204] op=284 SO_LOADK_SETTABLE_6 A=25 B="DoesWrap" (K[525]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [2205] op=0 DATA_SLOT A=26 B=1 C=0 ; <grouped>
+       [2206] op=0 DATA_SLOT A=24 B=25 C=26 ; <grouped>
+   [2207] op=0 DATA_SLOT A=22 B=24 C=1 ; <orphan>
+
+### op=287 SO_CALL_SETGLOBAL_3 step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [124]
+-- example: proto 0 [124]
+   [121] op=303 SETTABLE_RK A=20 B="ToggleKeybind" (K[70]) C=21
+   [122] op=333 SETTABLE_KK A=20 B="Center" (K[74]) C=true (K[75])
+   [123] op=333 SETTABLE_KK A=20 B="AutoShow" (K[76]) C=true (K[75])
+>> [124] op=287 SO_CALL_SETGLOBAL_3 A=18 B=20 C=2 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [125] op=0 DATA_SLOT A=19 B=0 C=4 ; <grouped>
+   [126] op=0 DATA_SLOT A=20 B=18 C="AddTab" (K[78]) ; <orphan>
+   [127] op=0 DATA_SLOT A=22 B="Main" (K[77]) C=nil ; <orphan>
+
+### op=289 SO_SETTABLE_CALL_2J step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [2106]
+-- example: proto 0 [2106]
+   [2103] op=310 CLOSURE A=52 B=131 C=2
+   [2104] op=85 UPVAL_BIND A=0 B=16 C=0
+   [2105] op=85 UPVAL_BIND A=0 B=45 C=0
+>> [2106] op=289 SO_SETTABLE_CALL_2J A=51 B="Callback" (K[96]) C=52 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [2107] op=0 DATA_SLOT A=48 B=51 C=1 ; <grouped>
+   [2108] op=0 DATA_SLOT A=48 B=25 C="AddLabel" (K[175]) ; <orphan>
+   [2109] op=0 DATA_SLOT A=50 B=0 C=1 ; <orphan>
+
+### op=291 SO_LOADK_SETTABLE_7 step=3 expected 2 -> found 5  (total 1 site(s))
+all sites: proto 0 [1203]
+-- example: proto 0 [1203]
+   [1200] op=0 DATA_SLOT A=33 B="Numeric" (K[321]) C=nil ; <orphan>
+   [1201] op=0 DATA_SLOT A=34 B=1 C=0 ; <orphan>
+   [1202] op=1 SO_SETTABLE_CHAIN A=32 B=33 C=34 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 0
+>> [1203] op=291 SO_LOADK_SETTABLE_7 A=33 B="Finished" (K[322]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [1204] op=0 DATA_SLOT A=34 B=1 C=0 ; <grouped>
+       [1205] op=0 DATA_SLOT A=32 B=33 C=34 ; <grouped>
+   [1206] op=0 DATA_SLOT A=33 B="Placeholder" (K[323]) C=nil ; <orphan>
+
+### op=292 SO_SETTABLE_CALL_2K step=2 expected 1 -> found 6  (total 1 site(s))
+all sites: proto 0 [574]
+-- example: proto 0 [574]
+   [571] op=310 CLOSURE A=34 B=33 C=2
+   [572] op=85 UPVAL_BIND A=0 B=16 C=0
+   [573] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [574] op=292 SO_SETTABLE_CALL_2K A=33 B="Callback" (K[96]) C=34 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [575] op=0 DATA_SLOT A=30 B=33 C=1 ; <grouped>
+   [576] op=0 DATA_SLOT A=30 B=16 C="playerEspHighlights" (K[165]) ; <orphan>
+   [577] op=0 DATA_SLOT A=31 B=30 C="AddColorPicker" (K[111]) ; <orphan>
+
+### op=295 SO_SELF_CALL_OBJLIST step=21 expected 20 -> found 6  (total 1 site(s))
+all sites: proto 0 [700]
+-- example: proto 0 [700]
+   [697] op=0 DATA_SLOT A=31 B=15 C="espHighlightOutlineTrans" (K[209]) ; <orphan>
+   [698] op=0 DATA_SLOT A=31 B=31 C="Value" (K[164]) ; <orphan>
+   [699] op=0 DATA_SLOT A=5 B="HighlightOutlineTransparency" (K[218]) C=31 ; <orphan>
+>> [700] op=295 SO_SELF_CALL_OBJLIST A=31 B=5 C="AddObjectListener" (K[219]) ; STEP MISMATCH: step=21 expects 20 DATA_SLOT row(s), found 6
+       [701] op=0 DATA_SLOT A=33 B="workspace" (K[220]) C=nil ; <grouped>
+       [702] op=0 DATA_SLOT A=33 B=33 C="Map" (K[221]) ; <grouped>
+       [703] op=0 DATA_SLOT A=34 B=0 C=9 ; <grouped>
+
+### op=298 SO_SELF_CALL_2 step=3 expected 2 -> found 4  (total 1 site(s))
+all sites: proto 0 [872]
+-- example: proto 0 [872]
+   [869] op=0 DATA_SLOT A=31 B="Parrying Dagger" (K[265]) C=nil ; <orphan>
+   [870] op=0 DATA_SLOT A=29 B=31 C=2 ; <orphan>
+   [871] op=194 LOADK A=31 B="FindFirstChild" (K[264]) C=nil
+>> [872] op=298 SO_SELF_CALL_2 A=29 B=29 C=31 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [873] op=0 DATA_SLOT A=31 B="parry" (K[266]) C=nil ; <grouped>
+       [874] op=0 DATA_SLOT A=29 B=31 C=2 ; <grouped>
+   [875] op=0 DATA_SLOT A=30 B=25 C=nil ; <orphan>
+
+### op=299 SO_SETTABLE_CALL_2M step=2 expected 1 -> found 66  (total 1 site(s))
+all sites: proto 0 [2216]
+-- example: proto 0 [2216]
+   [2213] op=0 DATA_SLOT A=25 B="Func" (K[308]) C=nil ; <orphan>
+   [2214] op=310 CLOSURE A=26 B=137 C=1
+   [2215] op=85 UPVAL_BIND A=0 B=2 C=0
+>> [2216] op=299 SO_SETTABLE_CALL_2M A=24 B=25 C=26 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 66 op=0 row(s); extra row(s) left ungrouped
+       [2217] op=0 DATA_SLOT A=22 B=24 C=1 ; <grouped>
+   [2218] op=0 DATA_SLOT A=22 B=21 C="AddDivider" (K[156]) ; <orphan>
+   [2219] op=0 DATA_SLOT A=22 B=2 C=1 ; <orphan>
+
+### op=300 SO_SETTABLE_CALL_8 step=2 expected 1 -> found 4  (total 1 site(s))
+all sites: proto 0 [1449]
+-- example: proto 0 [1449]
+   [1446] op=85 UPVAL_BIND A=0 B=16 C=0
+   [1447] op=85 UPVAL_BIND A=0 B=23 C=0
+   [1448] op=85 UPVAL_BIND A=0 B=26 C=0
+>> [1449] op=300 SO_SETTABLE_CALL_8 A=40 B="Callback" (K[96]) C=41 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 4 op=0 row(s); extra row(s) left ungrouped
+       [1450] op=0 DATA_SLOT A=37 B=40 C=1 ; <grouped>
+   [1451] op=0 DATA_SLOT A=17 B="flyMode" (K[31]) C="Velocity" (K[32]) ; <orphan>
+   [1452] op=0 DATA_SLOT A=37 B=37 C=0 ; <orphan>
+
+### op=307 SO_GETUPVAL_SELF_GETATTR step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0.42.0 [1]
+-- example: proto 0.42.0 [1]
+>> [1] op=307 SO_GETUPVAL_SELF_GETATTR A=0 B=0 C=0 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [2] op=0 DATA_SLOT A=0 B=0 C="GetAttribute" (K[1]) ; <grouped>
+       [3] op=0 DATA_SLOT A=2 B="RepairProgress" (K[2]) C=nil ; <grouped>
+       [4] op=0 DATA_SLOT A=0 B=2 C=2 ; <grouped>
+
+### op=315 SO_CALL_LOADK step=2 expected 1 -> found 7  (total 1 site(s))
+all sites: proto 0 [2142]
+-- example: proto 0 [2142]
+   [2139] op=310 CLOSURE A=23 B=133 C=2
+   [2140] op=85 UPVAL_BIND A=0 B=22 C=0
+   [2141] op=85 UPVAL_BIND A=0 B=21 C=0
+>> [2142] op=315 SO_CALL_LOADK A=24 B=23 C=0 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [2143] op=0 DATA_SLOT A=24 B=1 C=1 ; <grouped>
+   [2144] op=0 DATA_SLOT A=24 B=19 C="Main" (K[77]) ; <orphan>
+   [2145] op=0 DATA_SLOT A=24 B=24 C="AddRightGroupbox" (K[136]) ; <orphan>
+
+### op=317 SO_GETUPVAL_SELF_5 step=2 expected 1 -> found 7  (total 1 site(s))
+all sites: proto 0 [2155]
+-- example: proto 0 [2155]
+   [2152] op=85 UPVAL_BIND A=0 B=26 C=0
+   [2153] op=85 UPVAL_BIND A=0 B=21 C=0
+   [2154] op=85 UPVAL_BIND A=0 B=12 C=0
+>> [2155] op=317 SO_GETUPVAL_SELF_5 A=30 B=24 C="AddDropdown" (K[191]) ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [2156] op=0 DATA_SLOT A=32 B="Select Emote" (K[521]) C=nil ; <grouped>
+   [2157] op=0 DATA_SLOT A=33 B=0 C=4 ; <orphan>
+   [2158] op=0 DATA_SLOT A=33 B="Values" (K[194]) C=22 ; <orphan>
+
+### op=318 SO_GETUPVAL_SELF_FIRE2 step=7 expected 6 -> found 4  (total 1 site(s))
+all sites: proto 0.62 [58]
+-- example: proto 0.62 [58]
+   [55] op=240 JMP A=0 B=56 C=nil
+   [56] op=240 JMP A=0 B=0 C=nil
+   [57] op=376 GETTABLE_K A=2 B=1 C="Health" (K[17])
+>> [58] op=318 SO_GETUPVAL_SELF_FIRE2 A=3 B=3 C=0 ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 4
+       [59] op=0 DATA_SLOT A=3 B=3 C="FireServer" (K[18]) ; <grouped>
+       [60] op=0 DATA_SLOT A=5 B=1 C=0 ; <grouped>
+       [61] op=0 DATA_SLOT A=6 B=0 C="Character" (K[10]) ; <grouped>
+
+### op=320 SO_GETUPVAL_GETTABLE_CMP step=9 expected 8 -> found 7  (total 1 site(s))
+all sites: proto 0.4.0 [26]
+-- example: proto 0.4.0 [26]
+   [23] op=240 JMP A=0 B=24 C=nil
+   [24] op=135 RETURN_VOID A=0 B=1 C=0
+   [25] op=141 GETUPVAL A=0 B=2 C=0
+>> [26] op=320 SO_GETUPVAL_GETTABLE_CMP A=0 B=0 C="Rotation" (K[4]) ; STEP MISMATCH: step=9 expects 8 DATA_SLOT row(s), found 7
+       [27] op=0 DATA_SLOT A=1 B=3 C=0 ; <grouped>
+       [28] op=0 DATA_SLOT A=1 B=1 C="Rotation" (K[4]) ; <grouped>
+       [29] op=0 DATA_SLOT A=1 B=104 C=1 ; <grouped>
+
+### op=321 SO_LOADK_SELF_CALL_2 step=4 expected 3 -> found 9  (total 1 site(s))
+all sites: proto 0 [2284]
+-- example: proto 0 [2284]
+   [2281] op=0 DATA_SLOT A=24 B="MenuKeybind" (K[533]) C=nil ; <orphan>
+   [2282] op=0 DATA_SLOT A=23 B=24 C=1 ; <orphan>
+   [2283] op=82 CALL_1_0 A=21 B=23 C=1
+>> [2284] op=321 SO_LOADK_SELF_CALL_2 A=23 B="SetFolder" (K[539]) C=nil ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [2285] op=0 DATA_SLOT A=21 B=3 C=23 ; <grouped>
+       [2286] op=0 DATA_SLOT A=23 B="TexRBLX" (K[540]) C=nil ; <grouped>
+       [2287] op=0 DATA_SLOT A=21 B=23 C=1 ; <grouped>
+
+### op=323 SO_SETTABLE_CALL_1M step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [531]
+-- example: proto 0 [531]
+   [528] op=333 SETTABLE_KK A=32 B="Suffix" (K[189]) C=" studs" (K[190])
+   [529] op=310 CLOSURE A=33 B=30 C=1
+   [530] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [531] op=323 SO_SETTABLE_CALL_1M A=32 B="Callback" (K[96]) C=33 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [532] op=0 DATA_SLOT A=29 B=32 C=1 ; <grouped>
+   [533] op=0 DATA_SLOT A=29 B=28 C="AddDropdown" (K[191]) ; <orphan>
+   [534] op=0 DATA_SLOT A=31 B="espHighlightDepth" (K[192]) C=nil ; <orphan>
+
+### op=325 SO_SETTABLE_CALL_2N step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1507]
+-- example: proto 0 [1507]
+   [1504] op=310 CLOSURE A=48 B=105 C=2
+   [1505] op=85 UPVAL_BIND A=0 B=42 C=0
+   [1506] op=85 UPVAL_BIND A=0 B=43 C=0
+>> [1507] op=325 SO_SETTABLE_CALL_2N A=47 B="Callback" (K[96]) C=48 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1508] op=0 DATA_SLOT A=44 B=47 C=2 ; <grouped>
+   [1509] op=0 DATA_SLOT A=45 B=21 C="AddToggle" (K[89]) ; <orphan>
+   [1510] op=0 DATA_SLOT A=47 B="allowshiftlock" (K[372]) C=nil ; <orphan>
+
+### op=330 SO_GETUPVAL_SELF_WAIT2 step=6 expected 5 -> found 6  (total 1 site(s))
+all sites: proto 0.64 [27]
+-- example: proto 0.64 [27]
+   [24] op=240 JMP A=0 B=25 C=nil
+   [25] op=135 RETURN_VOID A=0 B=1 C=0
+   [26] op=141 GETUPVAL A=0 B=2 C=0
+>> [27] op=330 SO_GETUPVAL_SELF_WAIT2 A=0 B=0 C="WaitForChild" (K[6]) ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [28] op=0 DATA_SLOT A=2 B="Animations" (K[7]) C=nil ; <grouped>
+       [29] op=0 DATA_SLOT A=0 B=2 C=2 ; <grouped>
+       [30] op=0 DATA_SLOT A=1 B="print" (K[8]) C=nil ; <grouped>
+
+### op=331 SO_GETUPVAL_CALL_NIL step=7 expected 6 -> found 5  (total 1 site(s))
+all sites: proto 0.6 [5]
+-- example: proto 0.6 [5]
+   [2] op=355 EQ_RK A=1 B=10 C="SkillCheckPromptGui" (K[2])
+   [3] op=240 JMP A=0 B=10 C=nil
+   [4] op=141 GETUPVAL A=1 B=0 C=0
+>> [5] op=331 SO_GETUPVAL_CALL_NIL A=1 B=1 C=1 ; STEP MISMATCH: step=7 expects 6 DATA_SLOT row(s), found 5
+       [6] op=0 DATA_SLOT A=1 B=1 C=0 ; <grouped>
+       [7] op=0 DATA_SLOT A=1 B=1 C=0 ; <grouped>
+       [8] op=0 DATA_SLOT A=1 B=2 C=0 ; <grouped>
+
+### op=334 SO_GETGLOBAL_IPAIRS_COL step=6 expected 5 -> found 4  (total 1 site(s))
+all sites: proto 0.129 [1]
+-- example: proto 0.129 [1]
+>> [1] op=334 SO_GETGLOBAL_IPAIRS_COL A=1 B="ipairs" (K[1]) C=nil ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 4
+       [2] op=0 DATA_SLOT A=2 B=0 C=0 ; <grouped>
+       [3] op=0 DATA_SLOT A=2 B=1 C=0 ; <grouped>
+       [4] op=0 DATA_SLOT A=1 B=0 C=3 ; <grouped>
+
+### op=339 SO_SELF_CALL_CLEAR step=5 expected 4 -> found 5  (total 1 site(s))
+all sites: proto 0.1 [51]
+-- example: proto 0.1 [51]
+   [48] op=26 FORLOOP A=0 B=33 C=2
+   [49] op=240 JMP A=0 B=33 C=nil
+   [50] op=72 GETGLOBAL A=0 B="table" (K[20]) C=nil
+>> [51] op=339 SO_SELF_CALL_CLEAR A=0 B=0 C="clear" (K[21]) ; STEP MISMATCH: step=5 expects 4 DATA_SLOT row(s), found 5 op=0 row(s); extra row(s) left ungrouped
+       [52] op=0 DATA_SLOT A=1 B=0 C=0 ; <grouped>
+       [53] op=0 DATA_SLOT A=1 B=1 C="connections" (K[16]) ; <grouped>
+       [54] op=0 DATA_SLOT A=0 B=2 C=1 ; <grouped>
+
+### op=348 SO_SELF_CALL_NEW_TOOL step=15 expected 14 -> found 9  (total 1 site(s))
+all sites: proto 0.72 [6]
+-- example: proto 0.72 [6]
+   [3] op=240 JMP A=0 B=4 C=nil
+   [4] op=135 RETURN_VOID A=0 B=1 C=0
+   [5] op=72 GETGLOBAL A=0 B="Instance" (K[1]) C=nil
+>> [6] op=348 SO_SELF_CALL_NEW_TOOL A=0 B=0 C="new" (K[2]) ; STEP MISMATCH: step=15 expects 14 DATA_SLOT row(s), found 9
+       [7] op=0 DATA_SLOT A=1 B="Tool" (K[3]) C=nil ; <grouped>
+       [8] op=0 DATA_SLOT A=0 B=2 C=2 ; <grouped>
+       [9] op=0 DATA_SLOT A=0 B="Name" (K[4]) C="Gate" (K[5]) ; <grouped>
+
+### op=350 SO_LOADK_SETTABLE_8 step=3 expected 2 -> found 6  (total 1 site(s))
+all sites: proto 0 [1951]
+-- example: proto 0 [1951]
+   [1948] op=0 DATA_SLOT A=38 B=12 C=nil ; <orphan>
+   [1949] op=0 DATA_SLOT A=37 B="Default" (K[93]) C=38 ; <orphan>
+   [1950] op=0 DATA_SLOT A=38 B=0 C=nil ; <orphan>
+>> [1951] op=350 SO_LOADK_SETTABLE_8 A=37 B="Min" (K[181]) C=38 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 6 op=0 row(s); extra row(s) left ungrouped
+       [1952] op=0 DATA_SLOT A=38 B=24 C=nil ; <grouped>
+       [1953] op=0 DATA_SLOT A=37 B="Max" (K[182]) C=38 ; <grouped>
+   [1954] op=0 DATA_SLOT A=38 B=1 C=nil ; <orphan>
+
+### op=353 SO_SETTABLE_CALL_2Q step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [1996]
+-- example: proto 0 [1996]
+   [1993] op=310 CLOSURE A=41 B=120 C=2
+   [1994] op=85 UPVAL_BIND A=0 B=36 C=0
+   [1995] op=85 UPVAL_BIND A=0 B=26 C=0
+>> [1996] op=353 SO_SETTABLE_CALL_2Q A=40 B="Callback" (K[96]) C=41 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1997] op=0 DATA_SLOT A=37 B=40 C=1 ; <grouped>
+   [1998] op=0 DATA_SLOT A=37 B=25 C="AddSlider" (K[177]) ; <orphan>
+   [1999] op=0 DATA_SLOT A=39 B="SaturationDensity" (K[499]) C=nil ; <orphan>
+
+### op=361 SO_GETUPVAL_SELF_ANCHOR step=6 expected 5 -> found 7  (total 1 site(s))
+all sites: proto 0.82 [15]
+-- example: proto 0.82 [15]
+   [12] op=240 JMP A=0 B=13 C=nil
+   [13] op=135 RETURN_VOID A=0 B=1 C=0
+   [14] op=333 SETTABLE_KK A=0 B="PlatformStand" (K[3]) C=true (K[4])
+>> [15] op=361 SO_GETUPVAL_SELF_ANCHOR A=1 B=0 C=0 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 7 op=0 row(s); extra row(s) left ungrouped
+       [16] op=0 DATA_SLOT A=1 B=1 C="WaitForChild" (K[5]) ; <grouped>
+       [17] op=0 DATA_SLOT A=3 B="Head" (K[6]) C=nil ; <grouped>
+       [18] op=0 DATA_SLOT A=1 B=3 C=2 ; <grouped>
+
+### op=365 SO_SELF_CALL_ANIM step=15 expected 14 -> found 13  (total 1 site(s))
+all sites: proto 0.134 [47]
+-- example: proto 0.134 [47]
+       [44] op=0 DATA_SLOT A=4 B=60 C=0 ; <grouped>
+   [45] op=240 JMP A=0 B=60 C=nil
+   [46] op=72 GETGLOBAL A=5 B="Instance" (K[10]) C=nil
+>> [47] op=365 SO_SELF_CALL_ANIM A=5 B=5 C="new" (K[11]) ; STEP MISMATCH: step=15 expects 14 DATA_SLOT row(s), found 13
+       [48] op=0 DATA_SLOT A=6 B="Animation" (K[12]) C=nil ; <grouped>
+       [49] op=0 DATA_SLOT A=5 B=2 C=2 ; <grouped>
+       [50] op=0 DATA_SLOT A=5 B="AnimationId" (K[13]) C=2 ; <grouped>
+
+### op=366 SO_CALL_NOTIFY_END step=8 expected 7 -> found 4  (total 1 site(s))
+all sites: proto 0.1 [82]
+-- example: proto 0.1 [82]
+   [79] op=310 CLOSURE A=1 B=1 C=2
+   [80] op=53 SO_CLOSURE_UPVAL A=0 B=0 C=0
+   [81] op=53 SO_CLOSURE_UPVAL A=0 B=4 C=0
+>> [82] op=366 SO_CALL_NOTIFY_END A=0 B=2 C=1 ; STEP MISMATCH: step=8 expects 7 DATA_SLOT row(s), found 4
+       [83] op=0 DATA_SLOT A=0 B=1 C=0 ; <grouped>
+       [84] op=0 DATA_SLOT A=0 B=0 C="Unload" (K[5]) ; <grouped>
+       [85] op=0 DATA_SLOT A=0 B=2 C=1 ; <grouped>
+
+### op=367 SO_SETTABLE_CALL_1R step=2 expected 1 -> found 9  (total 1 site(s))
+all sites: proto 0 [545]
+-- example: proto 0 [545]
+   [542] op=333 SETTABLE_KK A=32 B="Default" (K[93]) C=1
+   [543] op=310 CLOSURE A=33 B=31 C=1
+   [544] op=85 UPVAL_BIND A=0 B=5 C=0
+>> [545] op=367 SO_SETTABLE_CALL_1R A=32 B="Callback" (K[96]) C=33 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [546] op=0 DATA_SLOT A=29 B=32 C=1 ; <grouped>
+   [547] op=0 DATA_SLOT A=29 B=28 C="AddDivider" (K[156]) ; <orphan>
+   [548] op=0 DATA_SLOT A=29 B=2 C=1 ; <orphan>
+
+### op=371 SO_CALL_SETTABLE_CONN step=4 expected 3 -> found 8  (total 1 site(s))
+all sites: proto 0.114 [25]
+-- example: proto 0.114 [25]
+   [22] op=53 SO_CLOSURE_UPVAL A=0 B=3 C=0
+   [23] op=53 SO_CLOSURE_UPVAL A=0 B=0 C=0
+   [24] op=53 SO_CLOSURE_UPVAL A=0 B=1 C=0
+>> [25] op=371 SO_CALL_SETTABLE_CONN A=2 B=4 C=2 ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 8 op=0 row(s); extra row(s) left ungrouped
+       [26] op=0 DATA_SLOT A=1 B="Ambient" (K[1]) C=2 ; <grouped>
+       [27] op=0 DATA_SLOT A=1 B=2 C=0 ; <grouped>
+       [28] op=0 DATA_SLOT A=1 B=1 C="connections" (K[6]) ; <grouped>
+
+### op=373 SO_GETUPVAL_SETTABLE_2 step=6 expected 5 -> found 9  (total 1 site(s))
+all sites: proto 0.114 [5]
+-- example: proto 0.114 [5]
+   [2] op=240 JMP A=0 B=3 C=nil
+   [3] op=240 JMP A=0 B=40 C=nil
+   [4] op=141 GETUPVAL A=1 B=0 C=0
+>> [5] op=373 SO_GETUPVAL_SETTABLE_2 A=2 B=1 C=0 ; STEP MISMATCH: step=6 expects 5 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [6] op=0 DATA_SLOT A=2 B=2 C="InsideAmbience" (K[2]) ; <grouped>
+       [7] op=0 DATA_SLOT A=2 B=2 C="Value" (K[3]) ; <grouped>
+       [8] op=0 DATA_SLOT A=1 B="Ambient" (K[1]) C=2 ; <grouped>
+
+## ORPHAN DATA_SLOT RUNS
+
+### All runs (proto, start index, length, preceding instruction)
+  proto 0 start [6] len 79  after [5] op=263 SO_SETTABLE_KK_2
+  proto 0 start [87] len 5   after [86] op=218 SELF_K_ALT
+  proto 0 start [94] len 5   after [93] op=218 SELF_K_ALT
+  proto 0 start [101] len 5   after [100] op=218 SELF_K_ALT
+  proto 0 start [108] len 5   after [107] op=218 SELF_K_ALT
+  proto 0 start [126] len 8   after [125] op=0 DATA_SLOT
+  proto 0 start [138] len 7   after [137] op=0 DATA_SLOT
+  proto 0 start [153] len 9   after [152] op=185 SO_GETTABLE
+  proto 0 start [167] len 8   after [166] op=0 DATA_SLOT
+  proto 0 start [208] len 8   after [207] op=0 DATA_SLOT
+  proto 0 start [221] len 8   after [220] op=0 DATA_SLOT
+  proto 0 start [234] len 1   after [233] op=0 DATA_SLOT
+  proto 0 start [239] len 8   after [238] op=0 DATA_SLOT
+  proto 0 start [252] len 1   after [251] op=0 DATA_SLOT
+  proto 0 start [257] len 8   after [256] op=0 DATA_SLOT
+  proto 0 start [270] len 1   after [269] op=0 DATA_SLOT
+  proto 0 start [275] len 8   after [274] op=0 DATA_SLOT
+  proto 0 start [288] len 1   after [287] op=0 DATA_SLOT
+  proto 0 start [293] len 8   after [292] op=0 DATA_SLOT
+  proto 0 start [306] len 1   after [305] op=0 DATA_SLOT
+  proto 0 start [322] len 7   after [321] op=0 DATA_SLOT
+  proto 0 start [334] len 7   after [333] op=0 DATA_SLOT
+  proto 0 start [346] len 7   after [345] op=0 DATA_SLOT
+  proto 0 start [357] len 7   after [356] op=0 DATA_SLOT
+  proto 0 start [368] len 7   after [367] op=0 DATA_SLOT
+  proto 0 start [379] len 7   after [378] op=0 DATA_SLOT
+  proto 0 start [390] len 8   after [389] op=0 DATA_SLOT
+  proto 0 start [404] len 7   after [403] op=0 DATA_SLOT
+  proto 0 start [415] len 8   after [414] op=0 DATA_SLOT
+  proto 0 start [431] len 8   after [430] op=0 DATA_SLOT
+  proto 0 start [446] len 7   after [445] op=0 DATA_SLOT
+  proto 0 start [458] len 7   after [457] op=0 DATA_SLOT
+  proto 0 start [469] len 7   after [468] op=0 DATA_SLOT
+  proto 0 start [480] len 7   after [479] op=0 DATA_SLOT
+  proto 0 start [491] len 8   after [490] op=0 DATA_SLOT
+  proto 0 start [520] len 8   after [519] op=0 DATA_SLOT
+  proto 0 start [533] len 8   after [532] op=0 DATA_SLOT
+  proto 0 start [547] len 8   after [546] op=0 DATA_SLOT
+  proto 0 start [560] len 4   after [559] op=0 DATA_SLOT
+  proto 0 start [565] len 5   after [564] op=218 SELF_K_ALT
+  proto 0 start [576] len 5   after [575] op=0 DATA_SLOT
+  proto 0 start [582] len 5   after [581] op=218 SELF_K_ALT
+  proto 0 start [592] len 8   after [591] op=0 DATA_SLOT
+  proto 0 start [605] len 8   after [604] op=0 DATA_SLOT
+  proto 0 start [621] len 79  after [620] op=375 SO_SETTABLE_RR_2
+  proto 0 start [721] len 8   after [720] op=0 DATA_SLOT
+  proto 0 start [738] len 6   after [737] op=0 DATA_SLOT
+  proto 0 start [756] len 8   after [755] op=0 DATA_SLOT
+  proto 0 start [773] len 8   after [772] op=0 DATA_SLOT
+  proto 0 start [801] len 8   after [800] op=0 DATA_SLOT
+  proto 0 start [811] len 9   after [810] op=253 SO_NEWTABLE_KV_2
+  proto 0 start [822] len 9   after [821] op=213 SO_SETTABLE_KK
+  proto 0 start [842] len 4   after [841] op=282 SO_CALL_GETUPVAL_4
+  proto 0 start [864] len 7   after [863] op=0 DATA_SLOT
+  proto 0 start [875] len 2   after [874] op=0 DATA_SLOT
+  proto 0 start [913] len 1   after [912] op=0 DATA_SLOT
+  proto 0 start [925] len 7   after [924] op=208 SO_CALL_GETUPVAL_2
+  proto 0 start [936] len 7   after [935] op=0 DATA_SLOT
+  proto 0 start [951] len 1   after [950] op=0 DATA_SLOT
+  proto 0 start [960] len 4   after [959] op=0 DATA_SLOT
+  proto 0 start [978] len 1   after [977] op=0 DATA_SLOT
+  proto 0 start [980] len 9   after [979] op=215 SO_CALL_GETUPVAL_3
+  proto 0 start [1008] len 1   after [1007] op=0 DATA_SLOT
+  proto 0 start [1029] len 2   after [1028] op=0 DATA_SLOT
+  proto 0 start [1056] len 1   after [1055] op=0 DATA_SLOT
+  proto 0 start [1062] len 5   after [1061] op=0 DATA_SLOT
+  proto 0 start [1083] len 9   after [1082] op=215 SO_CALL_GETUPVAL_3
+  proto 0 start [1102] len 5   after [1101] op=0 DATA_SLOT
+  proto 0 start [1116] len 1   after [1115] op=0 DATA_SLOT
+  proto 0 start [1123] len 5   after [1122] op=0 DATA_SLOT
+  proto 0 start [1133] len 4   after [1132] op=0 DATA_SLOT
+  proto 0 start [1177] len 7   after [1176] op=0 DATA_SLOT
+  proto 0 start [1186] len 4   after [1185] op=0 DATA_SLOT
+  proto 0 start [1194] len 8   after [1193] op=0 DATA_SLOT
+  proto 0 start [1206] len 3   after [1205] op=0 DATA_SLOT
+  proto 0 start [1213] len 3   after [1212] op=0 DATA_SLOT
+  proto 0 start [1231] len 8   after [1230] op=0 DATA_SLOT
+  proto 0 start [1254] len 8   after [1253] op=0 DATA_SLOT
+  proto 0 start [1271] len 3   after [1270] op=0 DATA_SLOT
+  proto 0 start [1290] len 8   after [1289] op=0 DATA_SLOT
+  proto 0 start [1301] len 8   after [1300] op=0 DATA_SLOT
+  proto 0 start [1314] len 8   after [1313] op=0 DATA_SLOT
+  proto 0 start [1331] len 7   after [1330] op=0 DATA_SLOT
+  proto 0 start [1341] len 8   after [1340] op=0 DATA_SLOT
+  proto 0 start [1353] len 3   after [1352] op=0 DATA_SLOT
+  proto 0 start [1358] len 5   after [1357] op=0 DATA_SLOT
+  proto 0 start [1373] len 8   after [1372] op=0 DATA_SLOT
+  proto 0 start [1385] len 3   after [1384] op=0 DATA_SLOT
+  proto 0 start [1392] len 8   after [1391] op=0 DATA_SLOT
+  proto 0 start [1405] len 8   after [1404] op=0 DATA_SLOT
+  proto 0 start [1422] len 8   after [1421] op=0 DATA_SLOT
+  proto 0 start [1451] len 3   after [1450] op=0 DATA_SLOT
+  proto 0 start [1466] len 5   after [1465] op=0 DATA_SLOT
+  proto 0 start [1476] len 8   after [1475] op=0 DATA_SLOT
+  proto 0 start [1488] len 3   after [1487] op=0 DATA_SLOT
+  proto 0 start [1497] len 7   after [1496] op=0 DATA_SLOT
+  proto 0 start [1509] len 8   after [1508] op=0 DATA_SLOT
+  proto 0 start [1522] len 8   after [1521] op=0 DATA_SLOT
+  proto 0 start [1534] len 3   after [1533] op=0 DATA_SLOT
+  proto 0 start [1546] len 7   after [1545] op=0 DATA_SLOT
+  proto 0 start [1571] len 1   after [1570] op=0 DATA_SLOT
+  proto 0 start [1576] len 8   after [1575] op=0 DATA_SLOT
+  proto 0 start [1593] len 8   after [1592] op=0 DATA_SLOT
+  proto 0 start [1603] len 4   after [1602] op=0 DATA_SLOT
+  proto 0 start [1628] len 3   after [1627] op=0 DATA_SLOT
+  proto 0 start [1635] len 8   after [1634] op=0 DATA_SLOT
+  proto 0 start [1647] len 5   after [1646] op=0 DATA_SLOT
+  proto 0 start [1662] len 79  after [1661] op=335 SO_SETTABLE_KK_6
+  proto 0 start [1745] len 77  after [1744] op=0 DATA_SLOT
+  proto 0 start [1825] len 7   after [1824] op=0 DATA_SLOT
+  proto 0 start [1835] len 9   after [1834] op=332 SO_SETTABLE_RR
+  proto 0 start [1850] len 9   after [1849] op=332 SO_SETTABLE_RR
+  proto 0 start [1870] len 1   after [1869] op=0 DATA_SLOT
+  proto 0 start [1874] len 3   after [1873] op=0 DATA_SLOT
+  proto 0 start [1884] len 6   after [1883] op=0 DATA_SLOT
+  proto 0 start [1900] len 4   after [1899] op=0 DATA_SLOT
+  proto 0 start [1905] len 5   after [1904] op=218 SELF_K_ALT
+  proto 0 start [1915] len 4   after [1914] op=0 DATA_SLOT
+  proto 0 start [1920] len 5   after [1919] op=218 SELF_K_ALT
+  proto 0 start [1932] len 5   after [1931] op=0 DATA_SLOT
+  proto 0 start [1943] len 8   after [1942] op=0 DATA_SLOT
+  proto 0 start [1954] len 4   after [1953] op=0 DATA_SLOT
+  proto 0 start [1964] len 7   after [1963] op=0 DATA_SLOT
+  proto 0 start [1980] len 8   after [1979] op=0 DATA_SLOT
+  proto 0 start [1998] len 8   after [1997] op=0 DATA_SLOT
+  proto 0 start [2011] len 1   after [2010] op=0 DATA_SLOT
+  proto 0 start [2019] len 5   after [2018] op=0 DATA_SLOT
+  proto 0 start [2030] len 2   after [2029] op=0 DATA_SLOT
+  proto 0 start [2077] len 1   after [2076] op=0 DATA_SLOT
+  proto 0 start [2086] len 8   after [2085] op=0 DATA_SLOT
+  proto 0 start [2099] len 4   after [2098] op=0 DATA_SLOT
+  proto 0 start [2108] len 8   after [2107] op=0 DATA_SLOT
+  proto 0 start [2118] len 5   after [2117] op=218 SELF_K_ALT
+  proto 0 start [2133] len 6   after [2132] op=0 DATA_SLOT
+  proto 0 start [2144] len 6   after [2143] op=0 DATA_SLOT
+  proto 0 start [2157] len 6   after [2156] op=0 DATA_SLOT
+  proto 0 start [2169] len 7   after [2168] op=0 DATA_SLOT
+  proto 0 start [2184] len 8   after [2183] op=0 DATA_SLOT
+  proto 0 start [2197] len 3   after [2196] op=0 DATA_SLOT
+  proto 0 start [2207] len 7   after [2206] op=0 DATA_SLOT
+  proto 0 start [2218] len 65  after [2217] op=0 DATA_SLOT
+  proto 0 start [2288] len 6   after [2287] op=0 DATA_SLOT
+  proto 0 start [2300] len 4   after [2299] op=0 DATA_SLOT
+  proto 0.1 start [8] len 11  after [7] op=297 SO_SETTABLE_KK_4
+  proto 0.1 start [29] len 5   after [28] op=265 SO_SETTABLE_KK_3
+  proto 0.1 start [56] len 1   after [55] op=0 DATA_SLOT
+  proto 0.4 start [12] len 2   after [11] op=0 DATA_SLOT
+  proto 0.4 start [28] len 1   after [27] op=0 DATA_SLOT
+  proto 0.57 start [26] len 1   after [25] op=0 DATA_SLOT
+  proto 0.58 start [26] len 1   after [25] op=309 MOVE
+  proto 0.61 start [10] len 1   after [9] op=0 DATA_SLOT
+  proto 0.62 start [70] len 3   after [69] op=0 DATA_SLOT
+  proto 0.63 start [25] len 1   after [24] op=0 DATA_SLOT
+  proto 0.64 start [33] len 1   after [32] op=0 DATA_SLOT
+  proto 0.64 start [46] len 5   after [45] op=0 DATA_SLOT
+  proto 0.64 start [119] len 3   after [118] op=0 DATA_SLOT
+  proto 0.64 start [127] len 6   after [126] op=0 DATA_SLOT
+  proto 0.64.1 start [25] len 4   after [24] op=0 DATA_SLOT
+  proto 0.67 start [11] len 4   after [10] op=0 DATA_SLOT
+  proto 0.70 start [25] len 1   after [24] op=68 SELF_K
+  proto 0.79 start [9] len 4   after [8] op=0 DATA_SLOT
+  proto 0.79 start [21] len 4   after [20] op=0 DATA_SLOT
+  proto 0.80 start [11] len 10  after [10] op=328 SO_SETTABLE_KK_5
+  proto 0.80 start [55] len 2   after [54] op=0 DATA_SLOT
+  proto 0.80.0 start [22] len 1   after [21] op=0 DATA_SLOT
+  proto 0.82 start [21] len 2   after [20] op=0 DATA_SLOT
+  proto 0.82 start [45] len 2   after [44] op=0 DATA_SLOT
+  proto 0.82.0 start [13] len 48  after [12] op=0 DATA_SLOT
+  proto 0.83 start [10] len 4   after [9] op=0 DATA_SLOT
+  proto 0.83 start [25] len 1   after [24] op=0 DATA_SLOT
+  proto 0.84 start [7] len 7   after [6] op=0 DATA_SLOT
+  proto 0.85 start [44] len 2   after [43] op=0 DATA_SLOT
+  proto 0.85.0 start [32] len 1   after [31] op=0 DATA_SLOT
+  proto 0.86 start [10] len 4   after [9] op=0 DATA_SLOT
+  proto 0.86 start [24] len 1   after [23] op=0 DATA_SLOT
+  proto 0.86 start [41] len 5   after [40] op=218 SELF_K_ALT
+  proto 0.91 start [9] len 1   after [8] op=0 DATA_SLOT
+  proto 0.100 start [21] len 1   after [20] op=0 DATA_SLOT
+  proto 0.101 start [12] len 1   after [11] op=0 DATA_SLOT
+  proto 0.101 start [22] len 1   after [21] op=0 DATA_SLOT
+  proto 0.103 start [11] len 1   after [10] op=0 DATA_SLOT
+  proto 0.104 start [10] len 1   after [9] op=0 DATA_SLOT
+  proto 0.109 start [5] len 2   after [4] op=0 DATA_SLOT
+  proto 0.109.0 start [51] len 6   after [50] op=0 DATA_SLOT
+  proto 0.111.0 start [29] len 1   after [28] op=0 DATA_SLOT
+  proto 0.113 start [5] len 1   after [4] op=0 DATA_SLOT
+  proto 0.114 start [11] len 4   after [10] op=0 DATA_SLOT
+  proto 0.114 start [29] len 5   after [28] op=0 DATA_SLOT
+  proto 0.119 start [19] len 4   after [18] op=0 DATA_SLOT
+  proto 0.119 start [32] len 2   after [31] op=0 DATA_SLOT
+  proto 0.122 start [52] len 3   after [51] op=0 DATA_SLOT
+  proto 0.123 start [16] len 2   after [15] op=0 DATA_SLOT
+  proto 0.125 start [26] len 1   after [25] op=68 SELF_K
+  proto 0.133 start [8] len 1   after [7] op=0 DATA_SLOT
+  proto 0.134 start [35] len 2   after [34] op=0 DATA_SLOT
+  proto 0.134 start [75] len 2   after [74] op=0 DATA_SLOT
+
+### Longest runs in full (length >= 10: 8 runs, 448 rows; 3 lines context before/after, orphan rows trimmed)
+
+#### proto 0 orphan run [6]..[84] len 79 after [5] op=263 SO_SETTABLE_KK_2
+   [3] op=254 NEWTABLE A=2 B=0 C=1
+   [4] op=116 SO_CLOSURE_NO_UPVAL A=3 B=0 C=nil
+   [5] op=263 SO_SETTABLE_KK_2 A=2 B="__index" (K[2]) C=3
+>> [6] op=0 DATA_SLOT A=0 B=2 C=2 ; <orphan>
+>> [7] op=0 DATA_SLOT A=1 B="https://raw.githubusercontent.com/deividcomsono/Obsidian/main/" (K[3]) C=nil ; <orphan>
+>> [8] op=0 DATA_SLOT A=2 B="loadstring" (K[4]) C=nil ; <orphan>
+>> [9] op=0 DATA_SLOT A=3 B="game" (K[5]) C=nil ; <orphan>
+>> [10] op=0 DATA_SLOT A=3 B=3 C="HttpGet" (K[6]) ; <orphan>
+>> [11] op=0 DATA_SLOT A=5 B=1 C=0 ; <orphan>
+>> [12] op=0 DATA_SLOT A=6 B="Library.lua" (K[7]) C=nil ; <orphan>
+>> [13] op=0 DATA_SLOT A=5 B=5 C=6 ; <orphan>
+>> [14] op=0 DATA_SLOT A=3 B=5 C=0 ; <orphan>
+>> [15] op=0 DATA_SLOT A=2 B=0 C=2 ; <orphan>
+>> [16] op=0 DATA_SLOT A=2 B=1 C=2 ; <orphan>
+>> [17] op=0 DATA_SLOT A=3 B="loadstring" (K[4]) C=nil ; <orphan>
+>> [18] op=0 DATA_SLOT A=4 B="game" (K[5]) C=nil ; <orphan>
+>> [19] op=0 DATA_SLOT A=4 B=4 C="HttpGet" (K[6]) ; <orphan>
+>> [20] op=0 DATA_SLOT A=6 B=1 C=0 ; <orphan>
+>> [21] op=0 DATA_SLOT A=7 B="addons/ThemeManager.lua" (K[8]) C=nil ; <orphan>
+>> [22] op=0 DATA_SLOT A=6 B=6 C=7 ; <orphan>
+>> [23] op=0 DATA_SLOT A=4 B=6 C=0 ; <orphan>
+>> [24] op=0 DATA_SLOT A=3 B=0 C=2 ; <orphan>
+>> [25] op=0 DATA_SLOT A=3 B=1 C=2 ; <orphan>
+>> [26] op=0 DATA_SLOT A=4 B="loadstring" (K[4]) C=nil ; <orphan>
+>> [27] op=0 DATA_SLOT A=5 B="game" (K[5]) C=nil ; <orphan>
+>> [28] op=0 DATA_SLOT A=5 B=5 C="HttpGet" (K[6]) ; <orphan>
+>> [29] op=0 DATA_SLOT A=7 B=1 C=0 ; <orphan>
+>> [30] op=0 DATA_SLOT A=8 B="addons/SaveManager.lua" (K[9]) C=nil ; <orphan>
+>> [31] op=0 DATA_SLOT A=7 B=7 C=8 ; <orphan>
+>> [32] op=0 DATA_SLOT A=5 B=7 C=0 ; <orphan>
+>> [33] op=0 DATA_SLOT A=4 B=0 C=2 ; <orphan>
+>> [34] op=0 DATA_SLOT A=4 B=1 C=2 ; <orphan>
+>> [35] op=0 DATA_SLOT A=5 B="loadstring" (K[4]) C=nil ; <orphan>
+>> [36] op=0 DATA_SLOT A=6 B="game" (K[5]) C=nil ; <orphan>
+>> [37] op=0 DATA_SLOT A=6 B=6 C="HttpGet" (K[6]) ; <orphan>
+>> [38] op=0 DATA_SLOT A=8 B="https://pastefy.app/QFO3JCIa/raw" (K[10]) C=nil ; <orphan>
+>> [39] op=0 DATA_SLOT A=6 B=8 C=0 ; <orphan>
+>> [40] op=0 DATA_SLOT A=5 B=0 C=2 ; <orphan>
+>> [41] op=0 DATA_SLOT A=5 B=1 C=2 ; <orphan>
+>> [42] op=0 DATA_SLOT A=6 B=0 C="RunService" (K[11]) ; <orphan>
+>> [43] op=0 DATA_SLOT A=7 B=0 C="Players" (K[12]) ; <orphan>
+>> [44] op=0 DATA_SLOT A=8 B="loadstring" (K[4]) C=nil ; <orphan>
+>> [45] op=0 DATA_SLOT A=9 B="game" (K[5]) C=nil ; <orphan>
+>> [46] op=0 DATA_SLOT A=9 B=9 C="HttpGet" (K[6]) ; <orphan>
+>> [47] op=0 DATA_SLOT A=11 B="https://raw.githubusercontent.com/TexRBLX/Roblox-stuff/refs/heads/main/noobsmustdie/test.lua" (K[13]) C=nil ; <orphan>
+>> [48] op=0 DATA_SLOT A=9 B=11 C=0 ; <orphan>
+>> [49] op=0 DATA_SLOT A=8 B=0 C=2 ; <orphan>
+>> [50] op=0 DATA_SLOT A=8 B=1 C=1 ; <orphan>
+>> [51] op=0 DATA_SLOT A=8 B=0 C="UserInputService" (K[14]) ; <orphan>
+>> [52] op=0 DATA_SLOT A=9 B=0 C="ReplicatedStorage" (K[15]) ; <orphan>
+>> [53] op=0 DATA_SLOT A=10 B=0 C="VirtualInputManager" (K[16]) ; <orphan>
+>> [54] op=0 DATA_SLOT A=11 B=0 C="Lighting" (K[17]) ; <orphan>
+>> [55] op=0 DATA_SLOT A=12 B=7 C="LocalPlayer" (K[18]) ; <orphan>
+>> [56] op=0 DATA_SLOT A=13 B=12 C="Character" (K[19]) ; <orphan>
+>> [57] op=0 DATA_SLOT A=14 B=0 C="Debris" (K[20]) ; <orphan>
+>> [58] op=0 DATA_SLOT A=15 B=2 C="Options" (K[21]) ; <orphan>
+>> [59] op=0 DATA_SLOT A=16 B=2 C="Toggles" (K[22]) ; <orphan>
+>> [60] op=0 DATA_SLOT A=17 B=0 C=14 ; <orphan>
+>> [61] op=0 DATA_SLOT A=17 B="Noclipping" (K[23]) C=false (K[24]) ; <orphan>
+>> [62] op=0 DATA_SLOT A=17 B="noclipLoop" (K[25]) C=nil ; <orphan>
+>> [63] op=0 DATA_SLOT A=17 B="CFspeed" (K[27]) C=50 ; <orphan>
+>> [64] op=0 DATA_SLOT A=17 B="VflySpeed" (K[29]) C=100 ; <orphan>
+>> [65] op=0 DATA_SLOT A=17 B="flyMode" (K[31]) C="Velocity" (K[32]) ; <orphan>
+>> [66] op=0 DATA_SLOT A=17 B="CFloop" (K[33]) C=nil ; <orphan>
+>> [67] op=0 DATA_SLOT A=17 B="VflyLoop" (K[34]) C=nil ; <orphan>
+>> [68] op=0 DATA_SLOT A=17 B="speedBoostMultiplier" (K[35]) C=0 ; <orphan>
+>> [69] op=0 DATA_SLOT A=17 B="isSpeedBoostActive" (K[37]) C=false (K[24]) ; <orphan>
+>> [70] op=0 DATA_SLOT A=18 B=0 C=0 ; <orphan>
+>> [71] op=0 DATA_SLOT A=17 B="connections" (K[38]) C=18 ; <orphan>
+>> [72] op=0 DATA_SLOT A=17 B="isUnloaded" (K[39]) C=false (K[24]) ; <orphan>
+>> [73] op=0 DATA_SLOT A=18 B=0 C=0 ; <orphan>
+>> [74] op=0 DATA_SLOT A=17 B="originalFunctions" (K[40]) C=18 ; <orphan>
+>> [75] op=0 DATA_SLOT A=18 B=0 C=0 ; <orphan>
+>> [76] op=0 DATA_SLOT A=17 B="originalProperties" (K[41]) C=18 ; <orphan>
+>> [77] op=0 DATA_SLOT A=18 B=0 C=5 ; <orphan>
+>> [78] op=0 DATA_SLOT A=19 B="Color3" (K[44]) C=nil ; <orphan>
+>> [79] op=0 DATA_SLOT A=19 B=19 C="fromRGB" (K[45]) ; <orphan>
+>> [80] op=0 DATA_SLOT A=20 B=139 C=nil ; <orphan>
+>> [81] op=0 DATA_SLOT A=21 B=69 C=nil ; <orphan>
+>> [82] op=0 DATA_SLOT A=22 B=19 C=nil ; <orphan>
+>> [83] op=0 DATA_SLOT A=19 B=22 C=2 ; <orphan>
+>> [84] op=0 DATA_SLOT A=18 B="generator" (K[43]) C=19 ; <orphan>
+   [85] op=72 GETGLOBAL A=19 B="Color3" (K[44]) C=nil
+   [86] op=218 SELF_K_ALT A=19 B=19 C="fromRGB" (K[45])
+   [87] op=0 DATA_SLOT A=20 B=245 C=nil ; <orphan>
+
+#### proto 0 orphan run [621]..[699] len 79 after [620] op=375 SO_SETTABLE_RR_2
+   [618] op=376 GETTABLE_K A=31 B=5 C="Overrides" (K[211])
+   [619] op=116 SO_CLOSURE_NO_UPVAL A=32 B=37 C=nil
+   [620] op=375 SO_SETTABLE_RR_2 A=31 B="GetWeapon" (K[212]) C=32
+>> [621] op=0 DATA_SLOT A=5 B="Enabled" (K[213]) C=true (K[75]) ; <orphan>
+>> [622] op=0 DATA_SLOT A=31 B=16 C="playerESP" (K[106]) ; <orphan>
+>> [623] op=0 DATA_SLOT A=31 B=31 C="Value" (K[164]) ; <orphan>
+>> [624] op=0 DATA_SLOT A=5 B="Players" (K[12]) C=31 ; <orphan>
+>> [625] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [626] op=0 DATA_SLOT A=32 B=16 C="playerEspBoxes" (K[138]) ; <orphan>
+>> [627] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [628] op=0 DATA_SLOT A=31 B="Boxes" (K[141]) C=32 ; <orphan>
+>> [629] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [630] op=0 DATA_SLOT A=32 B=16 C="playerEspBoxes3D" (K[142]) ; <orphan>
+>> [631] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [632] op=0 DATA_SLOT A=31 B="Boxes3D" (K[144]) C=32 ; <orphan>
+>> [633] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [634] op=0 DATA_SLOT A=32 B=16 C="playerEspNames" (K[145]) ; <orphan>
+>> [635] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [636] op=0 DATA_SLOT A=31 B="Names" (K[147]) C=32 ; <orphan>
+>> [637] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [638] op=0 DATA_SLOT A=32 B=16 C="playerEspDistance" (K[148]) ; <orphan>
+>> [639] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [640] op=0 DATA_SLOT A=31 B="Distance" (K[150]) C=32 ; <orphan>
+>> [641] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [642] op=0 DATA_SLOT A=32 B=16 C="playerEspWeapon" (K[151]) ; <orphan>
+>> [643] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [644] op=0 DATA_SLOT A=31 B="Weapon" (K[153]) C=32 ; <orphan>
+>> [645] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [646] op=0 DATA_SLOT A=32 B=16 C="playerEspTracers" (K[154]) ; <orphan>
+>> [647] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [648] op=0 DATA_SLOT A=31 B="Tracers" (K[155]) C=32 ; <orphan>
+>> [649] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [650] op=0 DATA_SLOT A=32 B=16 C="playerEspHealthBars" (K[157]) ; <orphan>
+>> [651] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [652] op=0 DATA_SLOT A=31 B="HealthBars" (K[159]) C=32 ; <orphan>
+>> [653] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [654] op=0 DATA_SLOT A=32 B=16 C="playerEspHealthText" (K[160]) ; <orphan>
+>> [655] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [656] op=0 DATA_SLOT A=31 B="HealthText" (K[162]) C=32 ; <orphan>
+>> [657] op=0 DATA_SLOT A=31 B=5 C="Instance" (K[169]) ; <orphan>
+>> [658] op=0 DATA_SLOT A=32 B=16 C="instanceEspBoxes" (K[168]) ; <orphan>
+>> [659] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [660] op=0 DATA_SLOT A=31 B="Boxes" (K[141]) C=32 ; <orphan>
+>> [661] op=0 DATA_SLOT A=31 B=5 C="Instance" (K[169]) ; <orphan>
+>> [662] op=0 DATA_SLOT A=32 B=16 C="instanceEspBoxes3D" (K[170]) ; <orphan>
+>> [663] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [664] op=0 DATA_SLOT A=31 B="Boxes3D" (K[144]) C=32 ; <orphan>
+>> [665] op=0 DATA_SLOT A=31 B=5 C="Instance" (K[169]) ; <orphan>
+>> [666] op=0 DATA_SLOT A=32 B=16 C="instanceEspNames" (K[171]) ; <orphan>
+>> [667] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [668] op=0 DATA_SLOT A=31 B="Names" (K[147]) C=32 ; <orphan>
+>> [669] op=0 DATA_SLOT A=31 B=5 C="Instance" (K[169]) ; <orphan>
+>> [670] op=0 DATA_SLOT A=32 B=16 C="instanceEspDistance" (K[172]) ; <orphan>
+>> [671] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [672] op=0 DATA_SLOT A=31 B="Distance" (K[150]) C=32 ; <orphan>
+>> [673] op=0 DATA_SLOT A=31 B=5 C="Instance" (K[169]) ; <orphan>
+>> [674] op=0 DATA_SLOT A=32 B=16 C="instanceEspTracers" (K[173]) ; <orphan>
+>> [675] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [676] op=0 DATA_SLOT A=31 B="Tracers" (K[155]) C=32 ; <orphan>
+>> [677] op=0 DATA_SLOT A=31 B=5 C="Instance" (K[169]) ; <orphan>
+>> [678] op=0 DATA_SLOT A=32 B=16 C="instanceEspHighlights" (K[174]) ; <orphan>
+>> [679] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [680] op=0 DATA_SLOT A=31 B="Highlights" (K[166]) C=32 ; <orphan>
+>> [681] op=0 DATA_SLOT A=31 B=15 C="espHiglightBudget" (K[178]) ; <orphan>
+>> [682] op=0 DATA_SLOT A=31 B=31 C="Value" (K[164]) ; <orphan>
+>> [683] op=0 DATA_SLOT A=5 B="HighlightBudget" (K[214]) C=31 ; <orphan>
+>> [684] op=0 DATA_SLOT A=31 B=15 C="espHiglightDist" (K[185]) ; <orphan>
+>> [685] op=0 DATA_SLOT A=31 B=31 C="Value" (K[164]) ; <orphan>
+>> [686] op=0 DATA_SLOT A=5 B="HighlightDistance" (K[215]) C=31 ; <orphan>
+>> [687] op=0 DATA_SLOT A=31 B="Enum" (K[71]) C=nil ; <orphan>
+>> [688] op=0 DATA_SLOT A=31 B=31 C="HighlightDepthMode" (K[216]) ; <orphan>
+>> [689] op=0 DATA_SLOT A=32 B=15 C="espHighlightDepth" (K[192]) ; <orphan>
+>> [690] op=0 DATA_SLOT A=32 B=32 C="Value" (K[164]) ; <orphan>
+>> [691] op=0 DATA_SLOT A=31 B=31 C=32 ; <orphan>
+>> [692] op=0 DATA_SLOT A=5 B="HighlightDepthMode" (K[216]) C=31 ; <orphan>
+>> [693] op=0 DATA_SLOT A=31 B=5 C="Instance" (K[169]) ; <orphan>
+>> [694] op=0 DATA_SLOT A=31 B="OffScreenArrows" (K[217]) C=false (K[24]) ; <orphan>
+>> [695] op=0 DATA_SLOT A=31 B=5 C="Player" (K[140]) ; <orphan>
+>> [696] op=0 DATA_SLOT A=31 B="OffScreenArrows" (K[217]) C=false (K[24]) ; <orphan>
+>> [697] op=0 DATA_SLOT A=31 B=15 C="espHighlightOutlineTrans" (K[209]) ; <orphan>
+>> [698] op=0 DATA_SLOT A=31 B=31 C="Value" (K[164]) ; <orphan>
+>> [699] op=0 DATA_SLOT A=5 B="HighlightOutlineTransparency" (K[218]) C=31 ; <orphan>
+   [700] op=295 SO_SELF_CALL_OBJLIST A=31 B=5 C="AddObjectListener" (K[219]) ; STEP MISMATCH: step=21 expects 20 DATA_SLOT row(s), found 6
+       [701] op=0 DATA_SLOT A=33 B="workspace" (K[220]) C=nil ; <grouped>
+       [702] op=0 DATA_SLOT A=33 B=33 C="Map" (K[221]) ; <grouped>
+
+#### proto 0 orphan run [1662]..[1740] len 79 after [1661] op=335 SO_SETTABLE_KK_6
+       [1659] op=0 DATA_SLOT A=26 B=28 C=2 ; <grouped>
+   [1660] op=194 LOADK A=27 B="Obsidian_ColorCorrection" (K[405]) C=nil
+   [1661] op=335 SO_SETTABLE_KK_6 A=26 B="Name" (K[225]) C=27
+>> [1662] op=0 DATA_SLOT A=27 B=0 C=0 ; <orphan>
+>> [1663] op=0 DATA_SLOT A=26 B="Enabled" (K[213]) C=27 ; <orphan>
+>> [1664] op=0 DATA_SLOT A=27 B="Instance" (K[169]) C=nil ; <orphan>
+>> [1665] op=0 DATA_SLOT A=28 B="new" (K[406]) C=nil ; <orphan>
+>> [1666] op=0 DATA_SLOT A=27 B=27 C=28 ; <orphan>
+>> [1667] op=0 DATA_SLOT A=28 B="Sky" (K[408]) C=nil ; <orphan>
+>> [1668] op=0 DATA_SLOT A=27 B=2 C=2 ; <orphan>
+>> [1669] op=0 DATA_SLOT A=28 B="Obsidian_CustomSky" (K[409]) C=nil ; <orphan>
+>> [1670] op=0 DATA_SLOT A=27 B="Name" (K[225]) C=28 ; <orphan>
+>> [1671] op=0 DATA_SLOT A=28 B="CelestialBodiesShown" (K[410]) C=nil ; <orphan>
+>> [1672] op=0 DATA_SLOT A=29 B=0 C=0 ; <orphan>
+>> [1673] op=0 DATA_SLOT A=27 B=28 C=29 ; <orphan>
+>> [1674] op=0 DATA_SLOT A=28 B=0 C=0 ; <orphan>
+>> [1675] op=0 DATA_SLOT A=29 B=0 C=0 ; <orphan>
+>> [1676] op=0 DATA_SLOT A=30 B=0 C=9 ; <orphan>
+>> [1677] op=0 DATA_SLOT A=31 B="Purple Nebula" (K[411]) C=nil ; <orphan>
+>> [1678] op=0 DATA_SLOT A=32 B=0 C=6 ; <orphan>
+>> [1679] op=0 DATA_SLOT A=33 B="SkyboxBk" (K[412]) C=nil ; <orphan>
+>> [1680] op=0 DATA_SLOT A=34 B="rbxassetid://159454299" (K[413]) C=nil ; <orphan>
+>> [1681] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1682] op=0 DATA_SLOT A=33 B="SkyboxDn" (K[414]) C=nil ; <orphan>
+>> [1683] op=0 DATA_SLOT A=34 B="rbxassetid://159454296" (K[415]) C=nil ; <orphan>
+>> [1684] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1685] op=0 DATA_SLOT A=33 B="SkyboxFt" (K[416]) C=nil ; <orphan>
+>> [1686] op=0 DATA_SLOT A=34 B="rbxassetid://159454293" (K[417]) C=nil ; <orphan>
+>> [1687] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1688] op=0 DATA_SLOT A=33 B="SkyboxLf" (K[418]) C=nil ; <orphan>
+>> [1689] op=0 DATA_SLOT A=34 B="rbxassetid://159454286" (K[419]) C=nil ; <orphan>
+>> [1690] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1691] op=0 DATA_SLOT A=33 B="SkyboxRt" (K[420]) C=nil ; <orphan>
+>> [1692] op=0 DATA_SLOT A=34 B="rbxassetid://159454300" (K[421]) C=nil ; <orphan>
+>> [1693] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1694] op=0 DATA_SLOT A=33 B="SkyboxUp" (K[422]) C=nil ; <orphan>
+>> [1695] op=0 DATA_SLOT A=34 B="rbxassetid://159454288" (K[423]) C=nil ; <orphan>
+>> [1696] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1697] op=0 DATA_SLOT A=30 B=31 C=32 ; <orphan>
+>> [1698] op=0 DATA_SLOT A=31 B="Night Sky" (K[424]) C=nil ; <orphan>
+>> [1699] op=0 DATA_SLOT A=32 B=0 C=6 ; <orphan>
+>> [1700] op=0 DATA_SLOT A=33 B="SkyboxBk" (K[412]) C=nil ; <orphan>
+>> [1701] op=0 DATA_SLOT A=34 B="rbxassetid://12064107" (K[425]) C=nil ; <orphan>
+>> [1702] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1703] op=0 DATA_SLOT A=33 B="SkyboxDn" (K[414]) C=nil ; <orphan>
+>> [1704] op=0 DATA_SLOT A=34 B="rbxassetid://12064152" (K[426]) C=nil ; <orphan>
+>> [1705] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1706] op=0 DATA_SLOT A=33 B="SkyboxFt" (K[416]) C=nil ; <orphan>
+>> [1707] op=0 DATA_SLOT A=34 B="rbxassetid://12064121" (K[427]) C=nil ; <orphan>
+>> [1708] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1709] op=0 DATA_SLOT A=33 B="SkyboxLf" (K[418]) C=nil ; <orphan>
+>> [1710] op=0 DATA_SLOT A=34 B="rbxassetid://12063984" (K[428]) C=nil ; <orphan>
+>> [1711] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1712] op=0 DATA_SLOT A=33 B="SkyboxRt" (K[420]) C=nil ; <orphan>
+>> [1713] op=0 DATA_SLOT A=34 B="rbxassetid://12064115" (K[429]) C=nil ; <orphan>
+>> [1714] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1715] op=0 DATA_SLOT A=33 B="SkyboxUp" (K[422]) C=nil ; <orphan>
+>> [1716] op=0 DATA_SLOT A=34 B="rbxassetid://12064131" (K[430]) C=nil ; <orphan>
+>> [1717] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1718] op=0 DATA_SLOT A=30 B=31 C=32 ; <orphan>
+>> [1719] op=0 DATA_SLOT A=31 B="Pink Daylight" (K[431]) C=nil ; <orphan>
+>> [1720] op=0 DATA_SLOT A=32 B=0 C=6 ; <orphan>
+>> [1721] op=0 DATA_SLOT A=33 B="SkyboxBk" (K[412]) C=nil ; <orphan>
+>> [1722] op=0 DATA_SLOT A=34 B="rbxassetid://271042516" (K[432]) C=nil ; <orphan>
+>> [1723] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1724] op=0 DATA_SLOT A=33 B="SkyboxDn" (K[414]) C=nil ; <orphan>
+>> [1725] op=0 DATA_SLOT A=34 B="rbxassetid://271077243" (K[433]) C=nil ; <orphan>
+>> [1726] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1727] op=0 DATA_SLOT A=33 B="SkyboxFt" (K[416]) C=nil ; <orphan>
+>> [1728] op=0 DATA_SLOT A=34 B="rbxassetid://271042556" (K[434]) C=nil ; <orphan>
+>> [1729] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1730] op=0 DATA_SLOT A=33 B="SkyboxLf" (K[418]) C=nil ; <orphan>
+>> [1731] op=0 DATA_SLOT A=34 B="rbxassetid://271042310" (K[435]) C=nil ; <orphan>
+>> [1732] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1733] op=0 DATA_SLOT A=33 B="SkyboxRt" (K[420]) C=nil ; <orphan>
+>> [1734] op=0 DATA_SLOT A=34 B="rbxassetid://271042467" (K[436]) C=nil ; <orphan>
+>> [1735] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1736] op=0 DATA_SLOT A=33 B="SkyboxUp" (K[422]) C=nil ; <orphan>
+>> [1737] op=0 DATA_SLOT A=34 B="rbxassetid://271077958" (K[437]) C=nil ; <orphan>
+>> [1738] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1739] op=0 DATA_SLOT A=30 B=31 C=32 ; <orphan>
+>> [1740] op=0 DATA_SLOT A=31 B="Morning Glow" (K[438]) C=nil ; <orphan>
+   [1741] op=254 NEWTABLE A=32 B=0 C=6
+   [1742] op=258 SO_LOADK_SETTABLE_4 A=33 B="SkyboxBk" (K[412]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 79 op=0 row(s); extra row(s) left ungrouped
+       [1743] op=0 DATA_SLOT A=34 B="rbxassetid://1417494030" (K[439]) C=nil ; <grouped>
+
+#### proto 0 orphan run [1745]..[1821] len 77 after [1744] op=0 DATA_SLOT
+   [1742] op=258 SO_LOADK_SETTABLE_4 A=33 B="SkyboxBk" (K[412]) C=nil ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 79 op=0 row(s); extra row(s) left ungrouped
+       [1743] op=0 DATA_SLOT A=34 B="rbxassetid://1417494030" (K[439]) C=nil ; <grouped>
+       [1744] op=0 DATA_SLOT A=32 B=33 C=34 ; <grouped>
+>> [1745] op=0 DATA_SLOT A=33 B="SkyboxDn" (K[414]) C=nil ; <orphan>
+>> [1746] op=0 DATA_SLOT A=34 B="rbxassetid://1417494146" (K[440]) C=nil ; <orphan>
+>> [1747] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1748] op=0 DATA_SLOT A=33 B="SkyboxFt" (K[416]) C=nil ; <orphan>
+>> [1749] op=0 DATA_SLOT A=34 B="rbxassetid://1417494253" (K[441]) C=nil ; <orphan>
+>> [1750] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1751] op=0 DATA_SLOT A=33 B="SkyboxLf" (K[418]) C=nil ; <orphan>
+>> [1752] op=0 DATA_SLOT A=34 B="rbxassetid://1417494402" (K[442]) C=nil ; <orphan>
+>> [1753] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1754] op=0 DATA_SLOT A=33 B="SkyboxRt" (K[420]) C=nil ; <orphan>
+>> [1755] op=0 DATA_SLOT A=34 B="rbxassetid://1417494499" (K[443]) C=nil ; <orphan>
+>> [1756] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1757] op=0 DATA_SLOT A=33 B="SkyboxUp" (K[422]) C=nil ; <orphan>
+>> [1758] op=0 DATA_SLOT A=34 B="rbxassetid://1417494643" (K[444]) C=nil ; <orphan>
+>> [1759] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1760] op=0 DATA_SLOT A=30 B=31 C=32 ; <orphan>
+>> [1761] op=0 DATA_SLOT A=31 B="Setting Sun" (K[445]) C=nil ; <orphan>
+>> [1762] op=0 DATA_SLOT A=32 B=0 C=6 ; <orphan>
+>> [1763] op=0 DATA_SLOT A=33 B="SkyboxBk" (K[412]) C=nil ; <orphan>
+>> [1764] op=0 DATA_SLOT A=34 B="rbxassetid://626460377" (K[446]) C=nil ; <orphan>
+>> [1765] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1766] op=0 DATA_SLOT A=33 B="SkyboxDn" (K[414]) C=nil ; <orphan>
+>> [1767] op=0 DATA_SLOT A=34 B="rbxassetid://626460216" (K[447]) C=nil ; <orphan>
+>> [1768] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1769] op=0 DATA_SLOT A=33 B="SkyboxFt" (K[416]) C=nil ; <orphan>
+>> [1770] op=0 DATA_SLOT A=34 B="rbxassetid://626460513" (K[448]) C=nil ; <orphan>
+>> [1771] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1772] op=0 DATA_SLOT A=33 B="SkyboxLf" (K[418]) C=nil ; <orphan>
+>> [1773] op=0 DATA_SLOT A=34 B="rbxassetid://626473032" (K[449]) C=nil ; <orphan>
+>> [1774] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1775] op=0 DATA_SLOT A=33 B="SkyboxRt" (K[420]) C=nil ; <orphan>
+>> [1776] op=0 DATA_SLOT A=34 B="rbxassetid://626458639" (K[450]) C=nil ; <orphan>
+>> [1777] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1778] op=0 DATA_SLOT A=33 B="SkyboxUp" (K[422]) C=nil ; <orphan>
+>> [1779] op=0 DATA_SLOT A=34 B="rbxassetid://626460625" (K[451]) C=nil ; <orphan>
+>> [1780] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1781] op=0 DATA_SLOT A=30 B=31 C=32 ; <orphan>
+>> [1782] op=0 DATA_SLOT A=31 B="Fade Blue" (K[452]) C=nil ; <orphan>
+>> [1783] op=0 DATA_SLOT A=32 B=0 C=6 ; <orphan>
+>> [1784] op=0 DATA_SLOT A=33 B="SkyboxBk" (K[412]) C=nil ; <orphan>
+>> [1785] op=0 DATA_SLOT A=34 B="rbxassetid://153695414" (K[453]) C=nil ; <orphan>
+>> [1786] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1787] op=0 DATA_SLOT A=33 B="SkyboxDn" (K[414]) C=nil ; <orphan>
+>> [1788] op=0 DATA_SLOT A=34 B="rbxassetid://153695352" (K[454]) C=nil ; <orphan>
+>> [1789] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1790] op=0 DATA_SLOT A=33 B="SkyboxFt" (K[416]) C=nil ; <orphan>
+>> [1791] op=0 DATA_SLOT A=34 B="rbxassetid://153695452" (K[455]) C=nil ; <orphan>
+>> [1792] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1793] op=0 DATA_SLOT A=33 B="SkyboxLf" (K[418]) C=nil ; <orphan>
+>> [1794] op=0 DATA_SLOT A=34 B="rbxassetid://153695320" (K[456]) C=nil ; <orphan>
+>> [1795] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1796] op=0 DATA_SLOT A=33 B="SkyboxRt" (K[420]) C=nil ; <orphan>
+>> [1797] op=0 DATA_SLOT A=34 B="rbxassetid://153695383" (K[457]) C=nil ; <orphan>
+>> [1798] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1799] op=0 DATA_SLOT A=33 B="SkyboxUp" (K[422]) C=nil ; <orphan>
+>> [1800] op=0 DATA_SLOT A=34 B="rbxassetid://153695471" (K[458]) C=nil ; <orphan>
+>> [1801] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1802] op=0 DATA_SLOT A=30 B=31 C=32 ; <orphan>
+>> [1803] op=0 DATA_SLOT A=31 B="Elegant Morning" (K[459]) C=nil ; <orphan>
+>> [1804] op=0 DATA_SLOT A=32 B=0 C=6 ; <orphan>
+>> [1805] op=0 DATA_SLOT A=33 B="SkyboxBk" (K[412]) C=nil ; <orphan>
+>> [1806] op=0 DATA_SLOT A=34 B="rbxassetid://153767241" (K[460]) C=nil ; <orphan>
+>> [1807] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1808] op=0 DATA_SLOT A=33 B="SkyboxDn" (K[414]) C=nil ; <orphan>
+>> [1809] op=0 DATA_SLOT A=34 B="rbxassetid://153767216" (K[461]) C=nil ; <orphan>
+>> [1810] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1811] op=0 DATA_SLOT A=33 B="SkyboxFt" (K[416]) C=nil ; <orphan>
+>> [1812] op=0 DATA_SLOT A=34 B="rbxassetid://153767266" (K[462]) C=nil ; <orphan>
+>> [1813] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1814] op=0 DATA_SLOT A=33 B="SkyboxLf" (K[418]) C=nil ; <orphan>
+>> [1815] op=0 DATA_SLOT A=34 B="rbxassetid://153767200" (K[463]) C=nil ; <orphan>
+>> [1816] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1817] op=0 DATA_SLOT A=33 B="SkyboxRt" (K[420]) C=nil ; <orphan>
+>> [1818] op=0 DATA_SLOT A=34 B="rbxassetid://153767231" (K[464]) C=nil ; <orphan>
+>> [1819] op=0 DATA_SLOT A=32 B=33 C=34 ; <orphan>
+>> [1820] op=0 DATA_SLOT A=33 B="SkyboxUp" (K[422]) C=nil ; <orphan>
+>> [1821] op=0 DATA_SLOT A=34 B="rbxassetid://153767288" (K[465]) C=nil ; <orphan>
+   [1822] op=16 SO_SETTABLE_LOOP A=32 B=33 C=34 ; STEP MISMATCH: step=3 expects 2 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [1823] op=0 DATA_SLOT A=30 B=31 C=32 ; <grouped>
+       [1824] op=0 DATA_SLOT A=31 B="Neptune" (K[466]) C=nil ; <grouped>
+
+#### proto 0 orphan run [2218]..[2282] len 65 after [2217] op=0 DATA_SLOT
+   [2215] op=85 UPVAL_BIND A=0 B=2 C=0
+   [2216] op=299 SO_SETTABLE_CALL_2M A=24 B=25 C=26 ; STEP MISMATCH: step=2 expects 1 DATA_SLOT row(s), found 66 op=0 row(s); extra row(s) left ungrouped
+       [2217] op=0 DATA_SLOT A=22 B=24 C=1 ; <grouped>
+>> [2218] op=0 DATA_SLOT A=22 B=21 C="AddDivider" (K[156]) ; <orphan>
+>> [2219] op=0 DATA_SLOT A=22 B=2 C=1 ; <orphan>
+>> [2220] op=0 DATA_SLOT A=22 B=21 C="AddLabel" (K[175]) ; <orphan>
+>> [2221] op=0 DATA_SLOT A=24 B=0 C=2 ; <orphan>
+>> [2222] op=0 DATA_SLOT A=25 B="UI is obsidian, library made by deivid." (K[528]) C=nil ; <orphan>
+>> [2223] op=0 DATA_SLOT A=24 B="Text" (K[91]) C=25 ; <orphan>
+>> [2224] op=0 DATA_SLOT A=25 B="DoesWrap" (K[525]) C=nil ; <orphan>
+>> [2225] op=0 DATA_SLOT A=26 B=1 C=0 ; <orphan>
+>> [2226] op=0 DATA_SLOT A=24 B=25 C=26 ; <orphan>
+>> [2227] op=0 DATA_SLOT A=22 B=24 C=1 ; <orphan>
+>> [2228] op=0 DATA_SLOT A=22 B=21 C="AddLabel" (K[175]) ; <orphan>
+>> [2229] op=0 DATA_SLOT A=24 B=0 C=2 ; <orphan>
+>> [2230] op=0 DATA_SLOT A=25 B="ESP Library is a fork of kiriot22." (K[529]) C=nil ; <orphan>
+>> [2231] op=0 DATA_SLOT A=24 B="Text" (K[91]) C=25 ; <orphan>
+>> [2232] op=0 DATA_SLOT A=25 B="DoesWrap" (K[525]) C=nil ; <orphan>
+>> [2233] op=0 DATA_SLOT A=26 B=1 C=0 ; <orphan>
+>> [2234] op=0 DATA_SLOT A=24 B=25 C=26 ; <orphan>
+>> [2235] op=0 DATA_SLOT A=22 B=24 C=1 ; <orphan>
+>> [2236] op=0 DATA_SLOT A=21 B=19 C="UI Settings" (K[84]) ; <orphan>
+>> [2237] op=0 DATA_SLOT A=21 B=21 C="AddLeftGroupbox" (K[86]) ; <orphan>
+>> [2238] op=0 DATA_SLOT A=23 B="Settings" (K[135]) C=nil ; <orphan>
+>> [2239] op=0 DATA_SLOT A=21 B=23 C=2 ; <orphan>
+>> [2240] op=0 DATA_SLOT A=24 B="AddButton" (K[305]) C=nil ; <orphan>
+>> [2241] op=0 DATA_SLOT A=22 B=21 C=24 ; <orphan>
+>> [2242] op=0 DATA_SLOT A=24 B=0 C=3 ; <orphan>
+>> [2243] op=0 DATA_SLOT A=25 B="Unload" (K[530]) C=nil ; <orphan>
+>> [2244] op=0 DATA_SLOT A=24 B="Text" (K[91]) C=25 ; <orphan>
+>> [2245] op=0 DATA_SLOT A=25 B="Unload the script." (K[531]) C=nil ; <orphan>
+>> [2246] op=0 DATA_SLOT A=24 B="Tooltip" (K[94]) C=25 ; <orphan>
+>> [2247] op=0 DATA_SLOT A=25 B="Func" (K[308]) C=nil ; <orphan>
+>> [2248] op=0 DATA_SLOT A=24 B=25 C=20 ; <orphan>
+>> [2249] op=0 DATA_SLOT A=22 B=24 C=1 ; <orphan>
+>> [2250] op=0 DATA_SLOT A=22 B=21 C="AddLabel" (K[175]) ; <orphan>
+>> [2251] op=0 DATA_SLOT A=24 B="Menu bind" (K[532]) C=nil ; <orphan>
+>> [2252] op=0 DATA_SLOT A=22 B=24 C=2 ; <orphan>
+>> [2253] op=0 DATA_SLOT A=24 B="AddKeyPicker" (K[334]) C=nil ; <orphan>
+>> [2254] op=0 DATA_SLOT A=22 B=22 C=24 ; <orphan>
+>> [2255] op=0 DATA_SLOT A=24 B="MenuKeybind" (K[533]) C=nil ; <orphan>
+>> [2256] op=0 DATA_SLOT A=25 B=0 C=3 ; <orphan>
+>> [2257] op=0 DATA_SLOT A=25 B="Default" (K[93]) C="RightControl" (K[73]) ; <orphan>
+>> [2258] op=0 DATA_SLOT A=26 B="NoUI" (K[534]) C=nil ; <orphan>
+>> [2259] op=0 DATA_SLOT A=27 B=1 C=0 ; <orphan>
+>> [2260] op=0 DATA_SLOT A=25 B=26 C=27 ; <orphan>
+>> [2261] op=0 DATA_SLOT A=26 B="Menu keybind" (K[535]) C=nil ; <orphan>
+>> [2262] op=0 DATA_SLOT A=25 B="Text" (K[91]) C=26 ; <orphan>
+>> [2263] op=0 DATA_SLOT A=22 B=25 C=1 ; <orphan>
+>> [2264] op=0 DATA_SLOT A=22 B="MenuKeybind" (K[533]) C=nil ; <orphan>
+>> [2265] op=0 DATA_SLOT A=22 B=15 C=22 ; <orphan>
+>> [2266] op=0 DATA_SLOT A=2 B="ToggleKeybind" (K[70]) C=22 ; <orphan>
+>> [2267] op=0 DATA_SLOT A=23 B="SetLibrary" (K[536]) C=nil ; <orphan>
+>> [2268] op=0 DATA_SLOT A=21 B=3 C=23 ; <orphan>
+>> [2269] op=0 DATA_SLOT A=23 B=2 C=0 ; <orphan>
+>> [2270] op=0 DATA_SLOT A=21 B=23 C=1 ; <orphan>
+>> [2271] op=0 DATA_SLOT A=23 B="SetLibrary" (K[536]) C=nil ; <orphan>
+>> [2272] op=0 DATA_SLOT A=21 B=4 C=23 ; <orphan>
+>> [2273] op=0 DATA_SLOT A=23 B=2 C=0 ; <orphan>
+>> [2274] op=0 DATA_SLOT A=21 B=23 C=1 ; <orphan>
+>> [2275] op=0 DATA_SLOT A=23 B="IgnoreThemeSettings" (K[537]) C=nil ; <orphan>
+>> [2276] op=0 DATA_SLOT A=21 B=4 C=23 ; <orphan>
+>> [2277] op=0 DATA_SLOT A=21 B=2 C=1 ; <orphan>
+>> [2278] op=0 DATA_SLOT A=23 B="SetIgnoreIndexes" (K[538]) C=nil ; <orphan>
+>> [2279] op=0 DATA_SLOT A=21 B=4 C=23 ; <orphan>
+>> [2280] op=0 DATA_SLOT A=23 B=1 C=0 ; <orphan>
+>> [2281] op=0 DATA_SLOT A=24 B="MenuKeybind" (K[533]) C=nil ; <orphan>
+>> [2282] op=0 DATA_SLOT A=23 B=24 C=1 ; <orphan>
+   [2283] op=82 CALL_1_0 A=21 B=23 C=1
+   [2284] op=321 SO_LOADK_SELF_CALL_2 A=23 B="SetFolder" (K[539]) C=nil ; STEP MISMATCH: step=4 expects 3 DATA_SLOT row(s), found 9 op=0 row(s); extra row(s) left ungrouped
+       [2285] op=0 DATA_SLOT A=21 B=3 C=23 ; <grouped>
+
+#### proto 0.82.0 orphan run [13]..[60] len 48 after [12] op=0 DATA_SLOT
+       [10] op=0 DATA_SLOT A=2 B=2 C=0 ; <grouped>
+       [11] op=0 DATA_SLOT A=1 B=1 C=2 ; <grouped>
+       [12] op=0 DATA_SLOT A=2 B=2 C=0 ; <grouped>
+>> [13] op=0 DATA_SLOT A=2 B=2 C="CFrame" (K[2]) ; <orphan>
+>> [14] op=0 DATA_SLOT A=3 B="workspace" (K[5]) C=nil ; <orphan>
+>> [15] op=0 DATA_SLOT A=3 B=3 C="CurrentCamera" (K[6]) ; <orphan>
+>> [16] op=0 DATA_SLOT A=3 B=3 C="CFrame" (K[2]) ; <orphan>
+>> [17] op=0 DATA_SLOT A=4 B=2 C="ToObjectSpace" (K[7]) ; <orphan>
+>> [18] op=0 DATA_SLOT A=6 B=3 C=0 ; <orphan>
+>> [19] op=0 DATA_SLOT A=4 B=6 C=2 ; <orphan>
+>> [20] op=0 DATA_SLOT A=4 B=4 C="Position" (K[8]) ; <orphan>
+>> [21] op=0 DATA_SLOT A=5 B="CFrame" (K[2]) C=nil ; <orphan>
+>> [22] op=0 DATA_SLOT A=5 B=5 C="new" (K[9]) ; <orphan>
+>> [23] op=0 DATA_SLOT A=6 B=4 C="X" (K[10]) ; <orphan>
+>> [24] op=0 DATA_SLOT A=6 B=6 C=0 ; <orphan>
+>> [25] op=0 DATA_SLOT A=7 B=4 C="Y" (K[11]) ; <orphan>
+>> [26] op=0 DATA_SLOT A=7 B=7 C=0 ; <orphan>
+>> [27] op=0 DATA_SLOT A=8 B=4 C="Z" (K[12]) ; <orphan>
+>> [28] op=0 DATA_SLOT A=8 B=8 C=0 ; <orphan>
+>> [29] op=0 DATA_SLOT A=8 B=8 C=1 ; <orphan>
+>> [30] op=0 DATA_SLOT A=5 B=8 C=2 ; <orphan>
+>> [31] op=0 DATA_SLOT A=3 B=3 C=5 ; <orphan>
+>> [32] op=0 DATA_SLOT A=5 B=3 C="Position" (K[8]) ; <orphan>
+>> [33] op=0 DATA_SLOT A=6 B=2 C="Position" (K[8]) ; <orphan>
+>> [34] op=0 DATA_SLOT A=7 B="CFrame" (K[2]) C=nil ; <orphan>
+>> [35] op=0 DATA_SLOT A=7 B=7 C="new" (K[9]) ; <orphan>
+>> [36] op=0 DATA_SLOT A=8 B=5 C=0 ; <orphan>
+>> [37] op=0 DATA_SLOT A=9 B="Vector3" (K[14]) C=nil ; <orphan>
+>> [38] op=0 DATA_SLOT A=9 B=9 C="new" (K[9]) ; <orphan>
+>> [39] op=0 DATA_SLOT A=10 B=6 C="X" (K[10]) ; <orphan>
+>> [40] op=0 DATA_SLOT A=11 B=5 C="Y" (K[11]) ; <orphan>
+>> [41] op=0 DATA_SLOT A=12 B=6 C="Z" (K[12]) ; <orphan>
+>> [42] op=0 DATA_SLOT A=9 B=12 C=0 ; <orphan>
+>> [43] op=0 DATA_SLOT A=7 B=0 C=2 ; <orphan>
+>> [44] op=0 DATA_SLOT A=7 B=7 C="VectorToObjectSpace" (K[15]) ; <orphan>
+>> [45] op=0 DATA_SLOT A=9 B=1 C=0 ; <orphan>
+>> [46] op=0 DATA_SLOT A=7 B=9 C=2 ; <orphan>
+>> [47] op=0 DATA_SLOT A=8 B=2 C=0 ; <orphan>
+>> [48] op=0 DATA_SLOT A=9 B="CFrame" (K[2]) C=nil ; <orphan>
+>> [49] op=0 DATA_SLOT A=9 B=9 C="new" (K[9]) ; <orphan>
+>> [50] op=0 DATA_SLOT A=10 B=6 C=0 ; <orphan>
+>> [51] op=0 DATA_SLOT A=9 B=2 C=2 ; <orphan>
+>> [52] op=0 DATA_SLOT A=10 B=3 C=5 ; <orphan>
+>> [53] op=0 DATA_SLOT A=9 B=9 C=10 ; <orphan>
+>> [54] op=0 DATA_SLOT A=10 B="CFrame" (K[2]) C=nil ; <orphan>
+>> [55] op=0 DATA_SLOT A=10 B=10 C="new" (K[9]) ; <orphan>
+>> [56] op=0 DATA_SLOT A=11 B=7 C=0 ; <orphan>
+>> [57] op=0 DATA_SLOT A=10 B=2 C=2 ; <orphan>
+>> [58] op=0 DATA_SLOT A=9 B=9 C=10 ; <orphan>
+>> [59] op=0 DATA_SLOT A=8 B="CFrame" (K[2]) C=9 ; <orphan>
+>> [60] op=0 DATA_SLOT A=0 B=1 C=0 ; <orphan>
+
+#### proto 0.1 orphan run [8]..[18] len 11 after [7] op=297 SO_SETTABLE_KK_4
+   [5] op=135 RETURN_VOID A=0 B=1 C=0
+   [6] op=141 GETUPVAL A=0 B=0 C=0
+   [7] op=297 SO_SETTABLE_KK_4 A=0 B="isUnloaded" (K[1]) C=true (K[2])
+>> [8] op=0 DATA_SLOT A=0 B=1 C=0 ; <orphan>
+>> [9] op=0 DATA_SLOT A=0 B=0 C="Notify" (K[3]) ; <orphan>
+>> [10] op=0 DATA_SLOT A=2 B=0 C=3 ; <orphan>
+>> [11] op=0 DATA_SLOT A=2 B="Title" (K[4]) C="Unload" (K[5]) ; <orphan>
+>> [12] op=0 DATA_SLOT A=2 B="Description" (K[6]) C="Unloading script..." (K[7]) ; <orphan>
+>> [13] op=0 DATA_SLOT A=2 B="Time" (K[8]) C=5 ; <orphan>
+>> [14] op=0 DATA_SLOT A=0 B=2 C=1 ; <orphan>
+>> [15] op=0 DATA_SLOT A=0 B="pairs" (K[10]) C=nil ; <orphan>
+>> [16] op=0 DATA_SLOT A=1 B=2 C=0 ; <orphan>
+>> [17] op=0 DATA_SLOT A=0 B=2 C=2 ; <orphan>
+>> [18] op=0 DATA_SLOT A=0 B=24 C=nil ; <orphan>
+   [19] op=376 GETTABLE_K A=5 B=4 C="Value" (K[11])
+   [20] op=117 TEST_TRUE A=5 B=24 C=0
+   [21] op=240 JMP A=0 B=24 C=nil
+
+#### proto 0.80 orphan run [11]..[20] len 10 after [10] op=328 SO_SETTABLE_KK_5
+   [8] op=135 RETURN_VOID A=0 B=1 C=0
+   [9] op=141 GETUPVAL A=0 B=0 C=0
+   [10] op=328 SO_SETTABLE_KK_5 A=0 B="Noclipping" (K[1]) C=true (K[2])
+>> [11] op=0 DATA_SLOT A=0 B="table" (K[3]) C=nil ; <orphan>
+>> [12] op=0 DATA_SLOT A=0 B=0 C="clear" (K[4]) ; <orphan>
+>> [13] op=0 DATA_SLOT A=1 B=2 C=0 ; <orphan>
+>> [14] op=0 DATA_SLOT A=0 B=2 C=1 ; <orphan>
+>> [15] op=0 DATA_SLOT A=0 B="ipairs" (K[5]) C=nil ; <orphan>
+>> [16] op=0 DATA_SLOT A=1 B=1 C=0 ; <orphan>
+>> [17] op=0 DATA_SLOT A=1 B=1 C="GetDescendants" (K[6]) ; <orphan>
+>> [18] op=0 DATA_SLOT A=1 B=2 C=0 ; <orphan>
+>> [19] op=0 DATA_SLOT A=0 B=0 C=2 ; <orphan>
+>> [20] op=0 DATA_SLOT A=0 B=28 C=nil ; <orphan>
+   [21] op=68 SELF_K A=5 B=4 C="IsA" (K[7])
+   [22] op=194 LOADK A=7 B="BasePart" (K[8]) C=nil
+   [23] op=164 CALL_FIXED_1 A=5 B=7 C=2
+
+### Remaining runs summarized (length < 10: 188 runs, 922 rows)
+Length distribution (length x #runs): 1x37, 2x13, 3x14, 4x19, 5x22, 6x8, 7x24, 8x44, 9x7
+Each such run is listed in "All runs" above with proto/start/length/preceding instruction;
+full rows are in VD_TexRBLX_translated_v5.txt at those proto/index positions.
+
